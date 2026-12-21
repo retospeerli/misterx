@@ -1,69 +1,69 @@
 <!doctype html>
 <html lang="de-CH">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Brettspielkarten für Wädenswil und den Zürichsee erstellen.">
-<title>SeeFahndung · Spielfeldgenerator</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SeeFahndung – Karteneditor</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top">
- <div class="brand"><div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div><h1>SeeFahndung</h1><p>Spielfeldgenerator · Zürichsee</p></div></div>
- <span class="version">Version 1.1.0</span>
- <button id="helpButton" class="quiet" type="button">Anleitung</button>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">SF</div><div><strong>SeeFahndung</strong><span>Schweizer Spielfeld-Editor · v2.0.0</span></div></div>
+ <div class="filebar"><input id="title" aria-label="Projektname" value="SeeFahndung – meine Karte" title="Projektname"><button id="newProject" title="Neue leere Karte">Neu</button><button id="load" title="Gespeichertes Projekt laden">Öffnen</button><input type="file" id="importFile" accept=".json,application/json" hidden><button id="save">Projekt speichern</button><button class="primary" id="exportButton">Druckexport ▾</button></div>
 </header>
-<main class="workspace">
-<aside class="controls" aria-label="Spielfeldeinstellungen">
- <section class="section">
-  <div class="step"><span>1</span><h2>Graph aufbauen</h2></div>
-  <p class="sub">Wädenswil & Zürichsee · 120 Stationen</p>
-  <label for="paper">Druckformat</label>
-  <div class="seg" id="paper" role="group" aria-label="Druckformat">
-   <button data-format="DIN_A2" aria-pressed="false">A2</button><button data-format="DIN_A1" aria-pressed="false">A1</button><button data-format="DIN_A0" aria-pressed="true">A0</button>
+<main class="layout">
+ <aside class="sidebar left">
+  <section class="panel frame-panel"><div class="section-heading"><h2>Kartenausschnitt</h2><span id="lockBadge" class="badge">Entwurf</span></div>
+   <div class="field"><label for="search">Ort suchen</label><div class="searchbox"><input id="search" placeholder="z. B. Wädenswil, Bern"><button id="searchBtn" aria-label="Ort suchen">↵</button></div><div id="searchResults" class="results" hidden></div></div>
+   <div class="row"><div class="field"><label for="paper">Druckformat</label><select id="paper"><option>A0</option><option>A1</option><option>A2</option><option>A3</option><option>A4</option><option value="custom">Benutzerdefiniert</option></select></div><div class="field"><label for="orientation">Ausrichtung</label><select id="orientation"><option value="landscape">Querformat</option><option value="portrait">Hochformat</option></select></div></div>
+   <div class="row" id="customSize" hidden><div class="field"><label for="width">Breite (mm)</label><input id="width" type="number" min="50" max="5000"></div><div class="field"><label for="height">Höhe (mm)</label><input id="height" type="number" min="50" max="5000"></div></div>
+   <div class="field"><label for="scale">Massstab 1 :</label><input id="scale" type="number" min="500" max="2000000" step="500" value="15000"></div>
+   <details class="coords"><summary>LV95-Koordinaten</summary><div class="row"><div class="field"><label for="east">Ost (E)</label><input id="east" type="number" value="2692880"></div><div class="field"><label for="north">Nord (N)</label><input id="north" type="number" value="1232295"></div></div></details>
+   <div id="extent" class="extent"></div>
+   <button id="lock" class="primary wide">Ausschnitt fixieren</button>
+   <p id="frameHint" class="muted small">Karte verschieben oder Massstab einstellen. Danach fixieren, um Spielfelder zu zeichnen.</p>
+  </section>
+  <section class="panel tools-panel"><div class="section-heading"><h2>Nächstes Spielfeld</h2></div><p class="muted small">Verkehrsmittel frei kombinieren. Die Auswahl gilt für den nächsten Klick.</p>
+   <div id="nextModes" class="mode-list"></div>
+   <button id="pointTool" class="primary wide" disabled>＋ Spielfeld setzen</button>
+   <div class="size-info"><div class="size-symbol"></div><div><strong>12 mm</strong><span>Innendurchmesser, immer</span></div></div>
+  </section>
+  <section class="panel"><div class="section-heading"><h2>Darstellung</h2></div>
+   <label class="check"><input type="checkbox" id="legend" checked> Verkehrslegende</label>
+   <label class="check"><input type="checkbox" id="rounds" checked> Rundenleiste 1–24</label>
+   <label class="check"><input type="checkbox" id="names"> Namen bei Spielfeldern</label>
+   <label class="check"><input type="checkbox" id="detailed" checked> Detailliertes Strassen-Routing (online)</label>
+   <div class="field"><label for="corner">Legende positionieren</label><select id="corner"><option value="tl">Oben links</option><option value="tr">Oben rechts</option><option value="bl">Unten links</option><option value="br">Unten rechts</option></select></div>
+   <button id="help" class="wide ghost">Kurzanleitung</button>
+  </section>
+ </aside>
+ <section class="workspace">
+  <div class="toolbar"><div class="toolgroup" aria-label="Zeichenwerkzeuge">
+   <button data-tool="hand" class="tool active" title="Karte verschieben (H)">✥ <span>Hand</span></button>
+   <button data-tool="select" class="tool" title="Spielfeld auswählen/verschieben (V)">↖ <span>Auswahl</span></button>
+   <button data-tool="point" class="tool" title="Spielfeld setzen (P)">＋ <span>Punkt</span></button>
+   <button data-tool="route" class="tool" title="Route verschieben (R)">⌁ <span>Route</span></button>
+  </div><div class="toolgroup history"><button id="undo" title="Rückgängig (Ctrl+Z)">↶</button><button id="redo" title="Wiederholen (Ctrl+Y)">↷</button></div>
+  <div class="spacer"></div><label class="compact-label">Karte <select id="baseStyle"><option value="wms">Landeskarte</option><option value="vector">Spielkarte</option></select></label></div>
+  <div id="mapWrap" class="mapwrap">
+   <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Zeichenfläche Schweiz" role="application" viewBox="0 0 1189 841"><defs><clipPath id="mapClip"><rect id="clipRect" width="1189" height="841"/></clipPath></defs><g clip-path="url(#mapClip)"><g id="mapbg"></g><g id="overlay"></g><g id="draft"></g></g></svg>
+   <div class="maptools"><button id="plus" title="Hineinzoomen">＋</button><button id="minus" title="Herauszoomen">−</button><button id="fit" title="Ganzer Ausschnitt">⌗</button></div>
+   <div class="mapstatus" id="mapStatus">Lade Schweizer Geodaten …</div>
+   <div class="attribution">© swisstopo · BAV · © OpenStreetMap-Mitwirkende</div>
   </div>
-  <label for="density">Velonetz</label>
-  <select id="density"><option value="2">Kompakt – mindestens 2</option><option value="3" selected>Standard – mindestens 3</option><option value="4">Dicht – mindestens 4</option></select>
-  <button id="build" class="primary" disabled>Graph berechnen</button>
-  <div id="graphStatus" class="status" role="status">Daten werden geladen …</div>
-  <div id="stats" class="stats" hidden></div>
-  <details id="checkDetails"><summary>Validierungsprotokoll</summary><div id="checks"></div></details>
-  <div class="split"><button id="json" disabled>Graph JSON</button><button id="report" disabled>Prüfbericht</button></div>
-  <label class="file-label" for="import">Validiertes JSON importieren</label><input id="import" type="file" accept=".json,application/json">
+  <footer class="mapfooter"><span id="toolHint">Ausschnitt festlegen und fixieren</span><span id="zoomStatus">Ansicht 100 %</span><span id="mouseCoords">LV95</span></footer>
+  <div id="status" class="status" role="status" aria-live="polite">Leeres Projekt. Setze nur die Spielfelder, die du wirklich möchtest.</div>
  </section>
- <section class="section">
-  <div class="step"><span>2</span><h2>Druckkarte rendern</h2></div>
-  <label class="check"><input id="mapToggle" type="checkbox" checked> Generalisierte swisstopo-Vektorkarte</label>
-  <label class="check"><input id="taxi" type="checkbox" checked> Seetaxi-Kanten zeichnen</label>
-  <p class="hint">Ohne gestrichelte Linien gilt weiterhin die Uferregel der Legende.</p>
-  <label class="check"><input id="labels" type="checkbox" checked> Orts- und Flurnamen</label>
-  <p class="hint" id="vectorStatus">Native Vektoren ohne Rasterbilder</p>
-  <button id="geographyDownload" disabled>Geografie JSON</button>
-  <div class="split"><button id="pdf" class="primary" disabled>PDF exportieren</button><button id="svg" disabled>SVG exportieren</button></div>
-  <button id="stations" disabled>Stationsliste CSV</button>
-  <div id="exportStatus" role="status" class="status"></div>
- </section>
- <section class="section inspector">
-  <h2>Station finden</h2><label for="stationSearch">Nummer oder Name</label>
-  <input id="stationSearch" placeholder="z. B. 20 oder Bahnhof" type="search">
-  <div id="stationResults"></div><p id="stationDetail" class="sub">Eine Station anklicken, um ihre Verbindungen zu sehen.</p>
- </section>
-</aside>
-<section class="main-panel">
- <div class="preview-head">
-  <div><div class="eyebrow">Druckvorschau</div><h2 id="previewTitle">Zürichsee – Verfolgungsjagd</h2><div id="sizeLabel" class="sub">DIN A0 · 1189 × 841 mm</div></div>
-  <div class="zoom" role="group" aria-label="Zoom"><button id="zoomOut" aria-label="Verkleinern">−</button><button id="fit">Einpassen</button><button id="zoomIn" aria-label="Vergrössern">+</button></div>
- </div>
- <div id="boardWrap" class="board-wrap"><div id="board" class="board" aria-live="polite"><div class="placeholder">Kartendaten werden geladen …</div></div></div>
- <footer class="preview-footer"><span>© swisstopo · OpenStreetMap · ÖV-Haltestellenfolgen</span><span>LV95 / EPSG:2056</span></footer>
-</section>
+ <aside class="sidebar right">
+  <section class="panel selection-panel"><div class="section-heading"><h2>Auswahl</h2><button id="deselect" class="iconbutton" title="Auswahl aufheben">×</button></div>
+   <div id="selectionContent" class="empty">Wähle ein Spielfeld aus, um Verkehrsmittel zu bearbeiten oder Verbindungen zu ziehen.</div>
+  </section>
+  <section class="panel"><div class="section-heading"><h2>Standortvorschläge</h2><button id="refreshSuggest" class="iconbutton">↻</button></div><div id="suggestions" class="empty">Punkt setzen oder auswählen. Die Haltestellen in seiner Umgebung erscheinen hier.</div></section>
+  <section class="panel assistant"><div class="section-heading"><h2>Spiel-Assistent</h2></div>
+   <div class="row"><div class="field"><label for="players">Spielende</label><input id="players" type="number" min="2" max="9" value="5"></div><div class="field"><label for="target">Zielpunkte</label><input id="target" type="number" min="10" max="500" placeholder="Auto"></div></div>
+   <div class="progress-head"><strong id="pointCount">0 / 90</strong><span id="remain">90 weitere</span></div><div class="progress"><i id="progressBar"></i></div>
+   <div id="modeStats"></div>
+   <button id="recommend" class="wide" disabled>Geeigneten nächsten Standort vorschlagen</button>
+   <div id="networkSummary" class="network"></div><p class="small muted">Richtwerte, keine automatische Punktsetzung. Mehrmodale Spielfelder zählen nur einmal.</p>
+  </section>
+  <section class="panel"><div class="section-heading"><h2>Meine Spielfelder</h2><span id="listCount" class="badge">0</span></div><div id="nodeList" class="node-list empty">Noch keine Spielfelder.</div></section>
+ </aside>
 </main>
-<dialog id="help"><div class="dialog-head"><h2>Spielkarte erstellen</h2><button id="closeHelp" aria-label="Schliessen">×</button></div>
- <ol><li>Druckformat und Velodichte auswählen. <b>Graph berechnen</b> speichert ein Netz mit geprüften Stationen, Verbindungen und Druckabständen.</li>
- <li>Die Vorschau entsteht erst nach erfolgreicher Validierung. Eine Station anklicken, um ihre Nachbarn zu prüfen.</li>
- <li>JSON als Schnittstelle sichern und PDF oder SVG exportieren. PDF mit 100 % / tatsächlicher Grösse drucken (nicht «An Seite anpassen»).</li></ol>
- <p><b>Spielidee:</b> Eine flüchtende Person gegen mehrere Ermittler. Pro Zug eine Verkehrskante. Die Position der flüchtenden Person wird in den Runden 3, 8, 13, 18 und 24 sichtbar. Nur sie nutzt das Seetaxi. Gewonnen hat das Team bei Erreichen ihrer Position, sonst die flüchtende Person nach Runde 24.</p>
- <p>Stationen und ÖV-Verbindungen beruhen auf amtlichen Daten und Fahrplan-Haltestellenfolgen. Velokanten sind nach realen OSM-Routing-Distanzen ausgewählt; die Darstellung folgt generalisierten Strassen- und Schienengeometrien, wo möglich. Kartenflächen, Linien, Texte und Stationen bleiben im SVG und PDF Vektoren. Die Geografie-Datei enthält die getrennten Flächen und Linienführungen. Der Graph ist mathematisch geprüft, die Spielbalance muss im Unterricht erprobt werden.</p>
- <p>Die Karte und alle Daten liegen im Projekt, sodass GitHub Pages ohne API-Schlüssel oder Server funktioniert.</p>
-</dialog>
-<script type="module" src="app.mjs"></script>
-</body></html>
+<dialog id="exportDialog"><div class="dialog-title"><h2>Druckexport</h2><button data-close="exportDialog" aria-label="Schliessen">×</button></div><p>Originalformat und Massstab. Jeder weisse Stationskern bleibt Ø 12 mm.</p><label class="check"><input type="checkbox" id="exportWarn" checked> Bei unvollständigen Routen warnen</label><div id="exportInfo" class="muted"></div><div class="dialog-actions"><button id="exportSvg">SVG – Vektor</button><button id="exportPdf" class="primary">PDF – Vektor</button></div></dialog>
+<dialog id="helpDialog"><div class="dialog-title"><h2>Karte zeichnen</h2><button data-close="helpDialog" aria-label="Schliessen">×</button></div><ol><li>Ort, Format und Massstab wählen. Ausschnitt fixieren.</li><li>Mit Plus, Mausrad oder Hand hineinzoomen – Druckausschnitt bleibt gleich.</li><li>Verkehrsmittel auswählen, aufs Spielfeld klicken. Haltestellenvorschläge sind freiwillig.</li><li>Ein Spielfeld anklicken. Farbige Griffe wie Tentakel zu einem zweiten Spielfeld ziehen. Beide müssen denselben Modus besitzen.</li><li>Eine Routenlinie ziehen, um eine Wegmarke zu erzeugen und entlang des tatsächlichen Netzes neu zu berechnen. Wegmarken sind keine Spielfelder.</li><li>Punkte, Eigenschaften, Routen jederzeit bearbeiten oder löschen. Projekt als JSON speichern; Druck als SVG/PDF.</li></ol><p>Die Strassen- und Veloverbindungen nutzen detailliert OSM/Valhalla, sonst das amtliche generalisierte swissTLMRegio-Netz. Bahn und Schiff folgen den tatsächlichen Streckengeometrien. Schwarz benutzt die Wasserfläche. Kurze gepunktete Zugänge verbinden bei Bedarf den gemeinsamen Spielpunkt mit den unterschiedlichen realen Verkehrslagen. Es werden nie ersatzweise Luftlinien als Landrouten gesetzt.</p><p>Legende: einfarbige und mehrfarbige Ringe, Ø 12 mm weisser Kern plus 1,5 mm Rand.</p></dialog>
+<script type="module" src="app.mjs?v=2.0.0"></script></body></html>

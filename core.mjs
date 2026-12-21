@@ -1,0 +1,36 @@
+// SeeFahndung editor — all coordinates in metres (LV95), all print sizes in mm.
+export const MODES={ship:{label:'Schiff',color:'#0072CE',short:'S'},train:{label:'Bahn',color:'#E30613',short:'Z'},bus:{label:'Bus',color:'#00A859',short:'B'},velo:{label:'Velo',color:'#FFD500',short:'V'},black:{label:'Black Ticket',color:'#1A1A1A',short:'X'}};
+export const ORDER=['ship','train','bus','velo','black'];
+export const INNER=12, RING=1.5, OUTER=INNER+2*RING, MIN_SPACE=OUTER+.5;
+export const PAPER={A0:[1189,841],A1:[841,594],A2:[594,420],A3:[420,297],A4:[297,210]};
+export const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+export const round=(x,n=2)=>+x.toFixed(n);
+export const validCoord=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>2350000&&p[0]<3000000&&p[1]>950000&&p[1]<1400000;
+export const defaultFrame=()=>({center:[2692880,1232295],width:1189,height:841,paper:'A0',scale:15000,locked:false});
+export const newProject=()=>({version:2,title:'SeeFahndung – meine Karte',frame:defaultFrame(),nodes:[],edges:[],nextId:1,settings:{legend:true,rounds:true,showNames:false}});
+export function validateFrame(f){if(!f||!validCoord(f.center)||!Number.isFinite(f.width)||!Number.isFinite(f.height)||f.width<50||f.height<50||f.width>5000||f.height>5000||!Number.isFinite(f.scale)||f.scale<500||f.scale>2000000)throw Error('Ungültiges Format, Zentrum oder Massstab.');return f}
+export function frameBounds(f){const u=f.scale/1000;return [f.center[0]-f.width*u/2,f.center[1]-f.height*u/2,f.center[0]+f.width*u/2,f.center[1]+f.height*u/2]}
+export function worldToPaper(p,f){const b=frameBounds(f),s=1000/f.scale;return [(p[0]-b[0])*s,(b[3]-p[1])*s]}
+export function paperToWorld(p,f){const b=frameBounds(f),s=f.scale/1000;return [b[0]+p[0]*s,b[3]-p[1]*s]}
+export function viewBounds(v,f){const a=paperToWorld([v.x,v.y+v.h],f),b=paperToWorld([v.x+v.w,v.y],f);return [...a,...b]}
+export function intersect(a,b){return a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1]}
+export function geometryBounds(flat){let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(let i=0;i<flat.length;i+=2){x0=Math.min(x0,flat[i]);x1=Math.max(x1,flat[i]);y0=Math.min(y0,flat[i+1]);y1=Math.max(y1,flat[i+1])}return [x0,y0,x1,y1]}
+export function inside(p,b){return p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3]}
+export function placementProblem(project,coord,ignore=null){const f=project.frame,p=worldToPaper(coord,f),r=OUTER/2;if(!validCoord(coord)||p[0]<r||p[1]<r||p[0]>f.width-r||p[1]>f.height-r)return 'Spielfeld muss mit dem gesamten Ring innerhalb des Druckausschnitts liegen.';const near=project.nodes.find(n=>n.id!==ignore&&dist(worldToPaper(n.coord,f),p)<MIN_SPACE-1e-6);return near?'Zu nah bei Spielfeld '+near.id+' – Mindestabstand '+MIN_SPACE+' mm auf dem Druck.':null}
+export function createNode(project,coord,modes,name=''){if(!project.frame.locked)throw Error('Zuerst den Kartenausschnitt fixieren.');const why=placementProblem(project,coord);if(why)throw Error(why);const m=ORDER.filter(k=>modes.includes(k));if(!m.length)throw Error('Mindestens ein Verkehrsmittel wählen.');const id=project.nextId++;const n={id,name:String(name||'').slice(0,90),coord:coord.map(v=>round(v)),modes:m};project.nodes.push(n);return n}
+export function edgeKey(a,b,m){return [Math.min(a,b),Math.max(a,b),m].join('-')}
+export function canConnect(p,a,b,m){if(a===b)return 'Start und Ziel müssen verschieden sein.';const x=p.nodes.find(n=>n.id===a),y=p.nodes.find(n=>n.id===b);if(!x||!y||!x.modes.includes(m)||!y.modes.includes(m))return 'Beide Spielfelder benötigen das Verkehrsmittel '+(MODES[m]?.label||m)+'.';if(p.edges.some(e=>e.id===edgeKey(a,b,m)))return 'Diese Verbindung gibt es bereits.';return null}
+export function importProject(p){if(p?.version!==2||!Array.isArray(p.nodes)||!Array.isArray(p.edges))throw Error('Keine SeeFahndung-Projektdatei v2.');validateFrame(p.frame);const ids=new Set;for(const n of p.nodes){if(!Number.isInteger(n.id)||n.id<1||ids.has(n.id)||!validCoord(n.coord)||!Array.isArray(n.modes)||!n.modes.length||n.modes.some(m=>!MODES[m]))throw Error('Ungültiges Spielfeld.');ids.add(n.id);n.name=String(n.name||'').slice(0,90);n.modes=ORDER.filter(m=>n.modes.includes(m))}
+ const keys=new Set;for(const e of p.edges){if(!ids.has(e.a)||!ids.has(e.b)||e.a===e.b||!MODES[e.mode]||!p.nodes.find(n=>n.id===e.a).modes.includes(e.mode)||!p.nodes.find(n=>n.id===e.b).modes.includes(e.mode)||e.id!==edgeKey(e.a,e.b,e.mode)||keys.has(e.id)||!Array.isArray(e.via)||e.via.some(v=>!validCoord(v))||!Array.isArray(e.geometry)||e.geometry.some(v=>!validCoord(v))||e.geometry.length>200000||(e.status==='ok'&&e.geometry.length<2))throw Error('Ungültige Route.');keys.add(e.id)}
+ p.nextId=Math.max(Number(p.nextId)||1,1,...[...ids].map(i=>i+1));p.settings={legend:true,rounds:true,showNames:false,...p.settings};p.title=String(p.title||'SeeFahndung').slice(0,100);return p}
+export function analyze(p,players=5){const counts=Object.fromEntries(ORDER.map(m=>[m,p.nodes.filter(n=>n.modes.includes(m)).length]));const publicEdges=p.edges.filter(e=>e.status==='ok'&&e.mode!=='black');const getComponents=(nodes,edges)=>{const parent=new Map(nodes.map(n=>[n.id,n.id]));const root=x=>{while(parent.get(x)!==x)x=parent.get(x);return x};for(const e of edges){const a=root(e.a),b=root(e.b);if(a!==b)parent.set(a,b)}return new Set(nodes.map(n=>root(n.id))).size};
+ const degree=new Map(p.nodes.map(n=>[n.id,0]));const degreeV=new Map(p.nodes.filter(n=>n.modes.includes('velo')).map(n=>[n.id,0]));for(const e of publicEdges){degree.set(e.a,(degree.get(e.a)||0)+1);degree.set(e.b,(degree.get(e.b)||0)+1);if(e.mode==='velo'){degreeV.set(e.a,(degreeV.get(e.a)||0)+1);degreeV.set(e.b,(degreeV.get(e.b)||0)+1)}}
+ const target=Math.max(30,Math.min(160,Math.round((Number(players)||5)*18)));const targets={ship:Math.round(target*.06),train:Math.round(target*.13),bus:Math.round(target*.35),velo:target,black:Math.round(target*.08)};
+ const collisions=p.nodes.filter(n=>placementProblem(p,n.coord,n.id)).map(n=>n.id);const incomplete=p.edges.filter(e=>e.status!=='ok').length;
+ return {counts,target,targets,remaining:Math.max(0,target-p.nodes.length),components:p.nodes.length?getComponents(p.nodes,publicEdges):0,isolated:p.nodes.filter(n=>!degree.get(n.id)).map(n=>n.id),deadEnds:[...degreeV].filter(([_,d])=>d<2).map(([id])=>id),collisions,incomplete,edges:publicEdges.length}
+}
+export function projection(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],d=dx*dx+dy*dy;const t=d?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/d)):0;const coord=[a[0]+dx*t,a[1]+dy*t];return {coord,t,d:dist(p,coord)}}
+export function pathDistance(path){let n=0;for(let i=1;i<path.length;i++)n+=dist(path[i-1],path[i]);return n}
+export function nearestOnPath(p,path){let best=null;for(let i=1;i<path.length;i++){const q=projection(p,path[i-1],path[i]);if(!best||q.d<best.d)best={...q,index:i-1};}return best}
+export function lv95ToWgs(p){const y=(p[0]-2600000)/1e6,x=(p[1]-1200000)/1e6;return {lon:(2.6779094+4.728982*y+.791484*y*x+.1306*y*x*x-.0436*y*y*y)*100/36,lat:(16.9023892+3.238272*x-.270978*y*y-.002528*x*x-.0447*y*y*x-.014*x*x*x)*100/36}}
+export function wgsToLv95(lat,lon){const a=(lat*3600-169028.66)/10000,b=(lon*3600-26782.5)/10000;return [2600072.37+211455.93*b-10938.51*b*a-.36*b*a*a-44.54*b*b*b,1200147.07+308807.95*a+3745.25*b*b+76.63*a*a-194.56*b*b*a+119.79*a*a*a]}

@@ -1,63 +1,29 @@
-# SeeFahndung – Zürichsee · Version 1.1.0
+# SeeFahndung – Schweizer Spielfeld-Editor v2.0.0
+Autor: Reto Speerli
 
-Eigenständiger Spielfeldgenerator von Reto Speerli, abgeleitet aus dem Schweizer Kartengenerator 3.17 (LV95, Papierformate und Kartenexport) und SeeFahndung 1.0.0. Eigenständiges Brettspiel mit realen geografischen Orten und Verkehrsmitteln.
+## Auf GitHub Pages veröffentlichen
+ZIP entpacken, alle Inhalte inklusive Ordner `data/` (unverändert) ins Root des bestehenden Repositories hochladen. `index.html` befindet sich direkt im Root. GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).
+Keine Python-Skripte, npm, Bibliotheken, API-Schlüssel oder eigener Server notwendig. Die App ist eine statische Website; sie muss über HTTP(S) geöffnet werden, nicht direkt über file://. Für lokale Tests im entpackten Ordner z. B. `python -m http.server 8000` starten und localhost:8000 öffnen. Alte vollständig automatisch generierte Projektdateien der Version 1 werden nicht übernommen. Version 2 startet absichtlich leer. Aktuelle Browser verwenden (SVG, Fetch, DecompressionStream).
 
-## GitHub Pages
-1. Neues Repository (z.B. `seefahndung`) erstellen oder bestehendes SeeFahndung-Repository aktualisieren.
-2. ZIP entpacken und alle darin enthaltenen Dateien und Ordner direkt in den Repository-Hauptordner hochladen. Alte Rasterkarten aus Version 1.0.0 (`data/maps`, `mapservice.mjs`) werden nicht mehr verwendet und können gelöscht werden.
-3. Settings → Pages → Deploy from a branch → main → / (root).
-4. Pages-Adresse öffnen. Kein Server, API-Key, CDN, npm-Build oder Karten-Download zur Laufzeit nötig. Alle Daten werden als relative JSON-Dateien geladen.
+## Bedienung
+1. Ort, Format A0–A4 oder freie Abmessungen und Druckmassstab wählen. Karte verschieben, dann **Ausschnitt fixieren**.
+2. Mausrad/Zoom und Handwerkzeug ändern jetzt nur den Arbeitsausschnitt, nicht die Druckgeografie.
+3. Nächstes Spielfeld: beliebige Verkehrsmittel auswählen, Punktwerkzeug aktivieren, Kartenposition anklicken. Punkte werden ausschliesslich auf ausdrücklichen Klick erzeugt. Mindestabstand 15.5 mm wird geprüft. Weisser Stationskern Ø 12 mm, farbiger Rand 1.5 mm (aussen Ø 15 mm). Mehrmodale Stationen zählen nur einmal.
+4. Haltestellenvorschläge rechts sind freiwillig. Wenn Schiff aktiv: ausschliesslich registrierte Schiffshaltestellen. Bei Black Ticket ohne Schiff: zusätzlich online OSM-Bootshäfen und Stege (lokal in der Nähe, wenn erreichbar). Bestehenden nahegelegenen Punkt verwenden oder beim Setzen Abstand einhalten. Vorschläge zeigen weitere Verkehrsmittel in der Umgebung, nicht zwingend exakt an der gleichen Adresse.
+5. Punkt auswählen: farbigen Griff wie Tentakel auf einen zweiten Punkt ziehen oder Griff anklicken, dann Ziel anklicken. Beide Endpunkte benötigen diesen Modus. 
+6. Route an beliebiger Stelle auf anderen gewünschten Strassen-, Bahn- oder Schiffsverlauf ziehen. Das setzt eine verschiebbare Wegmarke (keinen neuen Spielpunkt) und berechnet die Route über das reale Netz neu. Wegmarke ziehen oder entfernen. Punkt verschieben: alle anliegenden Routen neu berechnen.
+7. Der Spiel-Assistent schlägt Richtwerte für Punktzahlen und Verkehrsmittel vor (anpassbare Zielzahl), findet unterversorgte Modi, isolierte Punkte, unverbundene Komponenten und Velo-Sackgassen. Keine automatische Punktsetzung oder Garantie der Spielbalance.
+8. Projekt speichern und laden (.seefahndung.json); lokale automatische Sicherung. Export: SVG oder echtes Vektor-PDF, im Druckdialog 100 % / tatsächliche Grösse wählen. Die Legende ist verschiebbar in vier Ecken und abschaltbar.
 
-Lokal: `python -m http.server 8000` im Projektordner, Browser auf http://localhost:8000. Wegen Browserregeln für Module funktioniert `file://` nicht.
+## Geodaten und Einschränkungen
+- Kartenvektoren: © swisstopo, swissTLMRegio 2026; 54 komprimierte Regionalkacheln, landesweite Übersicht, Schienen- und Schifffahrtsachsen. https://www.swisstopo.admin.ch/de/landschaftsmodell-swisstlmregio
+- Haltestellen: BAV, ÖV-Haltestellen (20.12.2026), https://data.geo.admin.ch/ch.bav.haltestellen-oev/haltestellen-oev/haltestellen-oev_2056_de.csv.zip
+- Bearbeitungsunterlage: offizielle swisstopo Landeskarte via WMS. Generalisierte Vektorkarte offline aus den eingebetteten Daten (nach Laden der Website).
+- Strasse/Velo: Routing über OSM / Valhalla (https://valhalla1.openstreetmap.de), mit separatem Profil und kürzester Route als Kostenoption. Wenn online nicht verfügbar, kürzester Pfad im generalisierten amtlichen Strassennetz. Das Regio-Netz enthält nicht jeden Quartierweg/Radweg.
+- Grün nutzt ein Strassenprofil, NICHT einen fahrplanbasierten Buslinienroutenplaner. Reale Buslinien können über Wegmarken nachgezeichnet werden. Bahn/Schiff nutzen die tatsächlichen verzeichneten Streckengeometrien, keine Prüfung von Fahrplänen/Kursfolgen.
+- Black Ticket: Strecken im gleichen Gewässer; bei Bedarf um Land herum, auf offenem Wasser ist eine direkte Verbindung möglich. OSM-Bootshäfen/Stege: © OpenStreetMap-Mitwirkende, https://www.openstreetmap.org/copyright, Live-API auf kleine lokale Ausschnitte beschränkt.
+- Kein erfundener Luftlinienersatz. Bei fehlender Route wird ein Fehler angezeigt. Kurze gestrichelte Zubringer zum gesnappten Verkehrsnetz erlauben einen gemeinsamen Bahnhof-/Bus-/Schiff-Spielpunkt. Routing geht über das Schweizer Datennetz; Verbindungen im Ausland sind nicht vollständig.
+- Spielkarte: generalisierte Vektorflächen und Ortsbeschriftungen, kein Raster im PDF/SVG. Strassen, Gleise usw. sind generalisiert und keine Navigationsgrundlage.
 
-## 1. Datenpipeline und Graph-Validierung
-
-- `scripts/extract-geography.py` extrahiert die amtlichen swissTLMRegio-2026-FileGDB-Layer aus dem Projektionssystem LV95 (EPSG:2056), schneidet sie auf den festen Kartenausschnitt zu und vereinfacht sie mit GEOS/OGR `SimplifyPreserveTopology` (Douglas-Peucker, topologieerhaltend). Toleranz in Metern: Wald/Siedlung 8, See/Schiene 4, Fliessgewässer/Strassen 5, Grenzen 12. Keine frei erfundenen Polygonflächen; Polygonlöcher bleiben erhalten. Hydrologische Achsen innerhalb von Seeflächen werden entfernt. Kulturland ist die helle Restfläche.
-- Die Klassifikationscodes sind Original-Subtypes der amtlichen GDB: Wald 0, Siedlung 5/6, Strassenklassen 201–311. Im Hintergrund keine Gebäude, Wanderpfade oder Raster-Schummerung, sondern flächige Generalisierung in der vorgegebenen Palette. Die Daten stammen aus einem bereits regional generalisierten Produkt, nicht aus einer vermessungstechnisch exakten TLM3D-Detailkarte.
-- `data/geography.json` enthält 55 Wald-, 39 Siedlungs- und 10 Wasserpolygone, 36 Fliessgewässer-Linienteile, 414 Strassen-, 85 Schienen- und 54 Grenzgeometrien. Quellen, Toleranzen und Kartenausschnitt sind mitgespeichert. 249 aus tatsächlichen Strassen- und Bahngeometrien ermittelte Wegführungs-Hinweise für alle Dichtevarianten. Der Algorithmus bildet ein lokales Liniennetz, snappt Knoten an reale Linien, sucht einen kurzen Pfad (Dijkstra) und verwirft überlange oder zu weit entfernte Pfade.
-- `data/network-source.json` enthält die Standortdaten, originalen Ortsnamen und ÖV-Kanten. 38 Orts- und Flurnamen aus swissTLMRegio NamedLocation bzw. den bereits geokodierten Stationen, mit Quellen in geography.json. Biberbrugg liegt ausserhalb des festen Ausschnitts; es wird nicht künstlich eingezeichnet.
-- `graph.mjs` erstellt den ungerichteten Multigraph und prüft streng Anzahl, eindeutige IDs, Pflichtfelder, LV95-Koordinaten, Datenquellen, mode-Ableitung, parallele Slots, Mindestgrad, Komponenten, Seequerungen und Abstände. Vor dem Rendern wird das validierte Graph-JSON serialisiert und erneut eingelesen.
-- Das verlangte JSON-Schema wird genau eingehalten: **meta, color_palette, map_labels, nodes, edges**. Flächen- und Routengeometrien liegen getrennt in geography.json, da das Graph-Schema dafür kein Feld enthält. Beide Dateien sind separat exportierbar. Graph A0/A1/A2 und Prüfberichte sind unter data/ vorhanden.
-
-## 2. Vektor-Rendering
-
-`render.mjs` und `pdf.mjs` verwenden dasselbe Vektor-Szenenmodell (geometrische Pfade, Füllungen, Text). Flächen, Grenzen, Flüsse, Strassen, Spielnetz und Stationsringe bleiben nativ als Vektoren erhalten. PDF enthält keine Bild-XObjects, SVG keine Rasterbilder. Keine dpi-Abhängigkeit oder Raster-Druckqualitätseinstellung; PDF-Druck 100 % / tatsächliche Grösse. Die einfache Legende mit 24er-Rundenleiste links oben liegt bewusst neben der Spielfläche, damit sie keine Seequerung oder Station verdeckt.
-
-- Parallelversatz: Slots -1/+1 bei zwei, -2/0/+2 bei drei Modi usw. Pro Slot 1,52 mm bei DIN A0. Linienbreite 1,75 mm; weiss konturiert mit 0,42 mm Casing je Seite. Berücksichtigt eine gemeinsame Leitlinie für alle Kanten eines Stationspaares. Kreuzungen verschiedener Paare sind keine Umsteigepunkte.
-- Lange Verbindungen orientieren sich an den gespeicherten realen Strassen/Schienenpfaden, mit schematischer Annäherung an die Originalkoordinaten und Kollisionskorrektur. Kurven werden als genuine kubische Béziers in SVG und PDF ausgegeben. Nicht jeder eindeutige Stationspaar-Pfad lässt sich im generalisierten Regio-Netz plausibel abbilden; ungeeignete oder zu kurze Geometrien fallen auf eine kollisionsbewusste schematische Linienführung zurück. Daher **keine Navigationskarte**.
-- Stationen: A0 quer 1189 × 841 mm bei Ø 13 mm, A1 quer 841 × 594 mm bei Ø 11,2 mm, A2 quer 594 × 420 mm bei Ø 9,3 mm. Abstände in Millimetern pro Format. Für A2 kleinere Spielfiguren verwenden.
-- Labels: Schriftgrösse und Kollisionsboxen pro Format; Gemeinde-/Dorfnamen dunkelgrau, Flurnamen kleiner kursiv. Standortanker bleiben original, Text darf optisch verschoben werden. Stationen und andere Labels sind harte Ausschlussflächen; Spielkanten werden bei der Platzierung nach Möglichkeit freigehalten. Alle 38 Labels finden in den neun getesteten Kombinationen Platz. Der Renderer blendet nötigenfalls Labels aus statt sie unter Stationen zu platzieren.
-- Seetaxi schwarz gestrichelt, hinter den öffentlichen Linien. Optional in der Anzeige/Export ausblendbar; Graph und Spezialregel bleiben unverändert.
-
-## Verkehrsnetz und Spielbalance
-
-- 120 echte geografische Haltestellen/Orte; Stand 20.12.2026.
-- Velo: OSRM Fahrrad-Routingdistanzmatrix auf OSM, beidrichtungsweise geprüft. Spannbaum je Ufer, Mindestgrad, Brückenentfernung und Alternativen. Kein Nachweis eines PubliBike-Angebots an jedem Knoten; «Velo» ist ein Spielmodus.
-- Bus: gespeicherte Fahrplan-Haltestellenfolgen (transport.opendata.ch), Kante zwischen ausgewählten Spielstationen, ggf. Zwischenhalt übersprungen. Belege: data/transit-evidence.json. Kein vollständiges Fahrplanangebot.
-- Bahn: reale Nachbarstationen; Wädenswil–Burghalden–Grüenfeld–Samstagern–Schindellegi (kein direkter Zug Richterswil–Samstagern).
-- Schiff: fünf öffentliche Seequerungen, darunter die Autofähre Horgen–Meilen. Saisonale ZSG-Fahrten sind Spielabstraktion.
-- Seetaxi: alle markierten Uferstationen mit allen gegenüberliegenden markierten Uferstationen verbunden (7 × 6 = 42), nicht entlang desselben Ufers.
-- «Samstagern Blatt» war nicht eindeutig verifizierbar; eingesetzt wird Blatt (Wollerau), Station 54. Die Ortsnamen beruhen auf den recherchierten Quellen.
-- Der Graph ist mathematisch validiert, nicht empirisch auf die Gewinnchance abgestimmt. Die Anzahl der Tickets, Startbedingungen und Gewinnverteilung müssen mit Testpartien erprobt werden. Regeln: 1 Kante pro Zug, Ermittler offen, flüchtende Person verdeckt. Auftauchen in Runden 3, 8, 13, 18, 24. Seetaxi ausschliesslich für die flüchtende Person.
-
-## Quellen
-- © swisstopo, swissTLMRegio 2026, LV95 FileGDB Produkt und Boundaries: https://data.geo.admin.ch/ch.swisstopo.swisstlmregio/swisstlmregio_2026/swisstlmregio_2026_2056.gdb.zip
-- Swisstopo SearchServer (SwissNames / Haltestellen): https://docs.geo.admin.ch/access-data/search.html
-- ÖV-Haltestellen und Fahrplanfolgen: https://transport.opendata.ch/ und https://opentransportdata.swiss/
-- Velo-Routingdistanzmatrix: https://routing.openstreetmap.de/ (routed-bike), © OpenStreetMap-Mitwirkende; Open Database License: https://www.openstreetmap.org/copyright
-- ZSG Fahrplan 2027: https://www.zsg.ch/wp-content/uploads/2027_Fahrplan_Web.pdf
-- Datengrundlagen liegen vorberechnet im Repository; keine Live-Routenanforderungen im Browser.
-
-## Entwickler
-Node 20+; keine npm-Laufzeitabhängigkeiten:
-```
-npm test
-npm run build:graph -- DIN_A0 3
-npm run build:graph -- DIN_A1 3
-npm run build:graph -- DIN_A2 3
-```
-Für neue Geodaten optional Python/GDAL (GEOS-Unterstützung):
-```
-python3 scripts/extract-geography.py /pfad/swissTLMRegio_Product.gdb /pfad/swissTLMRegio_BOUNDARIES_LV95.gdb
-```
-Danach Graphdateien erneut generieren. `data/route-pairs.json` ist die Vereinigung aller Mobilitätsknotenpaare der drei Dichten (für neue Stationsdaten neu berechnen). `scripts/export-samples.mjs` liefert die nativen SVG-/PDF-Musterdateien. Alle Daten liegen lokal vor.
+## Versionswechsel
+2.0.0: vollständiger Wechsel vom Auto-Graphgenerator zu einem schweizweiten manuellen Karten- und Routen-Editor.

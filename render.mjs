@@ -1,233 +1,61 @@
-import {MODES,PALETTE,paperLayout,position,project,validate} from './graph.mjs';
-const TAU=Math.PI*2, ink='#142e38', muted='#486169', gold='#ffd500';
-export const MODE_NAME={velo:'Velo',bus:'Bus / PostAuto',train:'Bahn',ship:'Schiff / Fähre',seataxi:'Seetaxi'};
-const num=n=>Number(n.toFixed(3)),fmt=n=>String(num(n));
-const pt=(x,y)=>[x,y];
-const norm=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;return [-dy/d,dx/d]};
-const pd=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
-function offsetPath(points,offset){
- return points.map((p,i)=>{
-  if(!offset)return p;
-  let n=norm(points[Math.max(0,i-1)],points[Math.min(points.length-1,i+1)]);
-  if(i>0&&i<points.length-1){const a=norm(points[i-1],p),b=norm(p,points[i+1]),x=a[0]+b[0],y=a[1]+b[1],v=Math.hypot(x,y)||1,den=Math.max(.45,(x*a[0]+y*a[1])/v);n=[x/v/den,y/v/den]}
-  return [p[0]+n[0]*offset,p[1]+n[1]*offset];
- });
-}
-// Find a short piecewise-linear path around nonincident stations. Parallel edges
-// share a centre path so the physical spacing is preserved even round bends.
-function route(a,b,others,clearance,map){
- const obs=others.filter(p=>pd(p,a,b)<clearance*3.4);
- const free=(p,q,r=clearance)=>obs.every(o=>pd(o,p,q)>=r-.02);
- if(free(a,b))return [a,b];
- const points=[a,b];
- for(const o of obs)for(let i=0;i<12;i++){const t=TAU*i/12,rad=clearance*1.13,p=[o[0]+rad*Math.cos(t),o[1]+rad*Math.sin(t)];
-  if(p[0]<map.x||p[1]<map.y||p[0]>map.x+map.w||p[1]>map.y+map.h)continue;
-  if(obs.every(c=>Math.hypot(c[0]-p[0],c[1]-p[1])>=clearance-.02))points.push(p)
- }
- const d=Array(points.length).fill(Infinity),prev=Array(points.length).fill(-1),seen=new Set();d[0]=0;
- for(let k=0;k<points.length;k++){
-  let i=-1,best=Infinity;for(let j=0;j<d.length;j++)if(!seen.has(j)&&d[j]<best){i=j;best=d[j]}if(i<0||i===1)break;seen.add(i);
-  for(let j=1;j<d.length;j++)if(j!==i&&!seen.has(j)){
-   const v=d[i]+Math.hypot(points[i][0]-points[j][0],points[i][1]-points[j][1]);
-   if(v<d[j]&&free(points[i],points[j])){d[j]=v;prev[j]=i}
-  }
- }
- if(prev[1]<0)return [a,b];const path=[];for(let i=1;i>=0;i=prev[i]){path.push(points[i]);if(i===0)break}return path.reverse();
-}
-// Rounded corners as native cubic Béziers. Samples are used for collision checks.
-const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-function curvePath(points,k){
- const commands=[],samples=[points[0]],start=points[0];let last=start;
- const addLine=p=>{if(distance(last,p)>1e-7){commands.push({kind:'L',p});samples.push(p);last=p}};
- for(let i=1;i<points.length-1;i++){
-  const a=points[i-1],b=points[i],c=points[i+1],u=distance(a,b),v=distance(b,c);
-  if(!u||!v)continue;
-  const d=Math.min(u*.23,v*.23,5*k),p=lerp(b,a,d/u),q=lerp(b,c,d/v);
-  addLine(p);
-  const c1=lerp(p,b,2/3),c2=lerp(q,b,2/3);
-  commands.push({kind:'C',c1,c2,p:q});
-  for(let j=1;j<=12;j++){const t=j/12; samples.push(lerp(lerp(p,b,t),lerp(b,q,t),t))}
-  last=q;
- }
- addLine(points.at(-1));return {start,commands,points:samples};
-}
-function guideRoute(hint,a,b,l,other,clearance){
- const raw=hint.points.map(p=>project(p,l)),cum=[0];
- for(let i=1;i<raw.length;i++)cum.push(cum.at(-1)+distance(raw[i-1],raw[i]));
- const total=cum.at(-1),direct=distance(a,b);if(total<1||direct<12*l.k)return null;
- // The physical road geometry is a reference, not a literal transport lane.
- // Blend with the schematic centre to absorb shifted station positions and reduce detours.
- const samples=[a];const n=Math.min(8,Math.max(2,Math.ceil(total/(18*l.k))));
- for(let i=1;i<n;i++){
-  const t=i/n,j=cum.findIndex(x=>x>=t*total),p=lerp(raw[j-1],raw[j],(t*total-cum[j-1])/(cum[j]-cum[j-1]||1));
-  const w=hint.kind==='train'?.82:.65;
-  const q=lerp(lerp(a,b,t),p,w);
-  if(distance(q,samples.at(-1))>l.k*2&&q[0]>l.map.x&&q[0]<l.map.x+l.map.w&&q[1]>l.map.y&&q[1]<l.map.y+l.map.h&&other.every(o=>distance(o,q)>=clearance*1.05))samples.push(q)
- }
- samples.push(b);if(samples.length<3)return null;
- let result=[a];
- for(let j=1;j<samples.length;j++)result.push(...route(samples[j-1],samples[j],other,clearance,l.map).slice(1));
- return result;
-}
-function safePath(p,other,min,map){
- return p.points.every(q=>q[0]>=map.x-.03&&q[0]<=map.x+map.w+.03&&q[1]>=map.y-.03&&q[1]<=map.y+map.h+.03)&&
-  other.every(o=>p.points.slice(1).every((q,j)=>pd(o,p.points[j],q)>=min-.02))
-}
-function placeLabels(labels,l,positions,paths){
- const {map,k,radius}=l,boxes=[],hidden=[];
- const reserved=[{x:map.x+3*k,y:map.y+map.h-26*k,w:85*k,h:25*k},{x:map.x+map.w-25*k,y:map.y+2*k,w:24*k,h:24*k}];
- const intersects=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
- const boxDist=(p,b)=>Math.hypot(Math.max(0,b.x-p[0],p[0]-b.x-b.w),Math.max(0,b.y-p[1],p[1]-b.y-b.h));
- for(const label of labels){
-  const major=label.type==='municipality',sz=(major?6.7:4.8)*k,anchor=project(label.coords_lv95,l);
-  const bw=[...label.text].reduce((n,c)=>n+(c===' '?.34:/[ilI]/.test(c)?.40:/[MWmw]/.test(c)?.98:.76),0)*sz+2*k,bh=sz*1.32;
-  let best=null,score=Infinity;
-  const dirs=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]];
-  const candidates=[[0,0]];
-  for(let r=1;r<=12;r++)for(const [dx,dy] of dirs)candidates.push([dx*r*4*k,dy*r*4*k]);
-  for(const [dx,dy] of candidates){
-   const x=anchor[0]+dx,y=anchor[1]+dy,b={x:x-bw/2,y:y-bh/2,w:bw,h:bh};
-   if(b.x<map.x+2*k||b.y<map.y+2*k||b.x+b.w>map.x+map.w-2*k||b.y+b.h>map.y+map.h-2*k)continue;
-   if([...positions.values()].some(p=>boxDist(p,b)<radius+1.2*k)||[...boxes,...reserved].some(o=>intersects(b,o)))continue;
-   // We prefer space clear of the coloured public lines; station circles are a hard exclusion.
-   let penalty=0;
-   for(const p of paths){if(p.e.mode==='seataxi')continue;
-    for(let i=1;i<p.points.length;i++){
-     const a=p.points[i-1],c=p.points[i];
-     if(Math.max(a[0],c[0])<b.x||Math.min(a[0],c[0])>b.x+b.w||Math.max(a[1],c[1])<b.y||Math.min(a[1],c[1])>b.y+b.h)continue;
-     penalty+=1;break;
-    }
-   }
-   const v=Math.hypot(dx,dy)+penalty*8*k;
-   if(v<score){best={...b,center:[x,y],label,size:sz,major};score=v}
-   if(v===0)break;
-  }
-  if(best)boxes.push(best);else hidden.push(label.text)
- }
- return {boxes,hidden};
-}
-// Array.from callback does not expose the array; use explicit step count.
-function arcPoints(x,y,r,a,b){const n=Math.max(6,Math.ceil((b-a)/TAU*96));return Array.from({length:n+1},(_,i)=>[x+Math.cos(a+(b-a)*i/n)*r,y+Math.sin(a+(b-a)*i/n)*r])}
-export function makeScene(graph,{showTaxi=true,showLabels=true,background=true,geography=null}={}){
- const report=validate(graph);if(!report.ok)throw Error('Graph ungültig: '+report.errors.slice(0,3).join(' '));
- const l=paperLayout(graph.meta.print_format),{w,h,k,map,panel,radius}=l, items=[];
- const add=(type,data)=>items.push({type,...data});
- const rect=(x,y,w,h,fill,stroke=null,sw=.3)=>add('rect',{x,y,w,h,fill,stroke,sw});
- const line=(points,stroke,sw,dash=null)=>add('line',{points,stroke,sw,dash});
- const circle=(x,y,r,fill,stroke=null,sw=.3)=>add('circle',{x,y,r,fill,stroke,sw});
- const text=(x,y,value,size,opts={})=>add('text',{x,y,value:String(value),size,fill:opts.fill||ink,bold:!!opts.bold,italic:!!opts.italic,align:opts.align||'left'});
- const positions=new Map(graph.nodes.map(n=>[n.id,position(n,l)]));
- const lineWidth=1.75*k,casing=.42*k,step=1.52*k;
- rect(0,0,w,h,'#fbfbf7');
- // Header, map and side panel form one board.
- rect(0,0,w,43*k,ink);text(15*k,28*k,'ZÜRICHSEE // VERFOLGUNGSJAGD',20*k,{bold:true,fill:'#ffffff'});
- text(w-15*k,17*k,'REGION WÄDENSWIL',7*k,{align:'right',fill:'#eaf0ed',bold:true});
- text(w-15*k,29*k,`${graph.nodes.length} Stationen  ·  ${graph.meta.print_format.replace('DIN_','DIN ')}  ·  24 Züge`,6.5*k,{align:'right',fill:'#ffffff'});
- rect(map.x,map.y,map.w,map.h,background?'#EAECE6':'#ffffff');
- if(background&&geography){
-  const L=geography.layers, P=pts=>pts.map(p=>project(p,l));
-  for(const [layer,fill] of [['forest','#C8D6C3'],['settlement','#DCDAD3'],['water','#B8D8E8']])
-   for(const rings of L[layer])add('polygon',{rings:rings.map(P),fill,stroke:null});
-  for(const f of L.river)line(P(f.points),'#81B4CF',(f.name==='Sihl'?1.40:.65)*k);
-  for(const f of L.boundary)line(P(f.points),'#AEBAB0',.30*k,[2.5*k,2*k]);
-  for(const f of L.railway)line(P(f.points),'#A7AAA5',.37*k);
-  for(const f of L.road){const sw=({motorway:1.12,main:.8,local:.47})[f.class]*k;line(P(f.points),'#B8BAB2',sw+.34*k)}
-  for(const f of L.road){const sw=({motorway:1.12,main:.8,local:.47})[f.class]*k;line(P(f.points),'#FFFFFF',sw)}
- }
- rect(map.x,map.y,map.w,map.h,null,ink,.6*k);
- const groups=new Map();for(const e of graph.edges){const key=e.source+':'+e.target;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)}
- const paths=[],routeStats={guided:0,schematic:0,water:0,rounded:0};
- for(const [pair,g] of groups){
-  const a=positions.get(g[0].source),b=positions.get(g[0].target),other=[...positions].filter(([i])=>i!==g[0].source&&i!==g[0].target).map(([,p])=>p);
-  const onlyTaxi=g.every(e=>e.mode==='seataxi'),max=Math.max(...g.map(e=>Math.abs(e.parallel_slot*step))),water=g.every(e=>['ship','seataxi'].includes(e.mode));
-  const clearance=radius+max+(onlyTaxi?.66*k:lineWidth+casing*2)/2+.76*k,min=radius+(onlyTaxi?.78:1.52)*k;
-  const hint=!water&&geography?.route_guides[pair],guided=hint&&guideRoute(hint,a,b,l,other,clearance);
-  const variants=[];
-  if(guided)variants.push([guided,true]);
-  variants.push([route(a,b,other,clearance,map),false]);
-  variants.push([route(a,b,other,clearance+.6*k,map),false]);
-  variants.push([route(a,b,other,clearance+1.3*k,map),false]);
-  let chosen=null,used=false;
-  for(const [center,geo] of variants){
-   const offsets=g.map(e=>offsetPath(center,e.parallel_slot*step));
-   // Rounded paths use true cubic Béziers; preserve the same centreline for parallels.
-   const curves=offsets.map(p=>curvePath(p,k));
-   if(curves.every(p=>safePath(p,other,min,map))){chosen=curves;used=geo;break}
-   const lines=offsets.map(p=>({start:p[0],commands:p.slice(1).map(p=>({kind:'L',p})),points:p}));
-   if(lines.every(p=>safePath(p,other,min,map))){chosen=lines;used=geo;break}
-  }
-  if(!chosen){const center=route(a,b,other,clearance,map);chosen=g.map(e=>{const p=offsetPath(center,e.parallel_slot*step);return {start:p[0],commands:p.slice(1).map(p=>({kind:'L',p})),points:p}})}
-  routeStats[water?'water':used?'guided':'schematic']++;
-  if(chosen.some(p=>p.commands.some(c=>c.kind==='C')))routeStats.rounded++;
-  for(let i=0;i<g.length;i++){const e=g[i];if(e.mode==='seataxi'&&!showTaxi)continue;paths.push({e,...chosen[i]})}
- }
- const addPath=(p,stroke,sw,dash=null)=>add('line',{points:p.points,start:p.start,commands:p.commands,stroke,sw,dash});
- for(const p of paths.filter(p=>p.e.mode==='seataxi'))addPath(p,graph.color_palette.seataxi,.66*k,[2.7*k,2.7*k]);
- for(const p of paths.filter(p=>p.e.mode!=='seataxi'))addPath(p,'#ffffff',lineWidth+casing*2);
- for(const p of paths.filter(p=>p.e.mode!=='seataxi'))addPath(p,graph.color_palette[p.e.mode],lineWidth);
- // Geography labels are positioned before stations, never underneath a circle.
- const labelReport=showLabels?placeLabels(graph.map_labels,l,positions,paths):{boxes:[],hidden:[]};
- for(const b of labelReport.boxes)text(b.center[0],b.center[1]+b.size*.32,b.label.text,b.size,{align:'center',bold:b.major,italic:!b.major,fill:b.major?'#4A4A4A':'#5E665E'});
- // Stations are painted last; water-taxi intersections away from circles do not form junctions.
- for(const n of graph.nodes){
-  const [x,y]=positions.get(n.id);circle(x,y,radius+.38*k,'#ffffff',ink,.5*k);
-  const modes=n.available_modes,ringW=radius*.3,ringR=radius-ringW/2;
-  for(let i=0;i<modes.length;i++){
-   const a=-Math.PI/2+i*TAU/modes.length,b=-Math.PI/2+(i+1)*TAU/modes.length;
-   // butt-ended arcs meet exactly. White core is separate. Segments are true vector paths.
-   const points=arcPoints(x,y,ringR,a,b);
-   add('line',{points,stroke:graph.color_palette[modes[i]],sw:ringW,dash:null,butt:true});
-  }
-  circle(x,y,radius-ringW-.12*k,'#ffffff',ink,.22*k);
-  text(x,y+radius*(n.id>=100?.24:.30),n.id,radius*(n.id>=100?.70:.92),{bold:true,align:'center',fill:'#111820'});
- }
- const px=panel.x,py=panel.y,pw=panel.w, pad=15*k;
- rect(px,py,pw,panel.h,'#ffffff', '#c8d2d0',.6*k);
- let yy=py+30*k;
- text(px+pad,yy,'VERKEHRSMITTEL',12*k,{bold:true});yy+=19*k;
- const descriptions={velo:'Kurze Verbindungen im lokalen Wegenetz',bus:'Regionale Linien und Ortsbusse',train:'Benachbarte Bahnhöfe',ship:'Fünf öffentliche Seequerungen',seataxi:'Nur die flüchtende Person'};
- for(const m of MODES){
-  const y=yy+5*k;line([[px+pad,y],[px+pad+28*k,y]],PALETTE[m],m==='seataxi'?1.4*k:3*k,m==='seataxi'?[4*k,3*k]:null);
-  text(px+pad+36*k,y+2*k,MODE_NAME[m],9*k,{bold:true});text(px+pad,y+13*k,descriptions[m],6*k,{fill:muted});yy+=35*k;
- }
- text(px+pad,yy+3*k,'Seetaxi: Alle Stationen mit schwarzem Ringsegment',6.0*k,{fill:muted});text(px+pad,yy+13*k,'sind mit allen markierten Gegenüber-Stationen verbunden.',6.0*k,{fill:muted});yy+=29*k;
- line([[px+pad,yy],[px+pw-pad,yy]],'#d8e2df',.5*k);yy+=25*k;
- text(px+pad,yy,'RUNDEN',12*k,{bold:true});text(px+pw-pad,yy,'Auftauchen',6.5*k,{align:'right',fill:muted,bold:true});yy+=15*k;
- const cell=42*k,gap=6*k;
- for(let i=0;i<24;i++){const x=px+pad+(i%6)*(cell+gap),y=yy+Math.floor(i/6)*(cell+gap),reveal=graph.meta.reveal_turns.includes(i+1);
-  rect(x,y,cell,cell,reveal?ink:'#eef2ef',reveal?ink:'#c9d5d2',.65*k);
-  text(x+cell/2,y+cell*.63,i+1,11*k,{bold:true,align:'center',fill:reveal?'#ffffff':ink});
- }
- yy+=4*(cell+gap)+14*k;
- text(px+pad,yy,'SPIELREGELN',12*k,{bold:true});yy+=17*k;
- const rules=['1  Pro Zug eine farbige Verbindung benutzen.','2  Nur Kreise sind Stationen; Kreuzungen zählen nicht.','3  Die flüchtende Person bewegt sich verdeckt.','4  In den dunklen Runden die Position aufdecken.','5  Seetaxi nur für die flüchtende Person.','6  Ermittlung gewinnt durch Erreichen der Zielstation.','7  Die flüchtende Person gewinnt nach Zug 24.'];
- for(const rule of rules){text(px+pad,yy,rule,6.5*k,{fill:ink});yy+=15*k}
- yy+=12*k;line([[px+pad,yy],[px+pw-pad,yy]],'#d8e2df',.5*k);yy+=20*k;
- text(px+pad,yy,'KARTENINFORMATION',8*k,{bold:true});yy+=12*k;
- text(px+pad,yy,'LV95 · schematisiertes Spielnetz auf realer Karte',6*k,{fill:muted});yy+=11*k;
- text(px+pad,yy,'© swisstopo · swissTLMRegio 2026 · OSM / ÖV',6*k,{fill:muted});yy+=10*k;
- text(px+pad,yy,'Generalisierte Vektorkarte · keine Fahrplanauskunft.',5.6*k,{fill:muted});
- // North arrow and scale bar inside map, outside the active area at far bottom-left.
- const sx=map.x+9*k,sy=map.y+map.h-9*k,km=1000000/l.scale;
- rect(sx-3*k,sy-15*k,km+18*k,18*k,'#ffffff');
- line([[sx,sy],[sx+km,sy]],ink,1.1*k);line([[sx,sy-2*k],[sx,sy+2*k]],ink,.7*k);line([[sx+km,sy-2*k],[sx+km,sy+2*k]],ink,.7*k);
- text(sx+km/2,sy-4*k,'1 km',4.4*k,{align:'center'});
- const nx=map.x+map.w-14*k,ny=map.y+13*k;circle(nx,ny,9*k,'#ffffff',ink,.35*k);line([[nx,ny+5*k],[nx,ny-5*k]],ink,.8*k);line([[nx-3*k,ny-1*k],[nx,ny-5*k],[nx+3*k,ny-1*k]],ink,.8*k);text(nx,ny+8*k,'N',3.5*k,{align:'center',bold:true});
- return {layout:l,items,paths,positions,routeStats,labelReport};
-}
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-export function renderSVG(scene,{images={},preview=false}={}){
- const {layout:{w,h},items}=scene;
- const f=fmt,body=items.map(i=>{
-  if(i.type==='rect')return `<rect x="${f(i.x)}" y="${f(i.y)}" width="${f(i.w)}" height="${f(i.h)}" fill="${i.fill||'none'}"${i.stroke?` stroke="${i.stroke}" stroke-width="${f(i.sw)}"`:''}/>`;
-  if(i.type==='polygon')return `<path d="${i.rings.map(r=>'M '+r.map(p=>p.map(f).join(' ')).join(' L ')+' Z').join(' ')}" fill="${i.fill}" fill-rule="evenodd"/>`;
-  if(i.type==='image')return `<image x="${f(i.x)}" y="${f(i.y)}" width="${f(i.w)}" height="${f(i.h)}" preserveAspectRatio="none" href="${esc(images[i.file]||i.file)}"/>`;
-  if(i.type==='circle')return `<circle cx="${f(i.x)}" cy="${f(i.y)}" r="${f(i.r)}" fill="${i.fill||'none'}"${i.stroke?` stroke="${i.stroke}" stroke-width="${f(i.sw)}"`:''}/>`;
-  if(i.type==='line'&&i.commands){const xy=p=>p.map(f).join(' '),d='M '+xy(i.start)+' '+i.commands.map(c=>c.kind==='L'?'L '+xy(c.p):'C '+xy(c.c1)+' '+xy(c.c2)+' '+xy(c.p)).join(' ');return `<path d="${d}" fill="none" stroke="${i.stroke}" stroke-width="${f(i.sw)}" stroke-linejoin="round" stroke-linecap="round"${i.dash?` stroke-dasharray="${i.dash.map(f).join(' ')}"`:''}/>`}
-  if(i.type==='line')return `<polyline points="${i.points.map(p=>p.map(f).join(',')).join(' ')}" fill="none" stroke="${i.stroke}" stroke-width="${f(i.sw)}" stroke-linejoin="round" stroke-linecap="${i.butt?'butt':'round'}"${i.dash?` stroke-dasharray="${i.dash.map(f).join(' ')}"`:''}/>`;
-  if(i.type==='text')return `<text x="${f(i.x)}" y="${f(i.y)}" fill="${i.fill}" font-size="${f(i.size)}" font-weight="${i.bold?700:400}" font-style="${i.italic?'italic':'normal'}" text-anchor="${({left:'start',center:'middle',right:'end'})[i.align]}" font-family="Arial, Helvetica, sans-serif">${esc(i.value)}</text>`;
-  return '';
- }).join('\n');
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${f(w)}mm" height="${f(h)}mm" viewBox="0 0 ${w} ${h}" role="img" aria-label="Spielfeld Zürichsee" ${preview?'style="width:100%;height:auto;display:block"':''}>${body}</svg>`
-}
+import {MODES,ORDER,INNER,RING,OUTER,frameBounds,worldToPaper,geometryBounds,intersect,inside,dist,round} from './core.mjs';
+import {mapData} from './data.mjs';
+import {renderPDF} from './pdf.mjs';
+const TAU=Math.PI*2,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c])),n=x=>round(x,3);
+const pathD=pts=>pts.length?'M'+pts.map(p=>p.map(n).join(' ')).join('L'):'';
+export const ellipsePoint=(p,r,a)=>[p[0]+r*Math.cos(a),p[1]+r*Math.sin(a)];
+export function arcPath(p,r,a,b){const q=ellipsePoint(p,r,a),t=ellipsePoint(p,r,b);return 'M'+q.map(n).join(' ')+'A'+r+' '+r+' 0 '+(b-a>Math.PI?1:0)+' 1 '+t.map(n).join(' ')}
+export function stationSVG(node,f,{names=false,selected=false}={}){const p=worldToPaper(node.coord,f),[x,y]=p,r=INNER/2,rim=r+RING/2,len=node.modes.length;let svg='<g class="station" data-node="'+node.id+'" tabindex="0" role="button" aria-label="Spielfeld '+node.id+' '+esc(node.name)+'"><circle cx="'+n(x)+'" cy="'+n(y)+'" r="'+OUTER/2+'" fill="white" stroke="#22323a" stroke-width=".25"/>';
+ if(len===1)svg+='<circle cx="'+n(x)+'" cy="'+n(y)+'" r="'+rim+'" stroke="'+MODES[node.modes[0]].color+'" stroke-width="'+RING+'" fill="none"/>';
+ else for(let i=0;i<len;i++)svg+='<path d="'+arcPath(p,rim,-Math.PI/2+TAU*i/len,-Math.PI/2+TAU*(i+1)/len)+'" stroke="'+MODES[node.modes[i]].color+'" stroke-width="'+RING+'" fill="none"/>';
+ svg+='<circle cx="'+n(x)+'" cy="'+n(y)+'" r="'+r+'" fill="#ffffff"/><text x="'+n(x)+'" y="'+n(y+.15)+'" font-size="'+(node.id>99?4.1:4.7)+'" text-anchor="middle" dominant-baseline="central" font-weight="800" fill="#172830">'+node.id+'</text>';
+ if(names&&node.name)svg+='<text x="'+n(x)+'" y="'+n(y+OUTER/2+3.3)+'" text-anchor="middle" font-size="3.1" font-weight="600" stroke="white" stroke-width=".9" paint-order="stroke" fill="#31434c">'+esc(node.name)+'</text>';
+ if(selected)svg+='<circle cx="'+n(x)+'" cy="'+n(y)+'" r="'+(OUTER/2+1)+'" fill="none" stroke="#153d63" stroke-width=".65" stroke-dasharray="1.1 1.3" pointer-events="none"/>';
+ return svg+'</g>'}
+export function handlesSVG(node,f,zoom=1,active=null,pxScale=1){const p=worldToPaper(node.coord,f),m=node.modes;return m.map((k,i)=>{const a=-Math.PI/2+i*TAU/m.length,from=ellipsePoint(p,OUTER/2+.4,a),r=Math.max(1.8,Math.min(9,8/pxScale)),q=ellipsePoint(p,OUTER/2+1.8*r+1.5,a);
+ return '<g class="octo" data-handle="'+k+'" data-node="'+node.id+'" aria-label="'+MODES[k].label+' Verbindung ziehen" tabindex="0"><title>'+MODES[k].label+' – zu einem anderen Spielfeld ziehen</title><path d="'+pathD([from,q])+'" stroke="#263b46" stroke-width=".9" fill="none"/><circle cx="'+n(q[0])+'" cy="'+n(q[1])+'" r="'+r+'" fill="'+MODES[k].color+'" stroke="'+(active===k?'#112f44':'white')+'" stroke-width=".45"/><text x="'+n(q[0])+'" y="'+n(q[1])+'" text-anchor="middle" dominant-baseline="central" font-size="'+r*1.05+'" font-weight="900" fill="'+(k==='velo'?'#23313b':'white')+'">'+MODES[k].short+'</text></g>'}).join('')}
+const segmentOverlap=(a,b)=>{let min=Infinity;for(const p of a){for(let j=1;j<b.length;j++){const s=b[j-1],t=b[j],dx=t[0]-s[0],dy=t[1]-s[1],d=dx*dx+dy*dy,u=d?Math.max(0,Math.min(1,((p[0]-s[0])*dx+(p[1]-s[1])*dy)/d)):0;min=Math.min(min,Math.hypot(p[0]-s[0]-u*dx,p[1]-s[1]-u*dy));if(min<.5)return true}}return false};
+function offset(points,d){if(!d)return points;return points.map((p,i)=>{let a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;return [p[0]-d*dy/len,p[1]+d*dx/len]})}
+export function edgeLayouts(project){const f=project.frame,groups=new Map,valid=project.edges.filter(e=>e.status==='ok'&&e.geometry?.length>=2);for(const e of valid){const k=[Math.min(e.a,e.b),Math.max(e.a,e.b)].join(':');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
+ const paths=[];for(const g of groups.values()){g.sort((a,b)=>ORDER.indexOf(a.mode)-ORDER.indexOf(b.mode));const projected=g.map(e=>e.geometry.map(p=>worldToPaper(p,f)));for(let i=0;i<g.length;i++){let e=g[i],p=projected[i],a=project.nodes.find(n=>n.id===e.a),b=project.nodes.find(n=>n.id===e.b);if(!a||!b)continue;/* offset only overlapping geometry, never force distinct velo/bus onto a common axis */let slot=0;if(g.length>1&&projected.some((q,j)=>i!==j&&segmentOverlap(p.filter((_,k)=>k%Math.max(1,Math.floor(p.length/30))===0),q)))slot=(i-(g.length-1)/2)*2.5;
+ if(e.a>e.b)slot=-slot;p=offset(p,slot);paths.push({edge:e,points:p,access:[[worldToPaper(a.coord,f),p[0]],[p.at(-1),worldToPaper(b.coord,f)]]})}}
+ return paths}
+export function routesSVG(project,selected=null,includeHits=true){let s='';for(const path of edgeLayouts(project)){const e=path.edge,col=MODES[e.mode].color,d=pathD(path.points),dash=e.mode==='black'?' stroke-dasharray="2.7 1.9"':'';
+ for(const a of path.access){if(dist(...a)>OUTER/2-.2)s+='<path d="'+pathD(a)+'" fill="none" stroke="'+col+'" stroke-width=".8" stroke-dasharray="1 1.2" opacity=".85" pointer-events="none"/>'}
+ if(e.id===selected)s+='<path d="'+d+'" fill="none" stroke="#1b445c" stroke-width="4" opacity=".48" pointer-events="none"/>';
+ s+='<path d="'+d+'" fill="none" stroke="white" stroke-width="'+(e.mode==='black'?1.8:2.45)+'" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(e.mode==='black'?1.2:1.7)+'"'+dash+' stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>';
+ if(includeHits)s+='<path class="route-hit" d="'+d+'" fill="none" stroke="transparent" stroke-width="5" data-edge="'+e.id+'"><title>'+MODES[e.mode].label+' '+e.a+' ↔ '+e.b+' · '+esc(e.source)+'</title></path>'}
+ return s}
+const colorMap={forest:'#C8D6C3',settlement:'#DCDAD3',water:'#B8D8E8'};
+const lineStyle={river:['#80B6D1',.55],boundary:['#A8B5A9',.24],rail:['#A5A7A2',.35],ship:['#a5c6d5',.24]};
+function flatToPoints(flat,f,detail,close=false){const pts=[];let last;for(let i=0;i<flat.length;i+=2){let p=worldToPaper([flat[i],flat[i+1]],f);if(!last||dist(last,p)>=detail||i===flat.length-2){pts.push(p);last=p}}if(close&&pts.length<3)return [];return pts}
+function boxFromPoints(pts){return [Math.min(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[1]))]}
+export function backgroundSVG(g,f,b,{detail=.08,labels=true,zoom=1,showShip=true}={}){let s='<rect width="'+f.width+'" height="'+f.height+'" fill="#EAECE6"/>';
+ for(const cat of ['forest','settlement','river','water']){if(cat==='river'){let d=[];for(const v of g.river||[]){if(intersect(b,geometryBounds(v[2])))d.push(pathD(flatToPoints(v[2],f,detail)))}if(d.length)s+='<path d="'+d.join('')+'" fill="none" stroke="#80B6D1" stroke-width=".55"/>';continue}let paths=[];for(const v of g[cat]||[]){if(!intersect(b,geometryBounds(v[1][0])))continue;const rs=v[1].map(r=>flatToPoints(r,f,detail,true)).filter(r=>r.length>=3);if(rs.length)paths.push(rs.map(p=>pathD(p)+'Z').join(''))}if(paths.length)s+='<path d="'+paths.join('')+'" fill="'+colorMap[cat]+'" fill-rule="evenodd"/>'}
+ for(const cat of ['boundary','rail',...(showShip?['ship']:[])]){let d=[];for(const v of g[cat]||[]){if(!intersect(b,geometryBounds(v[2])))continue;d.push(pathD(flatToPoints(v[2],f,detail)))}if(d.length)s+='<path d="'+d.join('')+'" fill="none" stroke="'+lineStyle[cat][0]+'" stroke-width="'+lineStyle[cat][1]+'" stroke-linecap="round" stroke-linejoin="round"'+(cat==='boundary'?' stroke-dasharray="1.3 1.7"':'')+'/>'}
+ const roads={motor:[],main:[],local:[]};for(const v of g.road||[]){if(!intersect(b,geometryBounds(v[2])))continue;const c=v[1],k=[201,202,203,301,302,303].includes(c)?'motor':[304,305,306,307].includes(c)?'main':'local';if(c===311)continue;roads[k].push(pathD(flatToPoints(v[2],f,detail)))}
+ for(const [k,w]of [['local',.35],['main',.6],['motor',.9]])if(roads[k].length){const d=roads[k].join('');s+='<path d="'+d+'" fill="none" stroke="#B9BEB6" stroke-width="'+(w+.23)+'" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="white" stroke-width="'+w+'" stroke-linejoin="round"/>'}
+ if(labels)s+=labelsSVG(g.label||[],f,b,[],zoom);
+ return s}
+function labelsSVG(labels,f,b,nodes=[],zoom=1){let s='',seen=[];const ordered=[...labels].sort((a,b)=>b[1]-a[1]);const pts=nodes.map(n=>worldToPaper(n.coord,f));let count=0;
+ for(const [name,kind,x,y]of ordered){if(!inside([x,y],b)||count>900)continue;const p=worldToPaper([x,y],f),major=kind>=52||kind===12,size=major?4.1:2.7; if(f.scale>100000&&kind<52)continue;if(f.scale>30000&&!major&&kind!==34)continue;if(!major&&zoom<1)continue;const w=name.length*size*.60+2,r=[p[0]-w/2,p[1]-size,p[0]+w/2,p[1]+size*.5];if(p[0]<w/2||p[1]<size||p[0]>f.width-w/2||p[1]>f.height-size||seen.some(x=>intersect(x,r))||pts.some(q=>Math.hypot(Math.max(r[0]-q[0],0,q[0]-r[2]),Math.max(r[1]-q[1],0,q[1]-r[3]))<OUTER/2+1))continue;seen.push(r);count++;s+='<text x="'+n(p[0])+'" y="'+n(p[1])+'" font-size="'+size+'" fill="'+(major?'#4A4A4A':'#5E665E')+'" text-anchor="middle" font-weight="'+(major?'700':'400')+'" '+(!major?'font-style="italic"':'')+' stroke="#F0F1EB" stroke-width=".7" paint-order="stroke">'+esc(major?name.toUpperCase():name)+'</text>'}
+ return s}
+export function legendSVG(p){const f=p.frame,settings=p.settings;if(!settings.legend&&!settings.rounds)return '';const w=f.width,legendW=Math.min(92,w*.33),legendH=(settings.legend?38:0)+(settings.rounds?28:0)+8,x=(settings.legendCorner||'tl').endsWith('r')?f.width-legendW-4:4,y=(settings.legendCorner||'tl').startsWith('b')?f.height-legendH-7:4;let s='<g pointer-events="none"><rect x="'+x+'" y="'+y+'" width="'+legendW+'" height="'+legendH+'" rx="1.5" fill="#fffffff0" stroke="#829592" stroke-width=".35"/>';let yy=y+5;
+ if(settings.legend){s+='<text x="'+(x+3)+'" y="'+yy+'" font-size="3.3" font-weight="800" fill="#1b3540">VERKEHRSMITTEL</text>';yy+=6;for(const m of ORDER){const col=MODES[m].color;s+='<path d="M'+(x+3)+' '+yy+'h9" fill="none" stroke="'+col+'" stroke-width="1.8"'+(m==='black'?' stroke-dasharray="2 1.5"':'')+'/><text x="'+(x+15)+'" y="'+(yy+1.1)+'" font-size="3.1" fill="#24343c">'+MODES[m].label+'</text>';yy+=5.3}yy+=4}
+ if(settings.rounds){s+='<text x="'+(x+3)+'" y="'+yy+'" font-size="3.3" font-weight="800" fill="#1b3540">RUNDEN</text>';yy+=3;const step=(legendW-6)/12;for(let i=1;i<=24;i++){const xx=x+3+((i-1)%12)*step,zz=yy+Math.floor((i-1)/12)*7,rev=[3,8,13,18,24].includes(i);s+='<rect x="'+n(xx)+'" y="'+n(zz)+'" width="'+n(step-.5)+'" height="6" fill="'+(rev?'#1b3540':'#EAECE6')+'"/><text x="'+n(xx+(step-.5)/2)+'" y="'+n(zz+4.3)+'" text-anchor="middle" font-size="2.8" font-weight="700" fill="'+(rev?'white':'#1b3540')+'">'+i+'</text>'} }
+ return s+'</g>'}
+function svgWrap(project,body){const f=project.frame;return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+f.width+'mm" height="'+f.height+'mm" viewBox="0 0 '+f.width+' '+f.height+'" font-family="Arial, Helvetica, sans-serif"><defs><clipPath id="page"><rect width="'+f.width+'" height="'+f.height+'"/></clipPath></defs><g clip-path="url(#page)">'+body+'</g></svg>'}
+export async function exportSVG(project){const f=project.frame,b=frameBounds(f),g=await mapData(b,{overview:f.scale>185000});const bg=backgroundSVG(g,f,b,{labels:false,detail:.07,showShip:false});const label=labelsSVG(g.label||[],f,b,project.nodes);const credit='<rect x="0" y="'+(f.height-5)+'" width="'+f.width+'" height="5" fill="#FFFFFF" fill-opacity=".9"/><text x="2" y="'+(f.height-1.2)+'" font-size="2.7" fill="#34484d">© swisstopo swissTLMRegio 2026 · BAV ÖV-Haltestellen · © OpenStreetMap-Mitwirkende · 1:'+f.scale+'</text><text x="'+(f.width-2)+'" y="'+(f.height-1.2)+'" text-anchor="end" font-size="2.7" fill="#34484d">'+esc(project.title)+'</text>';
+ return svgWrap(project,bg+label+credit+legendSVG(project)+routesSVG(project,null,false)+project.nodes.map(x=>stationSVG(x,f,{names:project.settings.showNames})).join(''))}
+// Same world & fixed physical sizes for vector PDF. The PDF writer emits real PDF vectors.
+export async function exportPDF(project){const f=project.frame,b=frameBounds(f),g=await mapData(b,{overview:f.scale>185000});const items=[],add=(i)=>items.push(i),rect=(x,y,w,h,fill,stroke)=>add({type:'rect',x,y,w,h,fill,stroke,sw:.3}),line=(p,stroke,sw,dash,butt)=>{if(p.length>=2)add({type:'line',points:p,stroke,sw,dash,butt})},text=(x,y,value,size,opts={})=>add({type:'text',x,y,value,size,fill:'#34484d',...opts});
+ rect(0,0,f.width,f.height,'#EAECE6');for(const cat of ['forest','settlement','river','water'])for(const v of g[cat]||[]){if(cat==='river'){if(intersect(b,geometryBounds(v[2])))line(flatToPoints(v[2],f,.07),lineStyle.river[0],lineStyle.river[1]);continue}if(!intersect(b,geometryBounds(v[1][0])))continue;const rings=v[1].map(r=>flatToPoints(r,f,.07,true)).filter(r=>r.length>=3);if(rings.length)add({type:'polygon',rings,fill:colorMap[cat]})}
+ for(const cat of ['boundary','rail'])for(const v of g[cat]||[]){if(!intersect(b,geometryBounds(v[2])))continue;line(flatToPoints(v[2],f,.07),lineStyle[cat][0],lineStyle[cat][1],cat==='boundary'?[1.3,1.7]:null)}
+ for(const cat of ['local','main','motor']){const ww={local:.35,main:.6,motor:.9}[cat];for(const v of g.road||[]){const c=v[1],k=[201,202,203,301,302,303].includes(c)?'motor':[304,305,306,307].includes(c)?'main':'local';if(c===311||k!==cat||!intersect(b,geometryBounds(v[2])))continue;const p=flatToPoints(v[2],f,.07);line(p,'#B9BEB6',ww+.23);line(p,'#FFFFFF',ww)}}
+ // Same label-placement logic as SVG, via its conservative collision-check output.
+ const labelSrc=labelsSVG(g.label||[],f,b,project.nodes);for(const m of labelSrc.matchAll(/<text x="([^"]+)" y="([^"]+)" font-size="([^"]+)" fill="([^"]+)" text-anchor="middle" font-weight="([^"]+)" ([^>]+)>(.*?)<\/text>/g)){const v=m[7].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'");text(+m[1],+m[2],v,+m[3],{fill:m[4],align:'center',bold:m[5]==='700',italic:m[6].includes('italic')})}
+ const sets=project.settings;if(sets.legend||sets.rounds){const lw=Math.min(92,f.width*.33),lh=(sets.legend?38:0)+(sets.rounds?28:0)+8;const lx=(sets.legendCorner||'tl').endsWith('r')?f.width-lw-4:4,ly=(sets.legendCorner||'tl').startsWith('b')?f.height-lh-7:4;rect(lx,ly,lw,lh,'#FFFFFF','#829592');let y=ly+5;if(sets.legend){text(lx+3,y,'VERKEHRSMITTEL',3.3,{bold:true});y+=6;for(const m of ORDER){line([[lx+3,y],[lx+12,y]],MODES[m].color,1.8,m==='black'?[2,1.5]:null);text(lx+15,y+1.1,MODES[m].label,3.1);y+=5.3}y+=4}if(sets.rounds){text(lx+3,y,'RUNDEN',3.3,{bold:true});y+=3;const step=(lw-6)/12;for(let i=1;i<=24;i++){const x=lx+3+(i-1)%12*step,zz=y+Math.floor((i-1)/12)*7,rev=[3,8,13,18,24].includes(i);rect(x,zz,step-.5,6,rev?'#1b3540':'#EAECE6');text(x+(step-.5)/2,zz+4.3,String(i),2.8,{align:'center',bold:true,fill:rev?'#FFFFFF':'#1b3540'})}}}
+ rect(0,f.height-5,f.width,5,'#FFFFFF');text(2,f.height-1.2,'© swisstopo swissTLMRegio 2026 · BAV ÖV-Haltestellen · © OpenStreetMap-Mitwirkende · 1:'+f.scale,2.7);text(f.width-2,f.height-1.2,project.title,2.7,{align:'right'});
+ for(const q of edgeLayouts(project)){const col=MODES[q.edge.mode].color,black=q.edge.mode==='black';for(const a of q.access)if(dist(...a)>OUTER/2-.2)line(a,col,.8,[1,1.2]);line(q.points,'#ffffff',black?1.8:2.45);line(q.points,col,black?1.2:1.7,black?[2.7,1.9]:null)}
+ for(const node of project.nodes){const p=worldToPaper(node.coord,f),[x,y]=p;add({type:'circle',x,y,r:OUTER/2,fill:'#ffffff',stroke:'#22323a',sw:.25});const len=node.modes.length,r=INNER/2+RING/2;for(let i=0;i<len;i++){const a=-Math.PI/2+TAU*i/len,k=TAU/len,steps=Math.max(16,Math.ceil(k/.055));line(Array.from({length:steps+1},(_,j)=>ellipsePoint(p,r,a+k*j/steps)),MODES[node.modes[i]].color,RING,null,true)}add({type:'circle',x,y,r:INNER/2,fill:'#ffffff'});text(x,y+(node.id>99?1.42:1.63),String(node.id),node.id>99?4.1:4.7,{align:'center',bold:true,fill:'#172830'});if(project.settings.showNames&&node.name)text(x,y+OUTER/2+3.3,node.name,3.1,{align:'center',bold:true})}
+ return renderPDF({layout:{w:f.width,h:f.height},items})}
