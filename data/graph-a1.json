@@ -1,0 +1,5847 @@
+{
+  "meta": {
+    "region": "Waedenswil_Zuerichsee",
+    "crs": "EPSG:2056",
+    "print_format": "DIN_A1",
+    "total_nodes": 120,
+    "reveal_turns": [
+      3,
+      8,
+      13,
+      18,
+      24
+    ]
+  },
+  "color_palette": {
+    "velo": "#FFD500",
+    "bus": "#00A859",
+    "train": "#E30613",
+    "ship": "#0072CE",
+    "seataxi": "#1A1A1A"
+  },
+  "map_labels": [
+    {
+      "text": "AU ZH",
+      "type": "municipality",
+      "coords_lv95": [
+        2691419,
+        1233052
+      ]
+    },
+    {
+      "text": "FEUSISBERG",
+      "type": "municipality",
+      "coords_lv95": [
+        2699281,
+        1227105
+      ]
+    },
+    {
+      "text": "HERRLIBERG",
+      "type": "municipality",
+      "coords_lv95": [
+        2689154,
+        1237986
+      ]
+    },
+    {
+      "text": "HIRZEL",
+      "type": "municipality",
+      "coords_lv95": [
+        2688865,
+        1229989
+      ]
+    },
+    {
+      "text": "HORGEN",
+      "type": "municipality",
+      "coords_lv95": [
+        2687626,
+        1235092
+      ]
+    },
+    {
+      "text": "HÜTTEN",
+      "type": "municipality",
+      "coords_lv95": [
+        2692742,
+        1225629
+      ]
+    },
+    {
+      "text": "MEILEN",
+      "type": "municipality",
+      "coords_lv95": [
+        2691259,
+        1236112
+      ]
+    },
+    {
+      "text": "MÄNNEDORF",
+      "type": "municipality",
+      "coords_lv95": [
+        2695221,
+        1234340
+      ]
+    },
+    {
+      "text": "RICHTERSWIL",
+      "type": "municipality",
+      "coords_lv95": [
+        2696000,
+        1229448
+      ]
+    },
+    {
+      "text": "SAMSTAGERN",
+      "type": "municipality",
+      "coords_lv95": [
+        2693743,
+        1227594
+      ]
+    },
+    {
+      "text": "SCHINDELLEGI",
+      "type": "municipality",
+      "coords_lv95": [
+        2696622,
+        1225576
+      ]
+    },
+    {
+      "text": "SCHÖNENBERG",
+      "type": "municipality",
+      "coords_lv95": [
+        2691364,
+        1227649
+      ]
+    },
+    {
+      "text": "STÄFA",
+      "type": "municipality",
+      "coords_lv95": [
+        2697197,
+        1233044
+      ]
+    },
+    {
+      "text": "UETIKON",
+      "type": "municipality",
+      "coords_lv95": [
+        2693687,
+        1235777
+      ]
+    },
+    {
+      "text": "WÄDENSWIL",
+      "type": "municipality",
+      "coords_lv95": [
+        2693568,
+        1231739
+      ]
+    },
+    {
+      "text": "Beichlen",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2692772.4,
+        1229213.6
+      ]
+    },
+    {
+      "text": "Blatt",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2696756.2,
+        1228049.4
+      ]
+    },
+    {
+      "text": "Burgruine Alt-Wädenswil",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2694443.8,
+        1229943.4
+      ]
+    },
+    {
+      "text": "Feldmeilen",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2689059,
+        1237039
+      ]
+    },
+    {
+      "text": "Halbinsel Au",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2691597,
+        1233984
+      ]
+    },
+    {
+      "text": "Herrlisberg",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2692511,
+        1230524
+      ]
+    },
+    {
+      "text": "Horgenberg",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2687006,
+        1233638
+      ]
+    },
+    {
+      "text": "Hüttnersee",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2693899.2,
+        1226697.4
+      ]
+    },
+    {
+      "text": "Kehlhof",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2698285,
+        1232291
+      ]
+    },
+    {
+      "text": "Neuguet",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2694247.2,
+        1229650.4
+      ]
+    },
+    {
+      "text": "Oedischwänd",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2691536,
+        1231316
+      ]
+    },
+    {
+      "text": "Pfannenstiel",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2693223.2,
+        1238668.87
+      ]
+    },
+    {
+      "text": "Reidbach",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2694592,
+        1230585
+      ]
+    },
+    {
+      "text": "Sihlbrugg",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2686217,
+        1230214
+      ]
+    },
+    {
+      "text": "Sihlsprung",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2689069.5,
+        1228404.2
+      ]
+    },
+    {
+      "text": "Spitzen",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2689477,
+        1229519
+      ]
+    },
+    {
+      "text": "Sternenweiher",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2695021,
+        1227961.4
+      ]
+    },
+    {
+      "text": "Stocken",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2690712.5,
+        1231397.8
+      ]
+    },
+    {
+      "text": "Tanne",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2692559.9,
+        1228698
+      ]
+    },
+    {
+      "text": "Uerikon",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2699778,
+        1232631
+      ]
+    },
+    {
+      "text": "Wetzwil",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2690254,
+        1238877
+      ]
+    },
+    {
+      "text": "ZHAW Grüental",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2693839,
+        1230462
+      ]
+    },
+    {
+      "text": "Zimmerberg",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2687156,
+        1231973
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Horgen Bahnhof",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2687662.8,
+        1235155.2
+      ],
+      "render_offset_mm": [
+        -3.625,
+        3.617
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Horgen Schiffsstation",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2687708.3,
+        1235200.6
+      ],
+      "render_offset_mm": [
+        3.625,
+        -3.617
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Horgen Oberdorf",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2687130.2,
+        1234843
+      ],
+      "render_offset_mm": [
+        1.93,
+        -0.37
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Horgen Käpfnach",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2689198,
+        1234518.6
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "bus",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Horgen Fähre",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2688243.2,
+        1234921.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "bus",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Horgen Waldegg",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2688561,
+        1233356
+      ],
+      "render_offset_mm": [
+        -2.804,
+        -1.177
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Horgen Waidli",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2688331,
+        1234340
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Horgen Panorama",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2686901,
+        1234799
+      ],
+      "render_offset_mm": [
+        -1.93,
+        0.37
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Horgen Bocken",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2688723,
+        1233288
+      ],
+      "render_offset_mm": [
+        2.804,
+        1.177
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Horgen Hüttenstrasse",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2689219,
+        1232674
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Au ZH Bahnhof",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691230.3,
+        1233578.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Halbinsel Au",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691597,
+        1233984
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Au Seeufer",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690390.8,
+        1233919.4
+      ],
+      "render_offset_mm": [
+        0.798,
+        -2.184
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Au Unter Ort",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690344,
+        1233723
+      ],
+      "render_offset_mm": [
+        -1.866,
+        2.331
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Au Gwad",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692291,
+        1232782
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Au Aubrücke",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691667,
+        1233481
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Au Naglikon",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690601,
+        1233702
+      ],
+      "render_offset_mm": [
+        1.068,
+        -0.147
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Au Moosacher",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690903,
+        1232860
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Au Appital",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691327,
+        1232882
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Wädenswil Bahnhof",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693645.1,
+        1231668.2
+      ],
+      "render_offset_mm": [
+        -0.401,
+        4.535
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Wädenswil Schiffsstation",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693653,
+        1231761
+      ],
+      "render_offset_mm": [
+        0.398,
+        -4.594
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Wädenswil Schloss",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693782.2,
+        1230864.8
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "ZHAW Grüental",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693839,
+        1230462
+      ],
+      "render_offset_mm": [
+        3.694,
+        -0.243
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Reidbach",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694592,
+        1230585
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Giessen",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694228,
+        1231051
+      ],
+      "render_offset_mm": [
+        0.317,
+        -1.675
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Neubühl",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690631.2,
+        1231915.9
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Wädenswil Glärnisch",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693080,
+        1231739
+      ],
+      "render_offset_mm": [
+        1.892,
+        2.919
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Wädenswil Gulmenmatt",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692480,
+        1231892
+      ],
+      "render_offset_mm": [
+        -7.312,
+        -3.635
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Wädenswil Frohmatt",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692688,
+        1231700
+      ],
+      "render_offset_mm": [
+        3.22,
+        1.224
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Wädenswil Neudorf",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692919,
+        1231882
+      ],
+      "render_offset_mm": [
+        1.548,
+        -2.672
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Wädenswil Tiefenhofweiher",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692495,
+        1232175
+      ],
+      "render_offset_mm": [
+        -0.929,
+        -3.636
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Wädenswil Büelen",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692578,
+        1231998
+      ],
+      "render_offset_mm": [
+        1.649,
+        1.052
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Wädenswil Eichweid",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693699,
+        1230452.8
+      ],
+      "render_offset_mm": [
+        -3.694,
+        0.243
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Wädenswil Boller",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694182,
+        1230808
+      ],
+      "render_offset_mm": [
+        -0.317,
+        1.675
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Wädenswil Hangenmoos",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691966,
+        1232198
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Wädenswil Schlossbergstrasse",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693651,
+        1231210
+      ],
+      "render_offset_mm": [
+        0.003,
+        0.059
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Richterswil Bahnhof",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2696125.4,
+        1229380.9
+      ],
+      "render_offset_mm": [
+        0.906,
+        4.712
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Richterswil See",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2696110,
+        1229461
+      ],
+      "render_offset_mm": [
+        -0.906,
+        -4.712
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Richterswil Burghalden",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2695006.9,
+        1229396.2
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "train"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Samstagern Drei Eichen",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694082,
+        1227538
+      ],
+      "render_offset_mm": [
+        1.045,
+        0.371
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Samstagern Fälmis",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693893.6,
+        1227311.2
+      ],
+      "render_offset_mm": [
+        -0.259,
+        1.409
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Richterswil Obermatt",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694504,
+        1228836
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Samstagern Frohberg",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694579.9,
+        1228343
+      ],
+      "render_offset_mm": [
+        -1.281,
+        -4.015
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Samstagern Sagenbach",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694205.8,
+        1228104.2
+      ],
+      "render_offset_mm": [
+        0.002,
+        -0.002
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Burgruine Alt-Wädenswil",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694443.8,
+        1229943.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Stocken",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2690712.5,
+        1231397.8
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Beichlen",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692772.4,
+        1229213.6
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Herrlisberg",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692505,
+        1230609
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Oedischwänd",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2691536,
+        1231316
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Neuguet",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694247.2,
+        1229650.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Tanne",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692559.9,
+        1228698
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Samstagern Bahnhof",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694527.4,
+        1227484.2
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Samstagern Grüenfeld",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694614.2,
+        1228235.5
+      ],
+      "render_offset_mm": [
+        1.281,
+        4.015
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "train"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Blatt (Wollerau)",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2696756.2,
+        1228049.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Schindellegi-Feusisberg Bahnhof",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2696327.2,
+        1225829.5
+      ],
+      "render_offset_mm": [
+        -0.846,
+        -0.827
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "train"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Schindellegi Dorf / Kirche",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2696524,
+        1225637
+      ],
+      "render_offset_mm": [
+        0.846,
+        0.827
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Feusisberg Dorf",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2699175,
+        1227081
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Wädenswil Feld",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692868,
+        1229907
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Wädenswil Tobelrain",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692438,
+        1231814
+      ],
+      "render_offset_mm": [
+        -0.068,
+        4.748
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Wädenswil Chalchtaren",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2691006.1,
+        1231747.3
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Wädenswil Gisenrüti",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2691601,
+        1229743
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Wädenswil Hintere Rüti West",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2690671.9,
+        1232337.6
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 63,
+      "name": "Samstagern Im Walder",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694000,
+        1227815.2
+      ],
+      "render_offset_mm": [
+        -0.419,
+        -1.086
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Samstagern Zopfschmitten",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2693737.2,
+        1227553.8
+      ],
+      "render_offset_mm": [
+        -0.369,
+        -0.691
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 65,
+      "name": "Hüttnersee Bad",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2693899.2,
+        1226697.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Sternenweiher",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2695021,
+        1227961.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Hirzel Kirche",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2688455,
+        1230233
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Hirzel Spitzen",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2689415,
+        1229570
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Hirzel Wässeri",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2688686,
+        1229898
+      ],
+      "render_offset_mm": [
+        -1.386,
+        2.239
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Schönenberg Dorfhuus",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2691354,
+        1227593
+      ],
+      "render_offset_mm": [
+        -0.133,
+        -0.371
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Schönenberg Müsli",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2689683.4,
+        1228949
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Hütten Schulhaus",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2693047,
+        1225664
+      ],
+      "render_offset_mm": [
+        -0.507,
+        0.195
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Hütten Laubegg",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2692741,
+        1226997.8
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 74,
+      "name": "Sihlbrugg",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2686527.2,
+        1230336.1
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 75,
+      "name": "Sihlsprung",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2689069.5,
+        1228404.2
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 76,
+      "name": "Schönenberg Aesch",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2689737,
+        1228387
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Schönenberg Neubad",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2690710,
+        1227696
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Hirzel Vordere Siten",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2688790,
+        1230066
+      ],
+      "render_offset_mm": [
+        1.386,
+        -2.239
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 79,
+      "name": "Schönenberg Sonne",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2691461,
+        1227294
+      ],
+      "render_offset_mm": [
+        0.133,
+        0.371
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Schönenberg Wolfbühl",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2691981,
+        1226625
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Hütten Segel",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2692225,
+        1226348
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 82,
+      "name": "Hütten Schöntal",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2693336,
+        1225775
+      ],
+      "render_offset_mm": [
+        0.507,
+        -0.195
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 83,
+      "name": "Hirzel Mugern",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2690710.5,
+        1230161.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 84,
+      "name": "Hirzel Chotten",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2690489.2,
+        1230824.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 85,
+      "name": "Sihlbrugg Station",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2686280.5,
+        1233056.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 86,
+      "name": "Herrliberg-Feldmeilen Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2688826.2,
+        1237434.1
+      ],
+      "render_offset_mm": [
+        0.715,
+        0.572
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Herrliberg See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2688600,
+        1237615
+      ],
+      "render_offset_mm": [
+        -0.715,
+        -0.572
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Herrliberg Wetzwil",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2690170,
+        1238887
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Herrliberg Dorf",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2689103,
+        1238010
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Herrliberg Vogtei",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2688585,
+        1238301
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Feldmeilen",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2689464,
+        1236946
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Meilen Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2691235.3,
+        1236134.9
+      ],
+      "render_offset_mm": [
+        -0.219,
+        0.054
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 93,
+      "name": "Meilen Autofähre",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2690780,
+        1235901.8
+      ],
+      "render_offset_mm": [
+        -3.324,
+        -0.518
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 94,
+      "name": "Meilen See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2690938,
+        1235879
+      ],
+      "render_offset_mm": [
+        3.265,
+        0.596
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Meilen Obermeilen",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2692033,
+        1235595
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 96,
+      "name": "Meilen Bergmeilen",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2692314.8,
+        1237853.5
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 97,
+      "name": "Meilen Allmend",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2691528,
+        1236275
+      ],
+      "render_offset_mm": [
+        0.278,
+        -0.132
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 98,
+      "name": "Meilen Weid",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693091.9,
+        1235751
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 99,
+      "name": "Meilen Halten",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2692222,
+        1236319
+      ],
+      "render_offset_mm": [
+        0.061,
+        -0.012
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 100,
+      "name": "Meilen Ormis",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2691893,
+        1236254
+      ],
+      "render_offset_mm": [
+        -0.061,
+        0.012
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Meilen Ländisch",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2690235.5,
+        1236611.1
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Uetikon Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693863,
+        1234976.7
+      ],
+      "render_offset_mm": [
+        1.758,
+        -0.03
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Uetikon See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693625,
+        1234927
+      ],
+      "render_offset_mm": [
+        -1.805,
+        0.324
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Uetikon Zentrum / Gemeindehaus",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693947,
+        1235365
+      ],
+      "render_offset_mm": [
+        0.663,
+        1.987
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Uetikon Grossdorf",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693503.2,
+        1235796.7
+      ],
+      "render_offset_mm": [
+        -0.202,
+        -0.2
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Uetikon Kleindorf",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2694141,
+        1235566
+      ],
+      "render_offset_mm": [
+        0.629,
+        -0.896
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "Uetikon Riedsteg",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693766,
+        1235531.6
+      ],
+      "render_offset_mm": [
+        -1.043,
+        -1.185
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Männedorf Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2694899.5,
+        1234370.2
+      ],
+      "render_offset_mm": [
+        1.469,
+        -0.444
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "Männedorf See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2694654,
+        1234296
+      ],
+      "render_offset_mm": [
+        -1.469,
+        0.444
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Männedorf Spital",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2695249,
+        1234128
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Männedorf Auf Dorf",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2695750,
+        1234791
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Männedorf Boldern",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2695438,
+        1234966
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Männedorf Widenbad",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2696291,
+        1235289
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 114,
+      "name": "Stäfa Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2697140.8,
+        1232972.3
+      ],
+      "render_offset_mm": [
+        -2.062,
+        -1.131
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Stäfa See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2696901,
+        1232766
+      ],
+      "render_offset_mm": [
+        -0.894,
+        1.13
+      ],
+      "is_shoreline": true,
+      "available_modes": [
+        "velo",
+        "ship",
+        "seataxi"
+      ]
+    },
+    {
+      "id": 116,
+      "name": "Ürikon Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2699494.3,
+        1232492.4
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "train"
+      ]
+    },
+    {
+      "id": 117,
+      "name": "Stäfa Kehlhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2698257,
+        1232285
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 118,
+      "name": "Stäfa Strandbad",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2696556,
+        1233017
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "Stäfa Laubisrüti",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2699127,
+        1232792
+      ],
+      "render_offset_mm": [
+        0,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo",
+        "bus"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "Stäfa Oberhausen",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2697345,
+        1233000.2
+      ],
+      "render_offset_mm": [
+        2.957,
+        0
+      ],
+      "is_shoreline": false,
+      "available_modes": [
+        "velo"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1_2_velo",
+      "source": 1,
+      "target": 2,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_1_3_velo",
+      "source": 1,
+      "target": 3,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_1_3_bus",
+      "source": 1,
+      "target": 3,
+      "mode": "bus",
+      "line_ref": "131",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_1_4_bus",
+      "source": 1,
+      "target": 4,
+      "mode": "bus",
+      "line_ref": "134",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_1_5_bus",
+      "source": 1,
+      "target": 5,
+      "mode": "bus",
+      "line_ref": "121",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_1_6_bus",
+      "source": 1,
+      "target": 6,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_1_7_bus",
+      "source": 1,
+      "target": 7,
+      "mode": "bus",
+      "line_ref": "132/150",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_1_8_velo",
+      "source": 1,
+      "target": 8,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_1_8_bus",
+      "source": 1,
+      "target": 8,
+      "mode": "bus",
+      "line_ref": "133",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_1_9_bus",
+      "source": 1,
+      "target": 9,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_1_11_train",
+      "source": 1,
+      "target": 11,
+      "mode": "train",
+      "line_ref": "S2/S8",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_5_velo",
+      "source": 2,
+      "target": 5,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_7_velo",
+      "source": 2,
+      "target": 7,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_8_velo",
+      "source": 2,
+      "target": 8,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_12_ship",
+      "source": 2,
+      "target": 12,
+      "mode": "ship",
+      "line_ref": "ZSG Rundfahrt",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_87_seataxi",
+      "source": 2,
+      "target": 87,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_93_seataxi",
+      "source": 2,
+      "target": 93,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_94_ship",
+      "source": 2,
+      "target": 94,
+      "mode": "ship",
+      "line_ref": "ZSG Rundfahrt",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_2_94_seataxi",
+      "source": 2,
+      "target": 94,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_2_103_seataxi",
+      "source": 2,
+      "target": 103,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_109_seataxi",
+      "source": 2,
+      "target": 109,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_2_115_seataxi",
+      "source": 2,
+      "target": 115,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_3_6_bus",
+      "source": 3,
+      "target": 6,
+      "mode": "bus",
+      "line_ref": "131",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_3_7_velo",
+      "source": 3,
+      "target": 7,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_3_8_velo",
+      "source": 3,
+      "target": 8,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_3_9_bus",
+      "source": 3,
+      "target": 9,
+      "mode": "bus",
+      "line_ref": "131",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_5_velo",
+      "source": 4,
+      "target": 5,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_4_5_bus",
+      "source": 4,
+      "target": 5,
+      "mode": "bus",
+      "line_ref": "121",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_4_7_velo",
+      "source": 4,
+      "target": 7,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_9_velo",
+      "source": 4,
+      "target": 9,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_11_bus",
+      "source": 4,
+      "target": 11,
+      "mode": "bus",
+      "line_ref": "121",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_13_velo",
+      "source": 4,
+      "target": 13,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_17_bus",
+      "source": 4,
+      "target": 17,
+      "mode": "bus",
+      "line_ref": "121",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_87_seataxi",
+      "source": 4,
+      "target": 87,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_93_seataxi",
+      "source": 4,
+      "target": 93,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_94_seataxi",
+      "source": 4,
+      "target": 94,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_103_seataxi",
+      "source": 4,
+      "target": 103,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_109_seataxi",
+      "source": 4,
+      "target": 109,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_4_115_seataxi",
+      "source": 4,
+      "target": 115,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_5_7_velo",
+      "source": 5,
+      "target": 7,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_5_87_seataxi",
+      "source": 5,
+      "target": 87,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_5_93_ship",
+      "source": 5,
+      "target": 93,
+      "mode": "ship",
+      "line_ref": "Autofähre",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_5_93_seataxi",
+      "source": 5,
+      "target": 93,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_5_94_seataxi",
+      "source": 5,
+      "target": 94,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_5_103_seataxi",
+      "source": 5,
+      "target": 103,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_5_109_seataxi",
+      "source": 5,
+      "target": 109,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_5_115_seataxi",
+      "source": 5,
+      "target": 115,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_6_7_velo",
+      "source": 6,
+      "target": 7,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_6_7_bus",
+      "source": 6,
+      "target": 7,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_6_9_velo",
+      "source": 6,
+      "target": 9,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_6_10_velo",
+      "source": 6,
+      "target": 10,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_6_10_bus",
+      "source": 6,
+      "target": 10,
+      "mode": "bus",
+      "line_ref": "131/150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_6_85_velo",
+      "source": 6,
+      "target": 85,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_7_9_bus",
+      "source": 7,
+      "target": 9,
+      "mode": "bus",
+      "line_ref": "132/150",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_9_10_velo",
+      "source": 9,
+      "target": 10,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_9_10_bus",
+      "source": 9,
+      "target": 10,
+      "mode": "bus",
+      "line_ref": "131/150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_9_85_velo",
+      "source": 9,
+      "target": 85,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_10_26_velo",
+      "source": 10,
+      "target": 26,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_10_35_bus",
+      "source": 10,
+      "target": 35,
+      "mode": "bus",
+      "line_ref": "131",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_10_62_bus",
+      "source": 10,
+      "target": 62,
+      "mode": "bus",
+      "line_ref": "131",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_10_78_bus",
+      "source": 10,
+      "target": 78,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_11_14_velo",
+      "source": 11,
+      "target": 14,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_11_16_velo",
+      "source": 11,
+      "target": 16,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_11_16_bus",
+      "source": 11,
+      "target": 16,
+      "mode": "bus",
+      "line_ref": "121",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_11_17_velo",
+      "source": 11,
+      "target": 17,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_11_17_bus",
+      "source": 11,
+      "target": 17,
+      "mode": "bus",
+      "line_ref": "121",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_11_18_velo",
+      "source": 11,
+      "target": 18,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_11_19_velo",
+      "source": 11,
+      "target": 19,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_11_20_train",
+      "source": 11,
+      "target": 20,
+      "mode": "train",
+      "line_ref": "S2/S8",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_12_20_velo",
+      "source": 12,
+      "target": 20,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_12_21_velo",
+      "source": 12,
+      "target": 21,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_12_21_ship",
+      "source": 12,
+      "target": 21,
+      "mode": "ship",
+      "line_ref": "ZSG Rundfahrt",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_12_27_velo",
+      "source": 12,
+      "target": 27,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_12_87_seataxi",
+      "source": 12,
+      "target": 87,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_12_93_seataxi",
+      "source": 12,
+      "target": 93,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_12_94_ship",
+      "source": 12,
+      "target": 94,
+      "mode": "ship",
+      "line_ref": "ZSG Rundfahrt",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_12_94_seataxi",
+      "source": 12,
+      "target": 94,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_12_103_seataxi",
+      "source": 12,
+      "target": 103,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_12_109_seataxi",
+      "source": 12,
+      "target": 109,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_12_115_seataxi",
+      "source": 12,
+      "target": 115,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_13_14_velo",
+      "source": 13,
+      "target": 14,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_13_17_velo",
+      "source": 13,
+      "target": 17,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_13_87_seataxi",
+      "source": 13,
+      "target": 87,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_13_93_seataxi",
+      "source": 13,
+      "target": 93,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_13_94_seataxi",
+      "source": 13,
+      "target": 94,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_13_103_seataxi",
+      "source": 13,
+      "target": 103,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_13_109_seataxi",
+      "source": 13,
+      "target": 109,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_13_115_seataxi",
+      "source": 13,
+      "target": 115,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_14_17_velo",
+      "source": 14,
+      "target": 17,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_14_17_bus",
+      "source": 14,
+      "target": 17,
+      "mode": "bus",
+      "line_ref": "121",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_15_16_velo",
+      "source": 15,
+      "target": 16,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_15_18_bus",
+      "source": 15,
+      "target": 18,
+      "mode": "bus",
+      "line_ref": "122",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_15_19_bus",
+      "source": 15,
+      "target": 19,
+      "mode": "bus",
+      "line_ref": "122",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_15_20_bus",
+      "source": 15,
+      "target": 20,
+      "mode": "bus",
+      "line_ref": "122",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_15_31_velo",
+      "source": 15,
+      "target": 31,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_15_35_velo",
+      "source": 15,
+      "target": 35,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_16_17_velo",
+      "source": 16,
+      "target": 17,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_16_19_velo",
+      "source": 16,
+      "target": 19,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_16_20_bus",
+      "source": 16,
+      "target": 20,
+      "mode": "bus",
+      "line_ref": "121",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_18_19_velo",
+      "source": 18,
+      "target": 19,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_18_62_velo",
+      "source": 18,
+      "target": 62,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_18_62_bus",
+      "source": 18,
+      "target": 62,
+      "mode": "bus",
+      "line_ref": "122",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_20_21_velo",
+      "source": 20,
+      "target": 21,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_20_23_bus",
+      "source": 20,
+      "target": 23,
+      "mode": "bus",
+      "line_ref": "123/126/160",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_20_24_bus",
+      "source": 20,
+      "target": 24,
+      "mode": "bus",
+      "line_ref": "125",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_20_25_bus",
+      "source": 20,
+      "target": 25,
+      "mode": "bus",
+      "line_ref": "120",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_20_27_velo",
+      "source": 20,
+      "target": 27,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_20_27_bus",
+      "source": 20,
+      "target": 27,
+      "mode": "bus",
+      "line_ref": "123/127/128/131/150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_20_36_velo",
+      "source": 20,
+      "target": 36,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_20_36_bus",
+      "source": 20,
+      "target": 36,
+      "mode": "bus",
+      "line_ref": "125",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_20_37_train",
+      "source": 20,
+      "target": 37,
+      "mode": "train",
+      "line_ref": "S2/S8",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_20_39_train",
+      "source": 20,
+      "target": 39,
+      "mode": "train",
+      "line_ref": "S13",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_20_58_bus",
+      "source": 20,
+      "target": 58,
+      "mode": "bus",
+      "line_ref": "160",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_21_36_velo",
+      "source": 21,
+      "target": 36,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_21_38_ship",
+      "source": 21,
+      "target": 38,
+      "mode": "ship",
+      "line_ref": "ZSG Rundfahrt",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_21_87_seataxi",
+      "source": 21,
+      "target": 87,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_21_93_seataxi",
+      "source": 21,
+      "target": 93,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_21_94_seataxi",
+      "source": 21,
+      "target": 94,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_21_103_seataxi",
+      "source": 21,
+      "target": 103,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_21_109_ship",
+      "source": 21,
+      "target": 109,
+      "mode": "ship",
+      "line_ref": "ZSG 3733",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_21_109_seataxi",
+      "source": 21,
+      "target": 109,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_21_115_ship",
+      "source": 21,
+      "target": 115,
+      "mode": "ship",
+      "line_ref": "ZSG 3733",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_21_115_seataxi",
+      "source": 21,
+      "target": 115,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_22_23_velo",
+      "source": 22,
+      "target": 23,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_22_33_velo",
+      "source": 22,
+      "target": 33,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_22_36_velo",
+      "source": 22,
+      "target": 36,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_23_33_velo",
+      "source": 23,
+      "target": 33,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_23_33_bus",
+      "source": 23,
+      "target": 33,
+      "mode": "bus",
+      "line_ref": "123/126/160",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_23_45_velo",
+      "source": 23,
+      "target": 45,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_23_50_velo",
+      "source": 23,
+      "target": 50,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_24_25_velo",
+      "source": 24,
+      "target": 25,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_24_34_velo",
+      "source": 24,
+      "target": 34,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_24_34_bus",
+      "source": 24,
+      "target": 34,
+      "mode": "bus",
+      "line_ref": "125",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_24_45_velo",
+      "source": 24,
+      "target": 45,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_25_34_velo",
+      "source": 25,
+      "target": 34,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_25_36_velo",
+      "source": 25,
+      "target": 36,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_25_37_bus",
+      "source": 25,
+      "target": 37,
+      "mode": "bus",
+      "line_ref": "120",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_26_60_velo",
+      "source": 26,
+      "target": 60,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_26_62_velo",
+      "source": 26,
+      "target": 62,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_27_28_bus",
+      "source": 27,
+      "target": 28,
+      "mode": "bus",
+      "line_ref": "123/128/131/150",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_27_29_bus",
+      "source": 27,
+      "target": 29,
+      "mode": "bus",
+      "line_ref": "127",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_27_30_velo",
+      "source": 27,
+      "target": 30,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_27_30_bus",
+      "source": 27,
+      "target": 30,
+      "mode": "bus",
+      "line_ref": "127",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_28_29_velo",
+      "source": 28,
+      "target": 29,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_28_31_velo",
+      "source": 28,
+      "target": 31,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_28_32_velo",
+      "source": 28,
+      "target": 32,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_28_35_velo",
+      "source": 28,
+      "target": 35,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_28_35_bus",
+      "source": 28,
+      "target": 35,
+      "mode": "bus",
+      "line_ref": "128/131/150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_28_59_velo",
+      "source": 28,
+      "target": 59,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_28_59_bus",
+      "source": 28,
+      "target": 59,
+      "mode": "bus",
+      "line_ref": "123",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_29_30_velo",
+      "source": 29,
+      "target": 30,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_29_32_velo",
+      "source": 29,
+      "target": 32,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_29_32_bus",
+      "source": 29,
+      "target": 32,
+      "mode": "bus",
+      "line_ref": "127",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_29_59_velo",
+      "source": 29,
+      "target": 59,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_30_31_bus",
+      "source": 30,
+      "target": 31,
+      "mode": "bus",
+      "line_ref": "127",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_30_32_velo",
+      "source": 30,
+      "target": 32,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_31_32_velo",
+      "source": 31,
+      "target": 32,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_31_32_bus",
+      "source": 31,
+      "target": 32,
+      "mode": "bus",
+      "line_ref": "127",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_33_50_velo",
+      "source": 33,
+      "target": 50,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_33_58_bus",
+      "source": 33,
+      "target": 58,
+      "mode": "bus",
+      "line_ref": "160",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_33_59_bus",
+      "source": 33,
+      "target": 59,
+      "mode": "bus",
+      "line_ref": "123/126",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_34_36_velo",
+      "source": 34,
+      "target": 36,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_34_36_bus",
+      "source": 34,
+      "target": 36,
+      "mode": "bus",
+      "line_ref": "125",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_35_59_velo",
+      "source": 35,
+      "target": 59,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_35_59_bus",
+      "source": 35,
+      "target": 59,
+      "mode": "bus",
+      "line_ref": "126",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_35_60_bus",
+      "source": 35,
+      "target": 60,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_35_61_bus",
+      "source": 35,
+      "target": 61,
+      "mode": "bus",
+      "line_ref": "128",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_35_62_bus",
+      "source": 35,
+      "target": 62,
+      "mode": "bus",
+      "line_ref": "126/128/131/150",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_37_38_velo",
+      "source": 37,
+      "target": 38,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_37_39_velo",
+      "source": 37,
+      "target": 39,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_37_42_bus",
+      "source": 37,
+      "target": 42,
+      "mode": "bus",
+      "line_ref": "170",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_37_54_velo",
+      "source": 37,
+      "target": 54,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_38_39_velo",
+      "source": 38,
+      "target": 39,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_38_54_velo",
+      "source": 38,
+      "target": 54,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_38_87_seataxi",
+      "source": 38,
+      "target": 87,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_38_93_seataxi",
+      "source": 38,
+      "target": 93,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_38_94_seataxi",
+      "source": 38,
+      "target": 94,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_38_103_seataxi",
+      "source": 38,
+      "target": 103,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_38_109_seataxi",
+      "source": 38,
+      "target": 109,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_38_115_seataxi",
+      "source": 38,
+      "target": 115,
+      "mode": "seataxi",
+      "line_ref": "Privates Seetaxi",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_39_42_velo",
+      "source": 39,
+      "target": 42,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_39_50_velo",
+      "source": 39,
+      "target": 50,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_39_53_train",
+      "source": 39,
+      "target": 53,
+      "mode": "train",
+      "line_ref": "S13",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_40_41_velo",
+      "source": 40,
+      "target": 41,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_40_41_bus",
+      "source": 40,
+      "target": 41,
+      "mode": "bus",
+      "line_ref": "170",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_40_52_velo",
+      "source": 40,
+      "target": 52,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_40_52_bus",
+      "source": 40,
+      "target": 52,
+      "mode": "bus",
+      "line_ref": "170",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_40_64_velo",
+      "source": 40,
+      "target": 64,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_41_52_velo",
+      "source": 41,
+      "target": 52,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_41_64_velo",
+      "source": 41,
+      "target": 64,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_41_64_bus",
+      "source": 41,
+      "target": 64,
+      "mode": "bus",
+      "line_ref": "170",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_41_65_velo",
+      "source": 41,
+      "target": 65,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_42_43_velo",
+      "source": 42,
+      "target": 43,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_42_43_bus",
+      "source": 42,
+      "target": 43,
+      "mode": "bus",
+      "line_ref": "170",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_42_53_velo",
+      "source": 42,
+      "target": 53,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_43_44_velo",
+      "source": 43,
+      "target": 44,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_43_44_bus",
+      "source": 43,
+      "target": 44,
+      "mode": "bus",
+      "line_ref": "170",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_43_53_velo",
+      "source": 43,
+      "target": 53,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_43_66_velo",
+      "source": 43,
+      "target": 66,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_44_53_velo",
+      "source": 44,
+      "target": 53,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_44_63_velo",
+      "source": 44,
+      "target": 63,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_44_63_bus",
+      "source": 44,
+      "target": 63,
+      "mode": "bus",
+      "line_ref": "170",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_45_50_velo",
+      "source": 45,
+      "target": 50,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_46_49_velo",
+      "source": 46,
+      "target": 49,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_46_60_velo",
+      "source": 46,
+      "target": 60,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_46_83_velo",
+      "source": 46,
+      "target": 83,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_46_84_velo",
+      "source": 46,
+      "target": 84,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_47_51_velo",
+      "source": 47,
+      "target": 51,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_47_51_bus",
+      "source": 47,
+      "target": 51,
+      "mode": "bus",
+      "line_ref": "150/160",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_47_58_velo",
+      "source": 47,
+      "target": 58,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_47_58_bus",
+      "source": 47,
+      "target": 58,
+      "mode": "bus",
+      "line_ref": "150/160",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_47_61_velo",
+      "source": 47,
+      "target": 61,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_48_49_velo",
+      "source": 48,
+      "target": 49,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_48_49_bus",
+      "source": 48,
+      "target": 49,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_48_58_velo",
+      "source": 48,
+      "target": 58,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_48_58_bus",
+      "source": 48,
+      "target": 58,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_48_61_velo",
+      "source": 48,
+      "target": 61,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_49_60_velo",
+      "source": 49,
+      "target": 60,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_49_60_bus",
+      "source": 49,
+      "target": 60,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_51_58_velo",
+      "source": 51,
+      "target": 58,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_51_61_velo",
+      "source": 51,
+      "target": 61,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_51_61_bus",
+      "source": 51,
+      "target": 61,
+      "mode": "bus",
+      "line_ref": "128",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_51_70_bus",
+      "source": 51,
+      "target": 70,
+      "mode": "bus",
+      "line_ref": "128/150/160",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_52_53_train",
+      "source": 52,
+      "target": 53,
+      "mode": "train",
+      "line_ref": "S13",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_52_55_train",
+      "source": 52,
+      "target": 55,
+      "mode": "train",
+      "line_ref": "S13",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_52_63_velo",
+      "source": 52,
+      "target": 63,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_52_66_velo",
+      "source": 52,
+      "target": 66,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_53_66_velo",
+      "source": 53,
+      "target": 66,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_54_55_velo",
+      "source": 54,
+      "target": 55,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_54_57_velo",
+      "source": 54,
+      "target": 57,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_55_56_velo",
+      "source": 55,
+      "target": 56,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_55_57_velo",
+      "source": 55,
+      "target": 57,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_55_65_velo",
+      "source": 55,
+      "target": 65,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_56_57_velo",
+      "source": 56,
+      "target": 57,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_56_65_velo",
+      "source": 56,
+      "target": 65,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_60_62_velo",
+      "source": 60,
+      "target": 62,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_60_62_bus",
+      "source": 60,
+      "target": 62,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_60_84_velo",
+      "source": 60,
+      "target": 84,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_61_62_bus",
+      "source": 61,
+      "target": 62,
+      "mode": "bus",
+      "line_ref": "128",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_61_83_velo",
+      "source": 61,
+      "target": 83,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_63_64_velo",
+      "source": 63,
+      "target": 64,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_63_64_bus",
+      "source": 63,
+      "target": 64,
+      "mode": "bus",
+      "line_ref": "170",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_64_73_velo",
+      "source": 64,
+      "target": 73,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_65_82_velo",
+      "source": 65,
+      "target": 82,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_67_69_velo",
+      "source": 67,
+      "target": 69,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_67_69_bus",
+      "source": 67,
+      "target": 69,
+      "mode": "bus",
+      "line_ref": "155",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_67_74_velo",
+      "source": 67,
+      "target": 74,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_67_78_velo",
+      "source": 67,
+      "target": 78,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_68_69_velo",
+      "source": 68,
+      "target": 69,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_68_69_bus",
+      "source": 68,
+      "target": 69,
+      "mode": "bus",
+      "line_ref": "155",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_68_71_velo",
+      "source": 68,
+      "target": 71,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_68_71_bus",
+      "source": 68,
+      "target": 71,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_68_75_velo",
+      "source": 68,
+      "target": 75,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_68_78_velo",
+      "source": 68,
+      "target": 78,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_68_78_bus",
+      "source": 68,
+      "target": 78,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_69_74_velo",
+      "source": 69,
+      "target": 74,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_69_78_velo",
+      "source": 69,
+      "target": 78,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_70_77_velo",
+      "source": 70,
+      "target": 77,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_70_77_bus",
+      "source": 70,
+      "target": 77,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_70_79_velo",
+      "source": 70,
+      "target": 79,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_70_79_bus",
+      "source": 70,
+      "target": 79,
+      "mode": "bus",
+      "line_ref": "128/150/160",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_70_80_velo",
+      "source": 70,
+      "target": 80,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_71_75_velo",
+      "source": 71,
+      "target": 75,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_71_76_velo",
+      "source": 71,
+      "target": 76,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_71_76_bus",
+      "source": 71,
+      "target": 76,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_72_80_velo",
+      "source": 72,
+      "target": 80,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_72_81_velo",
+      "source": 72,
+      "target": 81,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_72_81_bus",
+      "source": 72,
+      "target": 81,
+      "mode": "bus",
+      "line_ref": "160",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_72_82_velo",
+      "source": 72,
+      "target": 82,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_72_82_bus",
+      "source": 72,
+      "target": 82,
+      "mode": "bus",
+      "line_ref": "160",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_73_80_velo",
+      "source": 73,
+      "target": 80,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_73_81_velo",
+      "source": 73,
+      "target": 81,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_74_85_velo",
+      "source": 74,
+      "target": 85,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_75_76_velo",
+      "source": 75,
+      "target": 76,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_76_77_velo",
+      "source": 76,
+      "target": 77,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_76_77_bus",
+      "source": 76,
+      "target": 77,
+      "mode": "bus",
+      "line_ref": "150",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_77_79_velo",
+      "source": 77,
+      "target": 79,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_79_80_velo",
+      "source": 79,
+      "target": 80,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_79_80_bus",
+      "source": 79,
+      "target": 80,
+      "mode": "bus",
+      "line_ref": "160",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_80_81_velo",
+      "source": 80,
+      "target": 81,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_80_81_bus",
+      "source": 80,
+      "target": 81,
+      "mode": "bus",
+      "line_ref": "160",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_81_82_velo",
+      "source": 81,
+      "target": 82,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_83_84_velo",
+      "source": 83,
+      "target": 84,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_86_87_velo",
+      "source": 86,
+      "target": 87,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_86_88_velo",
+      "source": 86,
+      "target": 88,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_86_89_velo",
+      "source": 86,
+      "target": 89,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_86_91_velo",
+      "source": 86,
+      "target": 91,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_86_92_bus",
+      "source": 86,
+      "target": 92,
+      "mode": "bus",
+      "line_ref": "921",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_86_92_train",
+      "source": 86,
+      "target": 92,
+      "mode": "train",
+      "line_ref": "S6",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_87_89_velo",
+      "source": 87,
+      "target": 89,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_87_90_velo",
+      "source": 87,
+      "target": 90,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_87_91_velo",
+      "source": 87,
+      "target": 91,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_87_94_ship",
+      "source": 87,
+      "target": 94,
+      "mode": "ship",
+      "line_ref": "ZSG Rundfahrt",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_88_89_velo",
+      "source": 88,
+      "target": 89,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_88_90_velo",
+      "source": 88,
+      "target": 90,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_89_90_velo",
+      "source": 89,
+      "target": 90,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_91_93_velo",
+      "source": 91,
+      "target": 93,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_91_101_velo",
+      "source": 91,
+      "target": 101,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_92_93_velo",
+      "source": 92,
+      "target": 93,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_92_94_velo",
+      "source": 92,
+      "target": 94,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_92_95_velo",
+      "source": 92,
+      "target": 95,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_92_95_bus",
+      "source": 92,
+      "target": 95,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_92_97_bus",
+      "source": 92,
+      "target": 97,
+      "mode": "bus",
+      "line_ref": "922",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_92_100_velo",
+      "source": 92,
+      "target": 100,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_92_101_velo",
+      "source": 92,
+      "target": 101,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_92_102_train",
+      "source": 92,
+      "target": 102,
+      "mode": "train",
+      "line_ref": "S7",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_93_94_velo",
+      "source": 93,
+      "target": 94,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_93_97_velo",
+      "source": 93,
+      "target": 97,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_94_97_velo",
+      "source": 94,
+      "target": 97,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_94_101_velo",
+      "source": 94,
+      "target": 101,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_95_98_velo",
+      "source": 95,
+      "target": 98,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_95_98_bus",
+      "source": 95,
+      "target": 98,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_95_99_velo",
+      "source": 95,
+      "target": 99,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_95_105_velo",
+      "source": 95,
+      "target": 105,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_96_97_velo",
+      "source": 96,
+      "target": 97,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_96_99_velo",
+      "source": 96,
+      "target": 99,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_96_100_velo",
+      "source": 96,
+      "target": 100,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_97_100_velo",
+      "source": 97,
+      "target": 100,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_97_100_bus",
+      "source": 97,
+      "target": 100,
+      "mode": "bus",
+      "line_ref": "922",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_98_105_velo",
+      "source": 98,
+      "target": 105,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_98_105_bus",
+      "source": 98,
+      "target": 105,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_98_107_velo",
+      "source": 98,
+      "target": 107,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_99_100_velo",
+      "source": 99,
+      "target": 100,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_99_100_bus",
+      "source": 99,
+      "target": 100,
+      "mode": "bus",
+      "line_ref": "922",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_102_103_velo",
+      "source": 102,
+      "target": 103,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_102_104_velo",
+      "source": 102,
+      "target": 104,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_102_104_bus",
+      "source": 102,
+      "target": 104,
+      "mode": "bus",
+      "line_ref": "931/932",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_102_108_velo",
+      "source": 102,
+      "target": 108,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_102_108_train",
+      "source": 102,
+      "target": 108,
+      "mode": "train",
+      "line_ref": "S7",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_102_109_velo",
+      "source": 102,
+      "target": 109,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_103_104_velo",
+      "source": 103,
+      "target": 104,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_103_107_velo",
+      "source": 103,
+      "target": 107,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_104_106_velo",
+      "source": 104,
+      "target": 106,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_104_106_bus",
+      "source": 104,
+      "target": 106,
+      "mode": "bus",
+      "line_ref": "931/932",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_104_107_velo",
+      "source": 104,
+      "target": 107,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_105_106_velo",
+      "source": 105,
+      "target": 106,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_105_106_bus",
+      "source": 105,
+      "target": 106,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_105_107_velo",
+      "source": 105,
+      "target": 107,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_106_107_velo",
+      "source": 106,
+      "target": 107,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_106_112_bus",
+      "source": 106,
+      "target": 112,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_108_109_velo",
+      "source": 108,
+      "target": 109,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_108_110_velo",
+      "source": 108,
+      "target": 110,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_108_110_bus",
+      "source": 108,
+      "target": 110,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_108_111_bus",
+      "source": 108,
+      "target": 111,
+      "mode": "bus",
+      "line_ref": "925/940",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_108_113_velo",
+      "source": 108,
+      "target": 113,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_108_114_train",
+      "source": 108,
+      "target": 114,
+      "mode": "train",
+      "line_ref": "S7",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_109_110_velo",
+      "source": 109,
+      "target": 110,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_109_115_ship",
+      "source": 109,
+      "target": 115,
+      "mode": "ship",
+      "line_ref": "ZSG 3733",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_110_111_velo",
+      "source": 110,
+      "target": 111,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_110_112_velo",
+      "source": 110,
+      "target": 112,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_110_115_velo",
+      "source": 110,
+      "target": 115,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_110_118_velo",
+      "source": 110,
+      "target": 118,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_110_118_bus",
+      "source": 110,
+      "target": 118,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_111_112_velo",
+      "source": 111,
+      "target": 112,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_111_112_bus",
+      "source": 111,
+      "target": 112,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_111_113_velo",
+      "source": 111,
+      "target": 113,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_111_113_bus",
+      "source": 111,
+      "target": 113,
+      "mode": "bus",
+      "line_ref": "940",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_112_113_velo",
+      "source": 112,
+      "target": 113,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_114_115_velo",
+      "source": 114,
+      "target": 115,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_114_116_train",
+      "source": 114,
+      "target": 116,
+      "mode": "train",
+      "line_ref": "S7",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_114_117_bus",
+      "source": 114,
+      "target": 117,
+      "mode": "bus",
+      "line_ref": "952",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_114_118_velo",
+      "source": 114,
+      "target": 118,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": -1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_114_118_bus",
+      "source": 114,
+      "target": 118,
+      "mode": "bus",
+      "line_ref": "925",
+      "parallel_slot": 1,
+      "total_parallel_edges": 2
+    },
+    {
+      "id": "e_114_119_bus",
+      "source": 114,
+      "target": 119,
+      "mode": "bus",
+      "line_ref": "951/955",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_114_120_velo",
+      "source": 114,
+      "target": 120,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_115_118_velo",
+      "source": 115,
+      "target": 118,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_115_120_velo",
+      "source": 115,
+      "target": 120,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_116_117_velo",
+      "source": 116,
+      "target": 117,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_116_119_velo",
+      "source": 116,
+      "target": 119,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_116_120_velo",
+      "source": 116,
+      "target": 120,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_117_119_velo",
+      "source": 117,
+      "target": 119,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_117_120_velo",
+      "source": 117,
+      "target": 120,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    },
+    {
+      "id": "e_119_120_velo",
+      "source": 119,
+      "target": 120,
+      "mode": "velo",
+      "line_ref": "OSM / Veloweg",
+      "parallel_slot": 0,
+      "total_parallel_edges": 1
+    }
+  ]
+}

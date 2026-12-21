@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "map_labels": 38,
+    "velo_min_degree": 3,
+    "velo_max_degree": 6,
+    "velo_mean_degree": 3.5,
+    "velo_components": 2,
+    "public_components": 1,
+    "velo_bridges": 0,
+    "ship_crossings": 5,
+    "seataxi_expected": 42,
+    "seataxi": 42,
+    "by_mode": {
+      "velo": 210,
+      "bus": 99,
+      "train": 12,
+      "ship": 10,
+      "seataxi": 42
+    },
+    "nodes": 120,
+    "edges": 373,
+    "minimum_station_spacing_mm": 10.739,
+    "station_diameter_mm": 9.3,
+    "maximum_render_offset_mm": 7.39
+  }
+}

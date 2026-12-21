@@ -1,0 +1,2697 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Horgen Bahnhof",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2687662.8,
+        1235155.2
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Horgen",
+      "stop_ids": [
+        "8503204",
+        "8503855"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Horgen Schiffsstation",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2687708.3,
+        1235200.6
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "transport.opendata.ch: Horgen (See)",
+      "stop_ids": [
+        "8503672"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Horgen Oberdorf",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2687130.2,
+        1234843.0
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Horgen Oberdorf",
+      "stop_ids": [
+        "8502208",
+        "8573554"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Horgen Käpfnach",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2689198,
+        1234518.6
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SwissNames: Schwimmbadareal Käpfnach",
+      "stop_ids": [
+        "8590653"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Horgen Fähre",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2688243.2,
+        1234921.4
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SwissNames: Verladestation Horgen",
+      "stop_ids": [
+        "8590659"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Horgen Waldegg",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2688561.0,
+        1233356.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Horgen, Waldegg",
+      "stop_ids": [
+        "8503899"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Horgen Waidli",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2688331.0,
+        1234340.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Horgen, Waidli",
+      "stop_ids": [
+        "8577867"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Horgen Panorama",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2686901.0,
+        1234799.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Horgen, Panorama",
+      "stop_ids": [
+        "8590655"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Horgen Bocken",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2688723.0,
+        1233288.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Horgen, Bocken",
+      "stop_ids": [
+        "8588416"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Horgen Hüttenstrasse",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2689219.0,
+        1232674.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Horgen, Hüttenstrasse",
+      "stop_ids": [
+        "8593250"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Au ZH Bahnhof",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691230.3,
+        1233578.4
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Au ZH",
+      "stop_ids": [
+        "8503205",
+        "8590493"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Halbinsel Au",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691597.0,
+        1233984.0
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schiff Halbinsel Au",
+      "stop_ids": [
+        "8503671"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Au Seeufer",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690390.8,
+        1233919.4
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schwimmbadareal Bad (ZH) - Wädenswil",
+      "stop_ids": []
+    },
+    {
+      "id": 14,
+      "name": "Au Unter Ort",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690344.0,
+        1233723.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Au ZH, Unter Ort",
+      "stop_ids": [
+        "8590502"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Au Gwad",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692291.0,
+        1232782.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Au ZH, Gwad",
+      "stop_ids": [
+        "8590495"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Au Aubrücke",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691667.0,
+        1233481.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Au ZH, Aubrücke",
+      "stop_ids": [
+        "8590491"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Au Naglikon",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690601.0,
+        1233702.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Au ZH, Naglikonerweg",
+      "stop_ids": [
+        "8590497"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Au Moosacher",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690903.0,
+        1232860.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Au ZH, Moosacher",
+      "stop_ids": [
+        "8590496"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Au Appital",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691327.0,
+        1232882.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Au ZH, Appital",
+      "stop_ids": [
+        "8590490"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Wädenswil Bahnhof",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693645.1,
+        1231668.2
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Wädenswil",
+      "stop_ids": [
+        "8503206",
+        "8503798"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Wädenswil Schiffsstation",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693653.0,
+        1231761.0
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schiff Wädenswil (See)",
+      "stop_ids": [
+        "8503670"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Wädenswil Schloss",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693782.2,
+        1230864.8
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Flurname swisstopo Schloss (ZH) - Wädenswil",
+      "stop_ids": []
+    },
+    {
+      "id": 23,
+      "name": "ZHAW Grüental",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693839.0,
+        1230462.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Campus Grüental",
+      "stop_ids": [
+        "8581417"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Reidbach",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694592.0,
+        1230585.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Campus Reidbach",
+      "stop_ids": [
+        "8588798",
+        "8590867"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Giessen",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694228.0,
+        1231051.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Giessen",
+      "stop_ids": [
+        "8590860"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Neubühl",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2690631.2,
+        1231915.9
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Ort Neubühl (ZH) - Wädenswil",
+      "stop_ids": []
+    },
+    {
+      "id": 27,
+      "name": "Wädenswil Glärnisch",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693080.0,
+        1231739.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Glärnisch",
+      "stop_ids": [
+        "8590861"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Wädenswil Gulmenmatt",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692480.0,
+        1231892.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Gulmenmatt",
+      "stop_ids": [
+        "8573574"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Wädenswil Frohmatt",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692688.0,
+        1231700.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Frohmatt",
+      "stop_ids": [
+        "8590859"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Wädenswil Neudorf",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692919.0,
+        1231882.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Neudorf",
+      "stop_ids": [
+        "8590866"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Wädenswil Tiefenhofweiher",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692495.0,
+        1232175.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Tiefenhofweiher",
+      "stop_ids": [
+        "8590873"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Wädenswil Büelen",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2692578.0,
+        1231998.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Büelen",
+      "stop_ids": [
+        "8590855"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Wädenswil Eichweid",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693699.0,
+        1230452.8
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Wädenswil, Eichweid",
+      "stop_ids": [
+        "8590857"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Wädenswil Boller",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694182.0,
+        1230808.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Boller",
+      "stop_ids": [
+        "8590854"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Wädenswil Hangenmoos",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2691966.0,
+        1232198.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Hangenmoos",
+      "stop_ids": [
+        "8503795"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Wädenswil Schlossbergstrasse",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693651.0,
+        1231210.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Schlossbergstrasse",
+      "stop_ids": [
+        "8590868"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Richterswil Bahnhof",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2696125.4,
+        1229380.9
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Richterswil",
+      "stop_ids": [
+        "8503207",
+        "8576106"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Richterswil See",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2696110.0,
+        1229461.0
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schiff Richterswil (See)",
+      "stop_ids": [
+        "8503669"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Richterswil Burghalden",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2695006.9,
+        1229396.2
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Burghalden",
+      "stop_ids": [
+        "8503287"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Samstagern Drei Eichen",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694082.0,
+        1227538.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Samstagern, Drei Eichen",
+      "stop_ids": [
+        "8576124"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Samstagern Fälmis",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2693893.6,
+        1227311.2
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Samstagern, Fälmis",
+      "stop_ids": [
+        "8576123"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Richterswil Obermatt",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694504.0,
+        1228836.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Richterswil, Obermatt",
+      "stop_ids": [
+        "8576117"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Samstagern Frohberg",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694579.9,
+        1228343.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Samstagern, Frohberg",
+      "stop_ids": [
+        "8576118"
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Samstagern Sagenbach",
+      "sector": "A_Linkes_Seeufer",
+      "coords_lv95": [
+        2694205.8,
+        1228104.2
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Samstagern, Sagenbach",
+      "stop_ids": [
+        "8576119"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Burgruine Alt-Wädenswil",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694443.8,
+        1229943.4
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Historisches Areal Burgruine Alt Wädenswil (ZH) - Richterswil",
+      "stop_ids": []
+    },
+    {
+      "id": 46,
+      "name": "Stocken",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2690712.5,
+        1231397.8
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Ort Stocken (ZH) - Wädenswil",
+      "stop_ids": []
+    },
+    {
+      "id": 47,
+      "name": "Beichlen",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692772.4,
+        1229213.6
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Wädenswil, Beichlen",
+      "stop_ids": [
+        "8573569"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Herrlisberg",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692505.0,
+        1230609.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Herrlisberg",
+      "stop_ids": [
+        "8503869"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Oedischwänd",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2691536.0,
+        1231316.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Oedischwend",
+      "stop_ids": [
+        "8573571"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Neuguet",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694247.2,
+        1229650.4
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Ort Neuguet (ZH) - Wädenswil",
+      "stop_ids": []
+    },
+    {
+      "id": 51,
+      "name": "Tanne",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692559.9,
+        1228698.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Schönenberg ZH, Tanne",
+      "stop_ids": [
+        "8502954"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Samstagern Bahnhof",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694527.4,
+        1227484.2
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Samstagern",
+      "stop_ids": [
+        "8503286",
+        "8576126"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Samstagern Grüenfeld",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694614.2,
+        1228235.5
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Grüenfeld",
+      "stop_ids": [
+        "8503293"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Blatt (Wollerau)",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2696756.2,
+        1228049.4
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Blatt (SZ) - Wollerau",
+      "stop_ids": []
+    },
+    {
+      "id": 55,
+      "name": "Schindellegi-Feusisberg Bahnhof",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2696327.2,
+        1225829.5
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Schindellegi-Feusisberg",
+      "stop_ids": [
+        "8503285",
+        "8573819"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Schindellegi Dorf / Kirche",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2696524.0,
+        1225637.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Schindellegi, Kirche",
+      "stop_ids": [
+        "8573818"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Feusisberg Dorf",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2699175.0,
+        1227081.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Feusisberg, Gemeindehaus",
+      "stop_ids": [
+        "8503761"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Wädenswil Feld",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692868.0,
+        1229907.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Feld",
+      "stop_ids": [
+        "8573570"
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Wädenswil Tobelrain",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2692438.0,
+        1231814.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Tobelrain",
+      "stop_ids": [
+        "8590875"
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Wädenswil Chalchtaren",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2691006.1,
+        1231747.3
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Wädenswil, Chalchtaren",
+      "stop_ids": [
+        "8573572"
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Wädenswil Gisenrüti",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2691601.0,
+        1229743.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Wädenswil, Gisenrüti",
+      "stop_ids": [
+        "8503868"
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Wädenswil Hintere Rüti West",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2690671.9,
+        1232337.6
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Wädenswil, Hintere Rüti West",
+      "stop_ids": [
+        "8573573"
+      ]
+    },
+    {
+      "id": 63,
+      "name": "Samstagern Im Walder",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2694000.0,
+        1227815.2
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Samstagern, Im Walder",
+      "stop_ids": [
+        "8576120"
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Samstagern Zopfschmitten",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2693737.2,
+        1227553.8
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Samstagern, Zopfschmitten",
+      "stop_ids": [
+        "8576122"
+      ]
+    },
+    {
+      "id": 65,
+      "name": "Hüttnersee Bad",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2693899.2,
+        1226697.4
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schwimmbadareal Bad (ZH) - Wädenswil",
+      "stop_ids": []
+    },
+    {
+      "id": 66,
+      "name": "Sternenweiher",
+      "sector": "B_Waedenswiler_Berg",
+      "coords_lv95": [
+        2695021.0,
+        1227961.4
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Staudamm Sternenweiher (ZH) - Richterswil",
+      "stop_ids": []
+    },
+    {
+      "id": 67,
+      "name": "Hirzel Kirche",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2688455.0,
+        1230233.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Hirzel, Kirche",
+      "stop_ids": [
+        "8573563"
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Hirzel Spitzen",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2689415.0,
+        1229570.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Hirzel, Spitzen",
+      "stop_ids": [
+        "8573565"
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Hirzel Wässeri",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2688686.0,
+        1229898.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Hirzel, Wässeri",
+      "stop_ids": [
+        "8507447"
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Schönenberg Dorfhuus",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2691354.0,
+        1227593.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Schönenberg ZH, Dorfhuus",
+      "stop_ids": [
+        "8596115"
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Schönenberg Müsli",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2689683.4,
+        1228949.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Schönenberg ZH, Müsli",
+      "stop_ids": [
+        "8503897"
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Hütten Schulhaus",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2693047.0,
+        1225664.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Hütten, Schulhaus",
+      "stop_ids": [
+        "8588508"
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Hütten Laubegg",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2692741.0,
+        1226997.8
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Ort Untere Laubegg (ZH) - Richterswil",
+      "stop_ids": []
+    },
+    {
+      "id": 74,
+      "name": "Sihlbrugg",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2686527.2,
+        1230336.1
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Ort Sihlbrugg (ZH) - Horgen",
+      "stop_ids": []
+    },
+    {
+      "id": 75,
+      "name": "Sihlsprung",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2689069.5,
+        1228404.2
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Flurname swisstopo Sihlsprung (ZH) - Horgen",
+      "stop_ids": []
+    },
+    {
+      "id": 76,
+      "name": "Schönenberg Aesch",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2689737.0,
+        1228387.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Schönenberg ZH, Aesch",
+      "stop_ids": [
+        "8573566"
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Schönenberg Neubad",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2690710.0,
+        1227696.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Schönenberg ZH, Neubad",
+      "stop_ids": [
+        "8573567"
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Hirzel Vordere Siten",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2688790.0,
+        1230066.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Hirzel, Vorderi Siten",
+      "stop_ids": [
+        "8507445"
+      ]
+    },
+    {
+      "id": 79,
+      "name": "Schönenberg Sonne",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2691461.0,
+        1227294.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Schönenberg ZH, Sonne",
+      "stop_ids": [
+        "8573579"
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Schönenberg Wolfbühl",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2691981.0,
+        1226625.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Schönenberg ZH, Wolfbühl",
+      "stop_ids": [
+        "8573580"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Hütten Segel",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2692225,
+        1226348
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Hütten, Segel",
+      "stop_ids": [
+        "8503865"
+      ]
+    },
+    {
+      "id": 82,
+      "name": "Hütten Schöntal",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2693336.0,
+        1225775.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Hütten, Schöntal",
+      "stop_ids": [
+        "8502760"
+      ]
+    },
+    {
+      "id": 83,
+      "name": "Hirzel Mugern",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2690710.5,
+        1230161.4
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Ort Mugeren (ZH) - Wädenswil",
+      "stop_ids": []
+    },
+    {
+      "id": 84,
+      "name": "Hirzel Chotten",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2690489.2,
+        1230824.4
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Ort Chotten (ZH) - Wädenswil",
+      "stop_ids": []
+    },
+    {
+      "id": 85,
+      "name": "Sihlbrugg Station",
+      "sector": "C_Zimmerberg_Sihltal",
+      "coords_lv95": [
+        2686280.5,
+        1233056.4
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Ort Sihlbrugg Station (ZH) - Horgen",
+      "stop_ids": []
+    },
+    {
+      "id": 86,
+      "name": "Herrliberg-Feldmeilen Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2688826.2,
+        1237434.1
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Herrliberg-Feldmeilen",
+      "stop_ids": [
+        "8503103",
+        "8588011",
+        "8595723",
+        "8590647"
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Herrliberg See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2688600.0,
+        1237615.0
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schiff Herrliberg (See)",
+      "stop_ids": [
+        "8503660"
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Herrliberg Wetzwil",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2690170.0,
+        1238887.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Herrliberg, Wetzwil",
+      "stop_ids": [
+        "8590646"
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Herrliberg Dorf",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2689103.0,
+        1238010.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Herrliberg, Oberdorfweg",
+      "stop_ids": [
+        "8590643"
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Herrliberg Vogtei",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2688585.0,
+        1238301.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Herrliberg, Vogtei",
+      "stop_ids": [
+        "8588010"
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Feldmeilen",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2689464.0,
+        1236946.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: haltestellen_ Feldmeilen Wendeanlage",
+      "stop_ids": [
+        "8518251"
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Meilen Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2691235.3,
+        1236134.9
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Meilen",
+      "stop_ids": [
+        "8503104",
+        "8576080"
+      ]
+    },
+    {
+      "id": 93,
+      "name": "Meilen Autofähre",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2690780,
+        1235901.8
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SwissNames: Verladestation Meilen",
+      "stop_ids": []
+    },
+    {
+      "id": 94,
+      "name": "Meilen See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2690938.0,
+        1235879.0
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schiff Meilen (See)",
+      "stop_ids": [
+        "8503661"
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Meilen Obermeilen",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2692033.0,
+        1235595.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Meilen, Obermeilen",
+      "stop_ids": [
+        "8576083"
+      ]
+    },
+    {
+      "id": 96,
+      "name": "Meilen Bergmeilen",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2692314.8,
+        1237853.5
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Gebiet Bergmeilen (ZH) - Egg,Meilen,Uetikon am See,Herrliberg",
+      "stop_ids": []
+    },
+    {
+      "id": 97,
+      "name": "Meilen Allmend",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2691528.0,
+        1236275.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Meilen, Allmend",
+      "stop_ids": [
+        "8588014"
+      ]
+    },
+    {
+      "id": 98,
+      "name": "Meilen Weid",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693091.9,
+        1235751.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Meilen, Weid",
+      "stop_ids": [
+        "8576085"
+      ]
+    },
+    {
+      "id": 99,
+      "name": "Meilen Halten",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2692222.0,
+        1236319.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Meilen, Halten",
+      "stop_ids": [
+        "8588024"
+      ]
+    },
+    {
+      "id": 100,
+      "name": "Meilen Ormis",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2691893.0,
+        1236254.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Meilen, Ormis",
+      "stop_ids": [
+        "8588027"
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Meilen Ländisch",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2690235.5,
+        1236611.1
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Flurname swisstopo Ländisch (ZH) - Meilen",
+      "stop_ids": []
+    },
+    {
+      "id": 102,
+      "name": "Uetikon Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693863.0,
+        1234976.7
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Uetikon",
+      "stop_ids": [
+        "8503105",
+        "8587951"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Uetikon See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693625.0,
+        1234927.0
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schiff Uetikon am See (See)",
+      "stop_ids": [
+        "8503663"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Uetikon Zentrum / Gemeindehaus",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693947.0,
+        1235365.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Uetikon am See, Gemeindehaus",
+      "stop_ids": [
+        "8588046"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Uetikon Grossdorf",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693503.2,
+        1235796.7
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "transport.opendata.ch: Uetikon am See, Grossdorf",
+      "stop_ids": [
+        "8576086"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Uetikon Kleindorf",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2694141.0,
+        1235566.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Uetikon am See, Kleindorf",
+      "stop_ids": [
+        "8503363"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "Uetikon Riedsteg",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2693766.0,
+        1235531.6
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Riedsteg (ZH) - Uetikon am See",
+      "stop_ids": []
+    },
+    {
+      "id": 108,
+      "name": "Männedorf Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2694899.5,
+        1234370.2
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Männedorf",
+      "stop_ids": [
+        "8503106",
+        "8576029"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "Männedorf See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2694654.0,
+        1234296.0
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schiff Männedorf (See)",
+      "stop_ids": [
+        "8503664"
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Männedorf Spital",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2695249.0,
+        1234128.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Männedorf, Spital",
+      "stop_ids": [
+        "8587683"
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Männedorf Auf Dorf",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2695750.0,
+        1234791.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Männedorf, Auf Dorf",
+      "stop_ids": [
+        "8503187"
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Männedorf Boldern",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2695438.0,
+        1234966.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Männedorf, Boldernstrasse",
+      "stop_ids": [
+        "8576089"
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Männedorf Widenbad",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2696291.0,
+        1235289.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Männedorf, Widenbad",
+      "stop_ids": [
+        "8587942"
+      ]
+    },
+    {
+      "id": 114,
+      "name": "Stäfa Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2697140.8,
+        1232972.3
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Stäfa",
+      "stop_ids": [
+        "8503107",
+        "8576101"
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Stäfa See",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2696901.0,
+        1232766.0
+      ],
+      "is_shoreline": true,
+      "rail": false,
+      "source": "swisstopo SearchServer: Schiff Stäfa (See)",
+      "stop_ids": [
+        "8503665"
+      ]
+    },
+    {
+      "id": 116,
+      "name": "Ürikon Bahnhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2699494.3,
+        1232492.4
+      ],
+      "is_shoreline": false,
+      "rail": true,
+      "source": "transport.opendata.ch: Uerikon",
+      "stop_ids": [
+        "8503108",
+        "8576081"
+      ]
+    },
+    {
+      "id": 117,
+      "name": "Stäfa Kehlhof",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2698257.0,
+        1232285.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Stäfa, Kehlhof",
+      "stop_ids": [
+        "8503359"
+      ]
+    },
+    {
+      "id": 118,
+      "name": "Stäfa Strandbad",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2696556.0,
+        1233017.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Stäfa, Strandbad",
+      "stop_ids": [
+        "8588139"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "Stäfa Laubisrüti",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2699127.0,
+        1232792.0
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Bus Stäfa, Laubisrüti",
+      "stop_ids": [
+        "8503361"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "Stäfa Oberhausen",
+      "sector": "D_Rechtes_Seeufer",
+      "coords_lv95": [
+        2697345.0,
+        1233000.2
+      ],
+      "is_shoreline": false,
+      "rail": false,
+      "source": "swisstopo SearchServer: Quartierteil Oberhausen (ZH) - Stäfa",
+      "stop_ids": []
+    }
+  ],
+  "bus": [
+    {
+      "source": 1,
+      "target": 3,
+      "line_ref": "131"
+    },
+    {
+      "source": 1,
+      "target": 4,
+      "line_ref": "134"
+    },
+    {
+      "source": 1,
+      "target": 5,
+      "line_ref": "121"
+    },
+    {
+      "source": 1,
+      "target": 6,
+      "line_ref": "150"
+    },
+    {
+      "source": 1,
+      "target": 7,
+      "line_ref": "132/150"
+    },
+    {
+      "source": 1,
+      "target": 8,
+      "line_ref": "133"
+    },
+    {
+      "source": 1,
+      "target": 9,
+      "line_ref": "150"
+    },
+    {
+      "source": 3,
+      "target": 6,
+      "line_ref": "131"
+    },
+    {
+      "source": 3,
+      "target": 9,
+      "line_ref": "131"
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "line_ref": "121"
+    },
+    {
+      "source": 4,
+      "target": 11,
+      "line_ref": "121"
+    },
+    {
+      "source": 4,
+      "target": 17,
+      "line_ref": "121"
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "line_ref": "150"
+    },
+    {
+      "source": 6,
+      "target": 10,
+      "line_ref": "131/150"
+    },
+    {
+      "source": 7,
+      "target": 9,
+      "line_ref": "132/150"
+    },
+    {
+      "source": 9,
+      "target": 10,
+      "line_ref": "131/150"
+    },
+    {
+      "source": 10,
+      "target": 35,
+      "line_ref": "131"
+    },
+    {
+      "source": 10,
+      "target": 62,
+      "line_ref": "131"
+    },
+    {
+      "source": 10,
+      "target": 78,
+      "line_ref": "150"
+    },
+    {
+      "source": 11,
+      "target": 16,
+      "line_ref": "121"
+    },
+    {
+      "source": 11,
+      "target": 17,
+      "line_ref": "121"
+    },
+    {
+      "source": 14,
+      "target": 17,
+      "line_ref": "121"
+    },
+    {
+      "source": 15,
+      "target": 18,
+      "line_ref": "122"
+    },
+    {
+      "source": 15,
+      "target": 19,
+      "line_ref": "122"
+    },
+    {
+      "source": 15,
+      "target": 20,
+      "line_ref": "122"
+    },
+    {
+      "source": 16,
+      "target": 20,
+      "line_ref": "121"
+    },
+    {
+      "source": 18,
+      "target": 62,
+      "line_ref": "122"
+    },
+    {
+      "source": 20,
+      "target": 23,
+      "line_ref": "123/126/160"
+    },
+    {
+      "source": 20,
+      "target": 24,
+      "line_ref": "125"
+    },
+    {
+      "source": 20,
+      "target": 25,
+      "line_ref": "120"
+    },
+    {
+      "source": 20,
+      "target": 27,
+      "line_ref": "123/127/128/131/150"
+    },
+    {
+      "source": 20,
+      "target": 36,
+      "line_ref": "125"
+    },
+    {
+      "source": 20,
+      "target": 58,
+      "line_ref": "160"
+    },
+    {
+      "source": 23,
+      "target": 33,
+      "line_ref": "123/126/160"
+    },
+    {
+      "source": 24,
+      "target": 34,
+      "line_ref": "125"
+    },
+    {
+      "source": 25,
+      "target": 37,
+      "line_ref": "120"
+    },
+    {
+      "source": 27,
+      "target": 28,
+      "line_ref": "123/128/131/150"
+    },
+    {
+      "source": 27,
+      "target": 29,
+      "line_ref": "127"
+    },
+    {
+      "source": 27,
+      "target": 30,
+      "line_ref": "127"
+    },
+    {
+      "source": 28,
+      "target": 35,
+      "line_ref": "128/131/150"
+    },
+    {
+      "source": 28,
+      "target": 59,
+      "line_ref": "123"
+    },
+    {
+      "source": 29,
+      "target": 32,
+      "line_ref": "127"
+    },
+    {
+      "source": 30,
+      "target": 31,
+      "line_ref": "127"
+    },
+    {
+      "source": 31,
+      "target": 32,
+      "line_ref": "127"
+    },
+    {
+      "source": 33,
+      "target": 58,
+      "line_ref": "160"
+    },
+    {
+      "source": 33,
+      "target": 59,
+      "line_ref": "123/126"
+    },
+    {
+      "source": 34,
+      "target": 36,
+      "line_ref": "125"
+    },
+    {
+      "source": 35,
+      "target": 59,
+      "line_ref": "126"
+    },
+    {
+      "source": 35,
+      "target": 60,
+      "line_ref": "150"
+    },
+    {
+      "source": 35,
+      "target": 61,
+      "line_ref": "128"
+    },
+    {
+      "source": 35,
+      "target": 62,
+      "line_ref": "126/128/131/150"
+    },
+    {
+      "source": 37,
+      "target": 42,
+      "line_ref": "170"
+    },
+    {
+      "source": 40,
+      "target": 41,
+      "line_ref": "170"
+    },
+    {
+      "source": 40,
+      "target": 52,
+      "line_ref": "170"
+    },
+    {
+      "source": 41,
+      "target": 64,
+      "line_ref": "170"
+    },
+    {
+      "source": 42,
+      "target": 43,
+      "line_ref": "170"
+    },
+    {
+      "source": 43,
+      "target": 44,
+      "line_ref": "170"
+    },
+    {
+      "source": 44,
+      "target": 63,
+      "line_ref": "170"
+    },
+    {
+      "source": 47,
+      "target": 51,
+      "line_ref": "150/160"
+    },
+    {
+      "source": 47,
+      "target": 58,
+      "line_ref": "150/160"
+    },
+    {
+      "source": 48,
+      "target": 49,
+      "line_ref": "150"
+    },
+    {
+      "source": 48,
+      "target": 58,
+      "line_ref": "150"
+    },
+    {
+      "source": 49,
+      "target": 60,
+      "line_ref": "150"
+    },
+    {
+      "source": 51,
+      "target": 61,
+      "line_ref": "128"
+    },
+    {
+      "source": 51,
+      "target": 70,
+      "line_ref": "128/150/160"
+    },
+    {
+      "source": 60,
+      "target": 62,
+      "line_ref": "150"
+    },
+    {
+      "source": 61,
+      "target": 62,
+      "line_ref": "128"
+    },
+    {
+      "source": 63,
+      "target": 64,
+      "line_ref": "170"
+    },
+    {
+      "source": 67,
+      "target": 69,
+      "line_ref": "155"
+    },
+    {
+      "source": 68,
+      "target": 69,
+      "line_ref": "155"
+    },
+    {
+      "source": 68,
+      "target": 71,
+      "line_ref": "150"
+    },
+    {
+      "source": 68,
+      "target": 78,
+      "line_ref": "150"
+    },
+    {
+      "source": 70,
+      "target": 77,
+      "line_ref": "150"
+    },
+    {
+      "source": 70,
+      "target": 79,
+      "line_ref": "128/150/160"
+    },
+    {
+      "source": 71,
+      "target": 76,
+      "line_ref": "150"
+    },
+    {
+      "source": 72,
+      "target": 81,
+      "line_ref": "160"
+    },
+    {
+      "source": 72,
+      "target": 82,
+      "line_ref": "160"
+    },
+    {
+      "source": 76,
+      "target": 77,
+      "line_ref": "150"
+    },
+    {
+      "source": 79,
+      "target": 80,
+      "line_ref": "160"
+    },
+    {
+      "source": 80,
+      "target": 81,
+      "line_ref": "160"
+    },
+    {
+      "source": 86,
+      "target": 92,
+      "line_ref": "921"
+    },
+    {
+      "source": 92,
+      "target": 95,
+      "line_ref": "925"
+    },
+    {
+      "source": 92,
+      "target": 97,
+      "line_ref": "922"
+    },
+    {
+      "source": 95,
+      "target": 98,
+      "line_ref": "925"
+    },
+    {
+      "source": 97,
+      "target": 100,
+      "line_ref": "922"
+    },
+    {
+      "source": 98,
+      "target": 105,
+      "line_ref": "925"
+    },
+    {
+      "source": 99,
+      "target": 100,
+      "line_ref": "922"
+    },
+    {
+      "source": 102,
+      "target": 104,
+      "line_ref": "931/932"
+    },
+    {
+      "source": 104,
+      "target": 106,
+      "line_ref": "931/932"
+    },
+    {
+      "source": 105,
+      "target": 106,
+      "line_ref": "925"
+    },
+    {
+      "source": 106,
+      "target": 112,
+      "line_ref": "925"
+    },
+    {
+      "source": 108,
+      "target": 110,
+      "line_ref": "925"
+    },
+    {
+      "source": 108,
+      "target": 111,
+      "line_ref": "925/940"
+    },
+    {
+      "source": 110,
+      "target": 118,
+      "line_ref": "925"
+    },
+    {
+      "source": 111,
+      "target": 112,
+      "line_ref": "925"
+    },
+    {
+      "source": 111,
+      "target": 113,
+      "line_ref": "940"
+    },
+    {
+      "source": 114,
+      "target": 117,
+      "line_ref": "952"
+    },
+    {
+      "source": 114,
+      "target": 118,
+      "line_ref": "925"
+    },
+    {
+      "source": 114,
+      "target": 119,
+      "line_ref": "951/955"
+    }
+  ],
+  "train": [
+    {
+      "source": 1,
+      "target": 11,
+      "line_ref": "S2/S8"
+    },
+    {
+      "source": 11,
+      "target": 20,
+      "line_ref": "S2/S8"
+    },
+    {
+      "source": 20,
+      "target": 37,
+      "line_ref": "S2/S8"
+    },
+    {
+      "source": 20,
+      "target": 39,
+      "line_ref": "S13"
+    },
+    {
+      "source": 39,
+      "target": 53,
+      "line_ref": "S13"
+    },
+    {
+      "source": 53,
+      "target": 52,
+      "line_ref": "S13"
+    },
+    {
+      "source": 52,
+      "target": 55,
+      "line_ref": "S13"
+    },
+    {
+      "source": 86,
+      "target": 92,
+      "line_ref": "S6"
+    },
+    {
+      "source": 92,
+      "target": 102,
+      "line_ref": "S7"
+    },
+    {
+      "source": 102,
+      "target": 108,
+      "line_ref": "S7"
+    },
+    {
+      "source": 108,
+      "target": 114,
+      "line_ref": "S7"
+    },
+    {
+      "source": 114,
+      "target": 116,
+      "line_ref": "S7"
+    }
+  ],
+  "ship": [
+    {
+      "source": 5,
+      "target": 93,
+      "line_ref": "Autofähre"
+    },
+    {
+      "source": 21,
+      "target": 109,
+      "line_ref": "ZSG 3733"
+    },
+    {
+      "source": 21,
+      "target": 115,
+      "line_ref": "ZSG 3733"
+    },
+    {
+      "source": 12,
+      "target": 94,
+      "line_ref": "ZSG Rundfahrt"
+    },
+    {
+      "source": 2,
+      "target": 94,
+      "line_ref": "ZSG Rundfahrt"
+    },
+    {
+      "source": 2,
+      "target": 12,
+      "line_ref": "ZSG Rundfahrt"
+    },
+    {
+      "source": 12,
+      "target": 21,
+      "line_ref": "ZSG Rundfahrt"
+    },
+    {
+      "source": 21,
+      "target": 38,
+      "line_ref": "ZSG Rundfahrt"
+    },
+    {
+      "source": 87,
+      "target": 94,
+      "line_ref": "ZSG Rundfahrt"
+    },
+    {
+      "source": 109,
+      "target": 115,
+      "line_ref": "ZSG 3733"
+    }
+  ],
+  "map_labels": [
+    {
+      "text": "AU ZH",
+      "type": "municipality",
+      "coords_lv95": [
+        2691419.0,
+        1233052.0
+      ]
+    },
+    {
+      "text": "FEUSISBERG",
+      "type": "municipality",
+      "coords_lv95": [
+        2699281.0,
+        1227105.0
+      ]
+    },
+    {
+      "text": "HERRLIBERG",
+      "type": "municipality",
+      "coords_lv95": [
+        2689154.0,
+        1237986.0
+      ]
+    },
+    {
+      "text": "HIRZEL",
+      "type": "municipality",
+      "coords_lv95": [
+        2688865.0,
+        1229989.0
+      ]
+    },
+    {
+      "text": "HORGEN",
+      "type": "municipality",
+      "coords_lv95": [
+        2687626.0,
+        1235092.0
+      ]
+    },
+    {
+      "text": "HÜTTEN",
+      "type": "municipality",
+      "coords_lv95": [
+        2692742.0,
+        1225629.0
+      ]
+    },
+    {
+      "text": "MEILEN",
+      "type": "municipality",
+      "coords_lv95": [
+        2691259.0,
+        1236112.0
+      ]
+    },
+    {
+      "text": "MÄNNEDORF",
+      "type": "municipality",
+      "coords_lv95": [
+        2695221.0,
+        1234340.0
+      ]
+    },
+    {
+      "text": "RICHTERSWIL",
+      "type": "municipality",
+      "coords_lv95": [
+        2696000.0,
+        1229448.0
+      ]
+    },
+    {
+      "text": "SAMSTAGERN",
+      "type": "municipality",
+      "coords_lv95": [
+        2693743.0,
+        1227594.0
+      ]
+    },
+    {
+      "text": "SCHINDELLEGI",
+      "type": "municipality",
+      "coords_lv95": [
+        2696622.0,
+        1225576.0
+      ]
+    },
+    {
+      "text": "SCHÖNENBERG",
+      "type": "municipality",
+      "coords_lv95": [
+        2691364.0,
+        1227649.0
+      ]
+    },
+    {
+      "text": "STÄFA",
+      "type": "municipality",
+      "coords_lv95": [
+        2697197.0,
+        1233044.0
+      ]
+    },
+    {
+      "text": "UETIKON",
+      "type": "municipality",
+      "coords_lv95": [
+        2693687.0,
+        1235777.0
+      ]
+    },
+    {
+      "text": "WÄDENSWIL",
+      "type": "municipality",
+      "coords_lv95": [
+        2693568.0,
+        1231739.0
+      ]
+    },
+    {
+      "text": "Beichlen",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2692772.4,
+        1229213.6
+      ]
+    },
+    {
+      "text": "Blatt",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2696756.2,
+        1228049.4
+      ]
+    },
+    {
+      "text": "Burgruine Alt-Wädenswil",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2694443.8,
+        1229943.4
+      ]
+    },
+    {
+      "text": "Feldmeilen",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2689059.0,
+        1237039.0
+      ]
+    },
+    {
+      "text": "Halbinsel Au",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2691597.0,
+        1233984.0
+      ]
+    },
+    {
+      "text": "Herrlisberg",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2692511.0,
+        1230524.0
+      ]
+    },
+    {
+      "text": "Horgenberg",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2687006.0,
+        1233638.0
+      ]
+    },
+    {
+      "text": "Hüttnersee",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2693899.2,
+        1226697.4
+      ]
+    },
+    {
+      "text": "Kehlhof",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2698285.0,
+        1232291.0
+      ]
+    },
+    {
+      "text": "Neuguet",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2694247.2,
+        1229650.4
+      ]
+    },
+    {
+      "text": "Oedischwänd",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2691536.0,
+        1231316.0
+      ]
+    },
+    {
+      "text": "Pfannenstiel",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2693223.2,
+        1238668.87
+      ]
+    },
+    {
+      "text": "Reidbach",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2694592.0,
+        1230585.0
+      ]
+    },
+    {
+      "text": "Sihlbrugg",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2686217.0,
+        1230214.0
+      ]
+    },
+    {
+      "text": "Sihlsprung",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2689069.5,
+        1228404.2
+      ]
+    },
+    {
+      "text": "Spitzen",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2689477.0,
+        1229519.0
+      ]
+    },
+    {
+      "text": "Sternenweiher",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2695021.0,
+        1227961.4
+      ]
+    },
+    {
+      "text": "Stocken",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2690712.5,
+        1231397.8
+      ]
+    },
+    {
+      "text": "Tanne",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2692559.9,
+        1228698.0
+      ]
+    },
+    {
+      "text": "Uerikon",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2699778.0,
+        1232631.0
+      ]
+    },
+    {
+      "text": "Wetzwil",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2690254.0,
+        1238877.0
+      ]
+    },
+    {
+      "text": "ZHAW Grüental",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2693839.0,
+        1230462.0
+      ]
+    },
+    {
+      "text": "Zimmerberg",
+      "type": "landmark_flur",
+      "coords_lv95": [
+        2687156.0,
+        1231973.0
+      ]
+    }
+  ]
+}
