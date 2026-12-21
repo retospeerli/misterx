@@ -1,6 +1,7 @@
 // Shared-corridor engraving in *print millimetres*, independent of endpoints.
 // All source coordinates remain unchanged in the project.
-import {worldToPaper,dist,projection,OUTER} from './core.mjs?v=2.1.0';
+import {worldToPaper,dist,projection,OUTER,shapeOf,capsuleAxis,capsuleBounds,capsuleDistance,capsuleArc,segmentDistance} from './core.mjs?v=2.2.0';
+import {prepareWater,shipPath} from './ship-curves.mjs?v=2.2.0';
 const STEP=1.35, SPACING=3.15, FADE=3.2;
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,k)=>[a[0]*k,a[1]*k], norm=v=>{const d=Math.hypot(...v);return d?mul(v,1/d):[0,0]}, lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
 const modeGroup=e=>e.mode==='train'?'rail':e.mode==='ship'?'water':e.mode==='black'?(e.networkKind||'water'):'road';
@@ -14,41 +15,37 @@ class Parity {
 function key(x,y){return x+','+y}
 function segmentIndex(segs,cell){const grid=new Map;for(const s of segs){const x=Math.floor(s.mid[0]/cell),y=Math.floor(s.mid[1]/cell),k=key(x,y);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(s)}return grid}
 function candidates(grid,s,cell){const x=Math.floor(s.mid[0]/cell),y=Math.floor(s.mid[1]/cell),a=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const t of grid.get(key(x+dx,y+dy))||[])a.push(t);return a}
-function circularDetour(path,c,r){
- // Insert exact entry/exit points and the smaller arc around a non-stop circle.
- // The centreline and transfer graph remain untouched.
- if(path.length<2)return path;
+function capsuleDetour(path,node,r){
+ const c=node.paper,{half,angle}=shapeOf(node),a=angle*Math.PI/180,C=Math.cos(a),S=Math.sin(a),L=4*half+2*Math.PI*r;
+ const local=p=>{const q=sub(p,c);return [dot(q,[C,S]),dot(q,[-S,C])]};
+ const boundaryS=p=>{const [x,y]=local(p),h=half,k=Math.PI*r;if(x>h+1e-5)return h+r*(Math.atan2(y,x-h)+Math.PI/2);if(x< -h-1e-5){let t=Math.atan2(y,x+h);if(t<0)t+=2*Math.PI;return h+k+2*h+r*(t-Math.PI/2)}return y<0?(x>=0?x:L+x):h+k+(h-x)};
  const split=[path[0]];
  for(let i=1;i<path.length;i++){
-  const a=path[i-1],b=path[i],v=sub(b,a),w=sub(a,c),A=dot(v,v),B=2*dot(w,v),C=dot(w,w)-r*r,D=B*B-4*A*C;
-  if(A>1e-12&&D>0){const u=Math.sqrt(D);for(const t of [(-B-u)/(2*A),(-B+u)/(2*A)])if(t>1e-8&&t<1-1e-8)split.push(lerp(a,b,t))}
-  split.push(b)
+  const p=path[i-1],q=path[i],u=local(p),v=sub(local(q),u),ts=[];
+  for(const y of [-r,r])if(Math.abs(v[1])>1e-10){const t=(y-u[1])/v[1],x=u[0]+v[0]*t;if(t>1e-8&&t<1-1e-8&&x>=-half-1e-6&&x<=half+1e-6)ts.push(t)}
+  for(const side of [-1,1]){const w=[u[0]-side*half,u[1]],A=dot(v,v),B=2*dot(w,v),D=B*B-4*A*(dot(w,w)-r*r);if(A>1e-12&&D>0){const d=Math.sqrt(D);for(const t of [(-B-d)/(2*A),(-B+d)/(2*A)])if(t>1e-8&&t<1-1e-8&&side*(u[0]+v[0]*t)>=half-1e-6)ts.push(t)}}
+  ts.sort((a,b)=>a-b);for(let j=0;j<ts.length;j++)if(j===0||ts[j]-ts[j-1]>1e-7)split.push(lerp(p,q,ts[j]));split.push(q)
  }
- const inside=(a,b)=>dist(lerp(a,b,.5),c)<r-1e-6;
- const out=[split[0]];let i=0;
- while(i<split.length-1){
-  if(!inside(split[i],split[i+1])){out.push(split[++i]);continue}
-  const start=i;while(i<split.length-1&&inside(split[i],split[i+1]))i++;
-  const a=split[start],b=split[i];if(dist(a,c)<r-.001||dist(b,c)<r-.001){for(let j=start+1;j<=i;j++)out.push(split[j]);continue}
-  const u=Math.atan2(a[1]-c[1],a[0]-c[0]),v=Math.atan2(b[1]-c[1],b[0]-c[0]);let d=Math.atan2(Math.sin(v-u),Math.cos(v-u));
-  // Slightly oversize the clearance to keep even the arc chords outside the circle.
-  const count=Math.max(2,Math.ceil(Math.abs(d)/.11));for(let j=1;j<count;j++){const z=u+d*j/count;out.push([c[0]+r*Math.cos(z),c[1]+r*Math.sin(z)])}out.push(b);
- }
- return out
+ const inside=(a,b)=>capsuleDistance(lerp(a,b,.5),c,node)<r-1e-6;
+ let i=0,out=[split[0]];
+ while(i<split.length-1){if(!inside(split[i],split[i+1])){out.push(split[++i]);continue}let j=i;while(i<split.length-1&&inside(split[i],split[i+1]))i++;const a=split[j],b=split[i];if(capsuleDistance(a,c,node)<r-.001||capsuleDistance(b,c,node)<r-.001){for(let k=j+1;k<=i;k++)out.push(split[k]);continue}
+ const u=boundaryS(a),v=boundaryS(b);let d=((v-u)%L+L)%L;if(d>L/2)d-=L;
+ out.push(...capsuleArc(c,node,r,u,u+d,.45).slice(1,-1),b);
+ }return out
 }
 export function bypassNonStops(points,item,nodes){
- if(item.group!=='road')return points; // rail is never displaced; ships stay in water.
- const r= item.edge.mode==='bus'?10.4:item.edge.mode==='black'?13.55:8.95;
- let p=points;for(const node of nodes){if(node.id===item.edge.a||node.id===item.edge.b)continue;const c=node.paper;let close=false;for(let j=1;j<p.length;j++){if(Math.abs(p[j][0]-c[0])>r+dist(p[j-1],p[j])||Math.abs(p[j][1]-c[1])>r+dist(p[j-1],p[j]))continue;if(projection(c,p[j-1],p[j]).d<r-.02){close=true;break}}
-  if(close)p=circularDetour(p,c,r);
+ if(item.group!=='road')return points;
+ const r=item.edge.mode==='bus'?10.4:item.edge.mode==='black'?13.55:8.95;
+ let p=points;for(const node of nodes){if(node.id===item.edge.a||node.id===item.edge.b)continue;const [a,b]=capsuleAxis(node.paper,node),box=capsuleBounds(node.paper,node,r);let close=false;for(let j=1;j<p.length;j++){const u=p[j-1],v=p[j];if(Math.max(u[0],v[0])<box[0]||Math.min(u[0],v[0])>box[2]||Math.max(u[1],v[1])<box[1]||Math.min(u[1],v[1])>box[3])continue;if(segmentDistance(u,v,a,b)<r-.02){close=true;break}}
+ if(close)p=capsuleDetour(p,node,r);
  }return p
 }
 const layoutCache=new WeakMap();
-export function layoutNetwork(project){
- const f=project.frame,edgeList=project.edges.filter(e=>e.status==='ok'&&e.geometry?.length>=2),nodes=project.nodes.map(n=>({id:n.id,paper:worldToPaper(n.coord,f)})),nodeMap=new Map(nodes.map(n=>[n.id,n]));
- const signature=[f.width,f.height,f.scale,...f.center,...nodes.flatMap(n=>[n.id,...n.paper]),...edgeList.flatMap(e=>[e.id,e.a,e.b,e.mode,e.networkKind,e.geometry])];
+export function layoutNetwork(project,waterFeatures=null){
+ const f=project.frame,edgeList=project.edges.filter(e=>e.status==='ok'&&e.geometry?.length>=2),nodes=project.nodes.map(n=>({id:n.id,paper:worldToPaper(n.coord,f),stretch_mm:shapeOf(n).half,angle_deg:shapeOf(n).angle})),nodeMap=new Map(nodes.map(n=>[n.id,n]));
+ const signature=[f.width,f.height,f.scale,...f.center,waterFeatures,...nodes.flatMap(n=>[n.id,...n.paper,n.stretch_mm,n.angle_deg]),...edgeList.flatMap(e=>[e.id,e.a,e.b,e.mode,e.networkKind,e.geometry])];
  const old=layoutCache.get(project);if(old&&old.signature.length===signature.length&&signature.every((x,i)=>x===old.signature[i]))return old.result;
- const items=[],segs=[];
+ const items=[],segs=[],water=edgeList.some(e=>e.mode==='ship')?prepareWater(waterFeatures,f):[];
  for(const edge of [...edgeList].sort((a,b)=>a.id.localeCompare(b.id))){
   const a=nodeMap.get(edge.a),b=nodeMap.get(edge.b);if(!a||!b)continue;
   const raw=edge.geometry.map(p=>worldToPaper(p,f)),p=densify(raw),group=modeGroup(edge),item={edge,raw,p,a,b,group,segments:[]};
@@ -98,8 +95,8 @@ export function layoutNetwork(project){
   if(mode==='train')points=item.raw; // precise original swisstopo vertices, no offset, no invented connector
   else if(!active.some(Boolean)&&item.group!=='road')points=item.raw;
   else points=item.p.map((p,i)=>{const a=smoothed[Math.max(0,i-1)],b=smoothed[Math.min(i,smoothed.length-1)];return add(p,mul(add(a,b),.5))});
-  points=bypassNonStops(points,item,nodes);item.points=points;
+  points=bypassNonStops(points,item,nodes);if(mode==='ship')points=shipPath(points,item.a.paper,item.b.paper,water,!item.edge.via?.length);item.points=points;
  }
- const result=items.map(it=>({edge:it.edge,points:it.points,access:it.edge.mode==='train'?[]:[[it.a.paper,it.points[0]],[it.points.at(-1),it.b.paper]]}));
+ const result=items.map(it=>({edge:it.edge,points:it.points,access:['train','ship'].includes(it.edge.mode)?[]:[[it.a.paper,it.points[0]],[it.points.at(-1),it.b.paper]]}));
  layoutCache.set(project,{signature,result});return result
 }

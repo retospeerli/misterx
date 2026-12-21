@@ -1,9 +1,21 @@
-import {dist,intersect,geometryBounds,projection,ORDER,inside,lv95ToWgs,wgsToLv95} from './core.mjs?v=2.1.0';
+import {dist,intersect,geometryBounds,projection,ORDER,inside,lv95ToWgs,wgsToLv95} from './core.mjs?v=2.2.0';
+import {detailedBuildings} from './buildings.mjs?v=2.2.0';
 const cache=new Map();
-export async function getJSON(name){if(!cache.has(name)){cache.set(name,(async()=>{const r=await fetch(new URL('./data/'+name,import.meta.url));if(!r.ok)throw Error('Kartendaten fehlen: '+name+' ('+r.status+')');const b=await r.arrayBuffer();let txt;if(new Uint8Array(b)[0]===31&&new Uint8Array(b)[1]===139){if(!globalThis.DecompressionStream)throw Error('Browser unterstützt keine komprimierten Kartendaten. Bitte aktuellen Browser verwenden.');txt=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}else txt=new TextDecoder().decode(b);return JSON.parse(txt)})().catch(e=>{cache.delete(name);throw e}))}return cache.get(name)}
+export async function getJSON(name){if(!cache.has(name)){cache.set(name,(async()=>{const r=await fetch(new URL('./data/'+name+(name==='manifest.json'?'?v=2.2.0':''),import.meta.url));if(!r.ok)throw Error('Kartendaten fehlen: '+name+' ('+r.status+')');const b=await r.arrayBuffer();let txt;if(new Uint8Array(b)[0]===31&&new Uint8Array(b)[1]===139){if(!globalThis.DecompressionStream)throw Error('Browser unterstützt keine komprimierten Kartendaten. Bitte aktuellen Browser verwenden.');txt=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}else txt=new TextDecoder().decode(b);return JSON.parse(txt)})().catch(e=>{cache.delete(name);throw e}))}return cache.get(name)}
 export async function tileKeys(b){const m=await getJSON('manifest.json'),[x,y]=m.origin,s=m.tileSize;return m.tiles.filter(k=>{const [i,j]=k.split('_').map(Number);return intersect(b,[x+i*s,y+j*s,x+(i+1)*s,y+(j+1)*s])})}
 export async function loadTiles(b,cats){const keys=await tileKeys(b),data=await Promise.all(keys.map(k=>getJSON('tile_'+k+'.json.gz')));const out={};for(const cat of cats){const seen=new Set;out[cat]=[];for(const t of data)for(const f of t[cat]||[]){const id=cat==='label'?f.join(':'):f[0];if(seen.has(id))continue;seen.add(id);let box=cat==='label'?[f[2],f[3],f[2],f[3]]:geometryBounds(['forest','water','settlement'].includes(cat)?f[1][0]:f[2]);if(intersect(b,box))out[cat].push(f)}}return out}
-export async function mapData(b,{overview=false}={}){if(overview)return getJSON('overview.json.gz');const [g,n]=await Promise.all([loadTiles(b,['forest','settlement','water','road','river','boundary','label']),getJSON('network.json.gz')]);for(const k of ['rail','ship'])g[k]=n[k].filter(f=>intersect(b,geometryBounds(f[2])));return g}
+export async function mapData(b,{overview=false,highResBuildings=false}={}){
+ const manifest=await getJSON('manifest.json');
+ if(overview){
+  const [g,extra]=await Promise.all([getJSON('overview.json.gz'),manifest.buildingTiles?getJSON('overview-extra.json.gz'):Promise.resolve({})]);
+  return {...g,...extra,buildingSource:'swissTLMRegio (generalisiert)'};
+ }
+ const keys=await tileKeys(b),buildingKeys=new Set(manifest.buildingTiles||[]);
+ const [g,n,buildingGroups]=await Promise.all([loadTiles(b,['forest','settlement','water','road','river','boundary','label']),getJSON('network.json.gz'),Promise.all(keys.filter(k=>buildingKeys.has(k)).map(k=>getJSON('buildings_'+k+'.json.gz')))]);
+ for(const k of ['rail','ship'])g[k]=n[k].filter(f=>intersect(b,geometryBounds(f[2])));
+ const seen=new Set;g.building=[];for(const group of buildingGroups)for(const f of group)if(!seen.has(f[0])&&intersect(b,geometryBounds(f[1][0]))){seen.add(f[0]);g.building.push(f)}
+ g.buildingSource='swissTLMRegio (generalisiert)';if(highResBuildings){try{const buildings=await detailedBuildings(b,manifest.detailedBuildingTiles||[]);if(buildings){g.building=buildings;g.buildingSource='swisstopo Vektorkacheln (Einzelgebäude)'}}catch(e){g.buildingWarning='Detaillierte Gebäude nicht vollständig erreichbar – generalisierte Gebäude verwendet.'}}return g
+}
 const stopMode=(k,m)=>k===m||(m==='black'&&k==='ship');
 const harbourCache=new Map();
 async function liveHarbours(p,radius){
