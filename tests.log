@@ -1,0 +1,33 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> seefahndung-zuerichsee@1.1.0 test
+> node --test tests/*.test.mjs
+
+✔ DIN_A0 / Dichte 2 (126.352321ms)
+✔ DIN_A0 / Dichte 3 (87.960907ms)
+✔ DIN_A0 / Dichte 4 (79.436552ms)
+✔ DIN_A1 / Dichte 2 (91.448129ms)
+✔ DIN_A1 / Dichte 3 (81.174381ms)
+✔ DIN_A1 / Dichte 4 (85.981462ms)
+✔ DIN_A2 / Dichte 2 (86.414914ms)
+✔ DIN_A2 / Dichte 3 (96.490538ms)
+✔ DIN_A2 / Dichte 4 (75.761452ms)
+✔ Graph ist deterministisch (74.784823ms)
+✔ Keine künstliche Bahnverbindung Richterswil–Samstagern (0.262329ms)
+✔ Sackgasse und fehlende Seetaxi-Kante führen zum Abbruch (12.082712ms)
+✔ Unbekannte ÖV-Kante / Schemaabweichung werden abgelehnt (10.799407ms)
+✔ Ein Ring pro Modus, Vektorlinien und parallele Slots (428.20489ms)
+✔ PDF Vektorinhalt statt Canvas und exaktes A0-Mass (257.919776ms)
+✔ Test JSON darf ohne gültige Geometrie nicht rendern (3.132025ms)
+✔ Amtliche Vektorgeometrien und Kartenausschnitt stimmen (1.124778ms)
+✔ Graph-Schnittstelle fordert map_labels ohne Zusatzfelder (6.03388ms)
+✔ Keine fremde Station wird von einer Standard-Kante verdeckt (3847.38903ms)
+✔ App initialisiert, Druckformat/Labels/Seetaxi und Export funktionieren im DOM-Smoke-Test (2640.978215ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5714.22983
