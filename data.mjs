@@ -1,4 +1,4 @@
-import {dist,intersect,geometryBounds,projection,ORDER,inside,lv95ToWgs,wgsToLv95} from './core.mjs';
+import {dist,intersect,geometryBounds,projection,ORDER,inside,lv95ToWgs,wgsToLv95} from './core.mjs?v=2.1.0';
 const cache=new Map();
 export async function getJSON(name){if(!cache.has(name)){cache.set(name,(async()=>{const r=await fetch(new URL('./data/'+name,import.meta.url));if(!r.ok)throw Error('Kartendaten fehlen: '+name+' ('+r.status+')');const b=await r.arrayBuffer();let txt;if(new Uint8Array(b)[0]===31&&new Uint8Array(b)[1]===139){if(!globalThis.DecompressionStream)throw Error('Browser unterstützt keine komprimierten Kartendaten. Bitte aktuellen Browser verwenden.');txt=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}else txt=new TextDecoder().decode(b);return JSON.parse(txt)})().catch(e=>{cache.delete(name);throw e}))}return cache.get(name)}
 export async function tileKeys(b){const m=await getJSON('manifest.json'),[x,y]=m.origin,s=m.tileSize;return m.tiles.filter(k=>{const [i,j]=k.split('_').map(Number);return intersect(b,[x+i*s,y+j*s,x+(i+1)*s,y+(j+1)*s])})}
@@ -19,13 +19,13 @@ async function liveHarbours(p,radius){
  if(!xy)continue;items.push(['OSM-'+el.tagName+'-'+el.getAttribute('id'),tags.name||(tags.man_made==='pier'?'Bootssteg':'Bootshafen'),'black',...xy]);
  }return items})().catch(()=>[]);harbourCache.set(key,result);return result
 }
-export async function suggestStops(p,modes,radius,project){const data=await getJSON('stops.json.gz');const existing=project.nodes,primary=ORDER.find(m=>modes.includes(m)&&m!=='velo'&&m!=='black')||(modes.includes('black')?'black':'velo');let filtered=data.filter(s=>dist(p,[s[3],s[4]])<=radius&&stopMode(s[2],primary));if(primary==='velo')filtered=[];
+export async function suggestStops(p,modes,radius,project){const data=await getJSON('stops.json.gz');const existing=project.nodes,primary=ORDER.find(m=>modes.includes(m)&&m!=='velo'&&m!=='black')||(modes.includes('black')?'black':'velo');let filtered=data.filter(s=>dist(p,[s[3],s[4]])<=radius&&stopMode(s[2],primary));if(primary==='velo')filtered=[];if(primary==='black')filtered=data.filter(s=>dist(p,[s[3],s[4]])<=radius);
  if(modes.includes('ship'))filtered=data.filter(s=>s[2]==='ship'&&dist(p,[s[3],s[4]])<=radius);
  else if(modes.includes('black')){const docks=await liveHarbours(p,radius);filtered.push(...docks.filter(s=>dist(p,[s[3],s[4]])<=radius));if(primary!=='black')filtered.push(...data.filter(s=>s[2]==='ship'&&dist(p,[s[3],s[4]])<=radius))}
  filtered.sort((a,b)=>{const order=k=>k==='black'?4:ORDER.indexOf(k);return (primary==='black'?0:order(a[2])-order(b[2]))||dist(p,[a[3],a[4]])-dist(p,[b[3],b[4]])});
  const result=[];for(const s of filtered){if(result.some(t=>dist(t.coord,[s[3],s[4]])<75))continue;
  const coord=[s[3],s[4]],nearby=data.filter(t=>dist(coord,[t[3],t[4]])<=350);
- const served=ORDER.filter(m=>m==='velo'||stopMode(s[2],m)||nearby.some(t=>stopMode(t[2],m)));const already=existing.find(n=>dist(n.coord,coord)<Math.max(80,project.frame.scale/1000*7.5));
+ const served=ORDER.filter(m=>m==='velo'||(m==='black'&&modes.includes('black'))||stopMode(s[2],m)||nearby.some(t=>stopMode(t[2],m)));const already=existing.find(n=>dist(n.coord,coord)<Math.max(80,project.frame.scale/1000*7.5));
  result.push({id:s[0],name:s[1],coord,mode:s[2],served,distance:dist(p,coord),existing:already?.id,source:s[0].startsWith('OSM')?'OSM':s[0].startsWith('TLM')?'swisstopo':'BAV'});
  if(result.length>=8)break
  }return result}

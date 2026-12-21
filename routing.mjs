@@ -1,5 +1,5 @@
-import {dist,projection,pathDistance,geometryBounds,intersect,lv95ToWgs,wgsToLv95,inside,nearestOnPath} from './core.mjs';
-import {loadTiles,getJSON} from './data.mjs';
+import {dist,projection,pathDistance,geometryBounds,intersect,lv95ToWgs,wgsToLv95,inside,nearestOnPath} from './core.mjs?v=2.1.0';
+import {loadTiles,getJSON} from './data.mjs?v=2.1.0';
 export class Heap{constructor(){this.a=[]}push(v){const a=this.a;let i=a.length;a.push(v);while(i){let p=(i-1)>>1;if(a[p][0]<=v[0])break;a[i]=a[p];i=p}a[i]=v}pop(){const a=this.a,r=a[0],v=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let j=i*2+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=v[0])break;a[i]=a[j];i=j}a[i]=v}return r}get size(){return this.a.length}}
 export function modeRoadAllowed(c,mode){return mode==='bus'?c!==311:c!==311&&![201,202,203,301,302,303].includes(c)}
 export function buildNetwork(features,{mode,bounds}={}){const points=[],adj=[],lookup=new Map,segments=[];const add=p=>{const k=p.join(',');let i=lookup.get(k);if(i===undefined){i=points.length;points.push(p);adj.push([]);lookup.set(k,i)}return i};
@@ -45,12 +45,17 @@ async function localRoute(anchors,mode,signal){
 }
 function inRing(p,flat){let c=false;for(let i=0,j=flat.length-2;i<flat.length;j=i,i+=2){const x=flat[i],y=flat[i+1],xx=flat[j],yy=flat[j+1];if(((y>p[1])!==(yy>p[1]))&&p[0]<(xx-x)*(p[1]-y)/(yy-y)+x)c=!c}return c}
 const inPoly=(p,rings)=>inRing(p,rings[0])&&!rings.slice(1).some(r=>inRing(p,r));
-function lakeSnap(p,rings){if(inPoly(p,rings))return {coord:p,d:0};let best=null;for(const ring of rings)for(let i=2;i<ring.length;i+=2){const q=projection(p,[ring[i-2],ring[i-1]],[ring[i],ring[i+1]]);if(!best||q.d<best.d)best=q}if(!best)return null;for(const r of [2,5,10,20])for(let i=0;i<24;i++){const a=i*Math.PI/12,c=[best.coord[0]+r*Math.cos(a),best.coord[1]+r*Math.sin(a)];if(inPoly(c,rings))return {coord:c,d:dist(c,p)}}return null}
+export function lakeSnap(p,rings){
+ if(inPoly(p,rings))return {coord:p,d:0};
+ let best=null;for(const ring of rings)for(let i=0,j=ring.length-2;i<ring.length;j=i,i+=2){const q=projection(p,[ring[j],ring[j+1]],[ring[i],ring[i+1]]);if(!best||q.d<best.d)best=q}
+ if(!best)return null;let out=null;
+ for(const r of [2,5,10,20,40]){for(let i=0;i<32;i++){const a=i*Math.PI/16,c=[best.coord[0]+r*Math.cos(a),best.coord[1]+r*Math.sin(a)],d=dist(c,p);if(inPoly(c,rings)&&(!out||d<out.d))out={coord:c,d}}if(out)return out}return null
+}
 function segmentWater(a,b,rings,step=12){const n=Math.max(1,Math.ceil(dist(a,b)/step));for(let i=0;i<=n;i++){const t=i/n;if(!inPoly([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],rings))return false}return true}
-export function waterPath(a,b,rings){
- const aa=lakeSnap(a,rings),bb=lakeSnap(b,rings);if(!aa||!bb||aa.d>900||bb.d>900)throw Error('Black Ticket: beide Punkte müssen an demselben Gewässer liegen.');
+export function waterPath(a,b,rings,{maxAccess=2500,aa=lakeSnap(a,rings),bb=lakeSnap(b,rings),resolution=25}={}){
+ if(!aa||!bb||aa.d>maxAccess||bb.d>maxAccess)throw Error('Beide Punkte müssen in Reichweite desselben Gewässers liegen.');
  const s=aa.coord,t=bb.coord;if(segmentWater(s,t,rings))return {geometry:[s,t],snaps:[s,t],distance:dist(s,t)};
- const bounds=geometryBounds(rings[0]),d=dist(s,t),pad=Math.max(1600,d*.5);let box=[Math.max(bounds[0],Math.min(s[0],t[0])-pad),Math.max(bounds[1],Math.min(s[1],t[1])-pad),Math.min(bounds[2],Math.max(s[0],t[0])+pad),Math.min(bounds[3],Math.max(s[1],t[1])+pad)];const cell=Math.max(25,Math.sqrt((box[2]-box[0])*(box[3]-box[1])/65000));const W=Math.ceil((box[2]-box[0])/cell)+1,H=Math.ceil((box[3]-box[1])/cell)+1,total=W*H,xy=i=>[box[0]+i%W*cell,box[1]+Math.floor(i/W)*cell];const valid=new Int8Array(total).fill(-1),isWater=i=>{if(valid[i]===-1)valid[i]=inPoly(xy(i),rings)?1:0;return valid[i]===1};
+ const bounds=geometryBounds(rings[0]),d=dist(s,t),pad=Math.max(1600,d*.5);let box=[Math.max(bounds[0],Math.min(s[0],t[0])-pad),Math.max(bounds[1],Math.min(s[1],t[1])-pad),Math.min(bounds[2],Math.max(s[0],t[0])+pad),Math.min(bounds[3],Math.max(s[1],t[1])+pad)];const cell=Math.max(resolution,Math.sqrt((box[2]-box[0])*(box[3]-box[1])/(resolution<25?200000:65000)));const W=Math.ceil((box[2]-box[0])/cell)+1,H=Math.ceil((box[3]-box[1])/cell)+1,total=W*H,xy=i=>[box[0]+i%W*cell,box[1]+Math.floor(i/W)*cell];const valid=new Int8Array(total).fill(-1),isWater=i=>{if(valid[i]===-1)valid[i]=inPoly(xy(i),rings)?1:0;return valid[i]===1};
  function nearest(p){const x=Math.round((p[0]-box[0])/cell),y=Math.round((p[1]-box[1])/cell);let best=-1,dd=Infinity;for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){let xx=x+dx,yy=y+dy,i=yy*W+xx;if(xx<0||xx>=W||yy<0||yy>=H||!isWater(i))continue;const a=xy(i),z=dist(p,a);if(z<dd&&segmentWater(p,a,rings,8)){dd=z;best=i}}return best}
  const start=nearest(s),end=nearest(t);if(start<0||end<0)throw Error('Kein sicherer Zugang zur Wasserfläche. Punkt näher am Wasser setzen.');
  const ds=new Float64Array(total).fill(Infinity),pre=new Int32Array(total).fill(-1),q=new Heap;ds[start]=0;q.push([dist(xy(start),xy(end)),start,0]);
@@ -59,9 +64,59 @@ export function waterPath(a,b,rings){
  const raw=[t];for(let u=end;u>=0;u=pre[u]){raw.push(xy(u));if(u===start)break}raw.push(s);raw.reverse();
  const path=[raw[0]];for(let i=0;i<raw.length-1;){let j=Math.min(raw.length-1,i+80);while(j>i+1&&!segmentWater(raw[i],raw[j],rings,7))j--;path.push(raw[j]);i=j}return {geometry:dedup(path),snaps:[s,t],distance:pathDistance(path)}
 }
-async function blackRoute(anchors){const bb=bboxFor(anchors,2500),g=await loadTiles(bb,['water']);let geometry=[],snaps=[],distance=0;for(let i=1;i<anchors.length;i++){let a=anchors[i-1],b=anchors[i];let candidates=g.water.map(f=>{let s=lakeSnap(a,f[1]),t=lakeSnap(b,f[1]);return {rings:f[1],s,t,cost:(s?.d??Infinity)+(t?.d??Infinity)}}).filter(x=>x.s?.d<=900&&x.t?.d<=900).sort((a,b)=>a.cost-b.cost);let r,last;for(const c of candidates){try{r=waterPath(a,b,c.rings);break}catch(e){last=e}}if(!r)throw last||Error('Keine gemeinsame See-/Wasserfläche.');if(i===1)snaps.push(r.snaps[0]);else if(dist(geometry.at(-1),r.geometry[0])>3)throw Error('Wegmarken liegen auf unterschiedlichen Gewässern.');geometry.push(...r.geometry);snaps.push(r.snaps[1]);distance+=r.distance}return {geometry:dedup(geometry),snaps,distance,source:'swissTLMRegio · Wasserroute (Black Ticket)' }}
-export async function calculateRoute(a,b,mode,via=[],{detailed=true,signal}={}){
- const anchors=[a,...via,b];if(mode==='black')return blackRoute(anchors);
- if(['bus','velo'].includes(mode)&&detailed){try{return await detailedRoad(anchors,mode,signal)}catch(e){if(signal?.aborted)throw e;const local=await localRoute(anchors,mode,signal);return {...local,notice:'Online-Wege nicht verfügbar; amtliches Regio-Netz verwendet.'}}}
- return localRoute(anchors,mode,signal)
+// Water routes are not restricted to timetabled piers. Selected game points
+// define the ends, the lake polygon defines the safe navigable geometry.
+async function waterRoute(anchors,{maxAccess=2500,mode='ship',signal}={}){
+ const bb=bboxFor(anchors,maxAccess+500),g=await loadTiles(bb,['water']);
+ const candidates=g.water.map(f=>{const bounds=geometryBounds(f[1][0]);if(!anchors.every(p=>p[0]>=bounds[0]-maxAccess&&p[0]<=bounds[2]+maxAccess&&p[1]>=bounds[1]-maxAccess&&p[1]<=bounds[3]+maxAccess))return null;const snaps=anchors.map(p=>lakeSnap(p,f[1]));return {rings:f[1],snaps,cost:snaps.reduce((n,p)=>n+(p?.d??Infinity),0)}}).filter(c=>c&&c.snaps.every(p=>p&&p.d<=maxAccess)).sort((a,b)=>a.cost-b.cost);
+ let last;
+ for(const c of candidates){let geometry=[],snaps=[],distance=0;
+  try{
+   for(let i=1;i<anchors.length;i++){if(signal?.aborted)throw new DOMException('Abgebrochen','AbortError');let r;try{r=waterPath(anchors[i-1],anchors[i],c.rings,{maxAccess,aa:c.snaps[i-1],bb:c.snaps[i]})}catch(e){r=waterPath(anchors[i-1],anchors[i],c.rings,{maxAccess,aa:c.snaps[i-1],bb:c.snaps[i],resolution:12})}
+    if(i===1)snaps.push(r.snaps[0]);geometry.push(...r.geometry);snaps.push(r.snaps[1]);distance+=r.distance;
+   }
+   if(geometry.length<2||distance<1)continue;
+   return {geometry:dedup(geometry),snaps,distance,networkKind:'water',source:'swisstopo · freie Wasserroute ('+(mode==='ship'?'Schiff':'Black Ticket')+')'}
+  }catch(e){last=e;if(signal?.aborted)throw e}
+ }
+ throw last||Error('Keine gemeinsame Wasserfläche in Reichweite der gewählten Spielfelder. Setze die Punkte näher ans Ufer.')
+}
+const accessCost=(r,anchors)=>r.snaps.reduce((sum,p,i)=>sum+dist(p,anchors[i]),0);
+async function shipRoute(anchors,signal){
+ // Real course preferred only if the chosen endpoints/waymarks actually
+ // match the course. Otherwise calculate a free route over the lake.
+ let official=null;
+ try{official=await localRoute(anchors,'ship',signal)}catch(e){if(signal?.aborted)throw e}
+ if(official&&official.distance<=pathDistance(anchors)*1.6&&official.snaps.every((p,i)=>dist(p,anchors[i])<=95))return {...official,networkKind:'water'};
+ try{
+  const r=await waterRoute(anchors,{mode:'ship',maxAccess:2500,signal});
+  // Existing course is acceptable if it starts near selected points and is
+  // reasonably direct; arbitrary shores/waymarks must use the water geometry.
+  if(official&&official.snaps.every((p,i)=>dist(p,anchors[i])<=180)&&official.distance<=r.distance*1.4)return {...official,networkKind:'water'};
+  return {...r,notice:'Freie Schiffsverbindung über die Wasserfläche.'}
+ }catch(e){if(signal?.aborted)throw e;if(official)return {...official,networkKind:'water'};throw e}
+}
+async function roadRoute(anchors,mode,detailed,signal){
+ if(detailed){try{return {...await detailedRoad(anchors,mode,signal),networkKind:'road'}}catch(e){if(signal?.aborted)throw e;const local=await localRoute(anchors,mode,signal);return {...local,networkKind:'road',notice:'Online-Wege nicht verfügbar; amtliches Regio-Netz verwendet.'}}}
+ return {...await localRoute(anchors,mode,signal),networkKind:'road'}
+}
+async function blackTicket(anchors,profile,detailed,signal){
+ const road=()=>roadRoute(anchors,'bus',detailed,signal),velo=()=>roadRoute(anchors,'velo',detailed,signal),rail=async()=>({...await localRoute(anchors,'train',signal),networkKind:'rail'}),water=()=>waterRoute(anchors,{mode:'black',maxAccess:2500,signal});
+ const profiles={road,velo,rail,water};
+ if(profile!=='auto'&&profiles[profile]){const r=await profiles[profile]();return {...r,blackProfile:profile,source:'Black Ticket · '+r.source}}
+ // Choose shortest real feasible network path including transfer access.
+ // Automatic rail candidates need game points close to tracks; water needs
+ // the same lake. The editor can override the selected network explicitly.
+ const trials=await Promise.allSettled([road(),velo(),(async()=>{const r=await rail();if(r.snaps.some((p,i)=>dist(p,anchors[i])>250))throw Error('Nicht nahe an Bahn');return r})(),waterRoute(anchors,{mode:'black',maxAccess:450,signal})]);
+ const routes=trials.filter(x=>x.status==='fulfilled').map(x=>x.value).filter(r=>r.geometry?.length>=2&&r.distance>0);
+ if(!routes.length)throw Error('Keine Strassen-, Velo-, Bahn- oder Wasserroute gefunden. Prüfe die Lage der Spielfelder oder setze Wegmarken.');
+ routes.sort((a,b)=>(a.distance+2*accessCost(a,anchors))-(b.distance+2*accessCost(b,anchors)));
+ const r=routes[0],label={road:'Land',rail:'Bahn',water:'Wasser'}[r.networkKind];return {...r,blackProfile:'auto',source:'Black Ticket ('+label+') · '+r.source}
+}
+export async function calculateRoute(a,b,mode,via=[],{detailed=true,signal,blackProfile='auto'}={}){
+ const anchors=[a,...via,b];
+ if(mode==='ship')return shipRoute(anchors,signal);
+ if(mode==='black')return blackTicket(anchors,blackProfile,detailed,signal);
+ if(mode==='train')return {...await localRoute(anchors,'train',signal),networkKind:'rail'};
+ return roadRoute(anchors,mode,detailed,signal);
 }
