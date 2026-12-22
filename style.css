@@ -4,3 +4,5 @@
 .map-label{cursor:move}
 #map[data-tool="label"]{cursor:crosshair}
 #draft{pointer-events:none}
+
+.brandmark{width:68px;height:44px;object-fit:contain;background:transparent;border:0;border-radius:0;display:block}dialog#exportDialog{max-height:90dvh;overflow-y:auto}#missionPreview{margin-top:6px;line-height:1.55}#missionWarning{margin-top:7px}

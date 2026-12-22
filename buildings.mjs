@@ -1,6 +1,6 @@
 // Decode the official swisstopo base vector tile's building polygons only.
 // Vector tiles are WebMercator; project to LV95 for physical-size printing.
-import {wgsToLv95,lv95ToWgs,geometryBounds,intersect} from './core.mjs?v=2.2.0';
+import {wgsToLv95,lv95ToWgs,geometryBounds,intersect} from './core.mjs?v=2.3.0';
 const Z=14,N=2**Z,cache=new Map;
 const unwrap=async b=>b[0]===31&&b[1]===139?new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):b;
 class PBF{

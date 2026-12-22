@@ -1,11 +1,12 @@
 // Shared-corridor engraving in *print millimetres*, independent of endpoints.
 // All source coordinates remain unchanged in the project.
-import {worldToPaper,dist,projection,OUTER,shapeOf,capsuleAxis,capsuleBounds,capsuleDistance,capsuleArc,segmentDistance} from './core.mjs?v=2.2.0';
-import {prepareWater,shipPath} from './ship-curves.mjs?v=2.2.0';
+import {worldToPaper,dist,projection,OUTER,shapeOf,capsuleAxis,capsuleBounds,capsuleDistance,capsuleArc,segmentDistance} from './core.mjs?v=2.3.0';
+import {prepareWater,shipPath} from './ship-curves.mjs?v=2.3.0';
 const STEP=1.35, SPACING=3.15, FADE=3.2;
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,k)=>[a[0]*k,a[1]*k], norm=v=>{const d=Math.hypot(...v);return d?mul(v,1/d):[0,0]}, lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
 const modeGroup=e=>e.mode==='train'?'rail':e.mode==='ship'?'water':e.mode==='black'?(e.networkKind||'water'):'road';
-const modeOrder={rail:['train','black'],water:['ship','black'],road:['bus','velo','black']};
+const modeOrder={land:['train','bus','velo','black'],water:['ship','black']};
+const corridorGroup=g=>g==='water'?'water':'land';
 function densify(p){let out=[p[0]];for(let i=1;i<p.length;i++){const d=dist(p[i-1],p[i]);if(d<.0001)continue;const n=Math.ceil(d/STEP);for(let j=1;j<=n;j++)out.push(lerp(p[i-1],p[i],j/n))}return out}
 class Parity {
  constructor(n){this.p=Int32Array.from({length:n},(_,i)=>i);this.s=new Int8Array(n).fill(1);this.rank=new Uint8Array(n)}
@@ -55,10 +56,10 @@ export function layoutNetwork(project,waterFeatures=null){
  }
  // Match nearby parallel pieces, irrespective of station IDs, and reject mere crossings.
  // 24m limit plus physical tolerance enables OSM/TLM geometries and differently sampled curves.
- const tol=Math.max(.035,Math.min(2.15,24000/f.scale)),cell=tol+STEP+0.2,grid=segmentIndex(segs,cell),dsu=new Parity(segs.length);
+ const tol=SPACING+.3,cell=tol+STEP+0.2,grid=segmentIndex(segs,cell),dsu=new Parity(segs.length);
  for(const s of segs){
   for(const t of candidates(grid,s,cell)){
-   if(s.item===t.item||s.item.group!==t.item.group)continue;
+   if(s.item===t.item||corridorGroup(s.item.group)!==corridorGroup(t.item.group))continue;
    const similarity=dot(s.u,t.u);if(Math.abs(similarity)<.92)continue;
    const q=projection(s.mid,t.a,t.b),v=sub(q.coord,s.mid),lateral=Math.abs(v[0]*s.u[1]-v[1]*s.u[0]),long=Math.abs(dot(v,s.u));
    if(lateral>tol||long>STEP*.68||q.d>tol+.25)continue;
@@ -77,11 +78,15 @@ export function layoutNetwork(project,waterFeatures=null){
  for(const s of segs){const root=dsu.root(s.id);if(!direction.has(root))direction.set(root,(Math.abs(s.u[0])>.0001?Math.sign(s.u[0]):Math.sign(s.u[1]))*dsu.s[s.id]);s.sign=dsu.s[s.id]*direction.get(root)}
  // Build one locally ordered cross-section per shared piece. Rail is an immutable
  // anchor; road/water modes are distributed around a common reference centreline.
- for(const item of items){const mode=item.edge.mode,order=modeOrder[item.group]||[mode],S=item.segments;
+ for(const item of items){const mode=item.edge.mode,order=modeOrder[corridorGroup(item.group)]||[mode],S=item.segments;
   for(const s of S){
    const present=order.filter(m=>m===mode||s.matches.has(m));if(present.length<2||mode==='train')continue;
    const ref=present[0],normal=mul([-s.u[1],s.u[0]],s.sign),aligned=ref===mode?s.mid:s.matches.get(ref)?.q.coord||s.mid;
-   const slot=item.group==='rail'?present.indexOf(mode)*SPACING:(present.indexOf(mode)-(present.length-1)/2)*SPACING;
+   // With a rail anchor the actual red centreline stays fixed. Reserve a
+   // persistent track on either side for road modes, even when different
+   // routes join or leave the shared corridor. Black gets a third lane.
+   const anchored=present.includes('train');
+   const slot=anchored?({train:0,bus:-SPACING,velo:SPACING,black:2*SPACING}[mode]):(present.indexOf(mode)-(present.length-1)/2)*SPACING;
    s.shift=mul(normal,slot+dot(sub(aligned,s.mid),normal));s.shared=true;
   }
   // Isolated almost-parallel touches are junctions, not shared streets.
