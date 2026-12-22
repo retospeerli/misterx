@@ -1,7 +1,7 @@
 // Shared-corridor engraving in *print millimetres*, independent of endpoints.
 // All source coordinates remain unchanged in the project.
-import {worldToPaper,dist,projection,OUTER,shapeOf,capsuleAxis,capsuleBounds,capsuleDistance,capsuleArc,segmentDistance} from './core.mjs?v=2.4.0';
-import {prepareWater,shipPath} from './ship-curves.mjs?v=2.4.0';
+import {worldToPaper,dist,projection,OUTER,shapeOf,capsuleAxis,capsuleBounds,capsuleDistance,capsuleArc,segmentDistance} from './core.mjs?v=2.4.1';
+import {prepareWater,shipPath} from './ship-curves.mjs?v=2.4.1';
 const STEP=1.35, SPACING=3.15, FADE=3.2;
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,k)=>[a[0]*k,a[1]*k], norm=v=>{const d=Math.hypot(...v);return d?mul(v,1/d):[0,0]}, lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
 const modeGroup=e=>e.mode==='train'?'rail':e.mode==='ship'?'water':e.mode==='black'?(e.networkKind||'water'):'road';

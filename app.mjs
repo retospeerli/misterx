@@ -1,9 +1,9 @@
-import {gamePackage,missionTargets,tilePlan} from './package.mjs?v=2.4.0';
-import {MODES,ORDER,INNER,OUTER,MIN_SPACE,PAPER,defaultFrame,newProject,validateFrame,frameBounds,worldToPaper,paperToWorld,viewBounds,placementProblem,createNode,edgeKey,canConnect,importProject,analyze,dist,inside,round,nearestOnPath,shapeOf,MAX_STRETCH,capsuleDistance,capsuleBounds,renumber} from './core.mjs?v=2.4.0';
-import {getJSON,mapData,loadTiles,suggestStops,suggestRoad,wmsURL,searchPlaces} from './data.mjs?v=2.4.0';
-import {calculateRoute} from './routing.mjs?v=2.4.0';
-import {backgroundSVG,routesSVG,stationSVG,handlesSVG,legendSVG,exportSVG,exportPDF,MAP_STYLES,stretchHandleOffset,mapLabelsSVG,edgeLayouts} from './render.mjs?v=2.4.0';
-import {layoutLabels} from './labels.mjs?v=2.4.0';
+import {gamePackage,missionTargets,tilePlan} from './package.mjs?v=2.4.1';
+import {MODES,ORDER,INNER,OUTER,MIN_SPACE,PAPER,defaultFrame,newProject,validateFrame,frameBounds,worldToPaper,paperToWorld,viewBounds,placementProblem,createNode,edgeKey,canConnect,importProject,analyze,dist,inside,round,nearestOnPath,shapeOf,MAX_STRETCH,capsuleDistance,capsuleBounds,renumber} from './core.mjs?v=2.4.1';
+import {getJSON,mapData,loadTiles,suggestStops,suggestRoad,wmsURL,searchPlaces} from './data.mjs?v=2.4.1';
+import {calculateRoute} from './routing.mjs?v=2.4.1';
+import {backgroundSVG,routesSVG,stationSVG,handlesSVG,legendSVG,exportSVG,exportPDF,MAP_STYLES,stretchHandleOffset,mapLabelsSVG,edgeLayouts} from './render.mjs?v=2.4.1';
+import {layoutLabels} from './labels.mjs?v=2.4.1';
 const $=id=>document.getElementById(id),svg=$('map'),bg=$('mapbg'),overlay=$('overlay'),draft=$('draft');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let project=newProject(),saved=null;try{saved=localStorage.getItem('grossfahndung-v2')||localStorage.getItem('seefahndung-v2');if(saved)project=importProject(JSON.parse(saved))}catch{}
