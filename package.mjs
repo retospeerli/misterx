@@ -1,8 +1,8 @@
 // All exports run locally in a static browser. The map is rendered once and
 // reused verbatim as a PDF Form for tiles and individual mission windows.
-import {worldToPaper,capsuleBounds,capsuleDistance,renumber,MODES,dist} from './core.mjs?v=2.4.2';
-import {boardScene,exportSVG} from './render.mjs?v=2.4.2';
-import {renderPDF,renderDocument,textWidth} from './pdf.mjs?v=2.4.2';
+import {worldToPaper,capsuleBounds,capsuleDistance,renumber,MODES,dist} from './core.mjs?v=2.4.3';
+import {boardScene,exportSVG} from './render.mjs?v=2.4.3';
+import {renderPDF,renderDocument,textWidth} from './pdf.mjs?v=2.4.3';
 const INK='#132E39',TEAL='#177D80',CREAM='#FFFDF0',PALE='#E7F1EE';
 const RECT=(x,y,w,h,fill,stroke,sw=.25)=>({type:'rect',x,y,w,h,fill,stroke,sw});
 const TEXT=(x,y,value,size=3.3,opts={})=>({type:'text',x,y,value,size,fill:INK,...opts});
@@ -35,24 +35,47 @@ export function missionTargets(p){
  const targets=nodes.map(({n,p})=>({id:n.id,number:n.number,name:(linked.get(n.id)?.text||n.name||'').trim(),center:p,node:n,labelId:linked.get(n.id)?.id})).filter(t=>t.name).sort((a,b)=>a.number-b.number);
  return {targets,unmatched,linked};
 }
+// Equal net panels and equal printed rectangles. Each seam has exactly the
+// requested shared overlap, distributed between its two neighbouring panels.
 export function tilePlan(w,h,margin=5,overlap=8){
+ if(![w,h].every(v=>Number.isFinite(v)&&v>0))throw Error('Ungültige Spielfeldgrösse.');
  if(!Number.isFinite(margin)||margin<5||margin>20)throw Error('Druckrand 5–20 mm wählen.');
- if(overlap<0||overlap>15)throw Error('Überlappung 0–15 mm wählen.');
- const gutter=3,plan=(pw,ph)=>{const aw=pw-2*(margin+gutter),ah=ph-2*(margin+gutter),dx=aw-overlap,dy=ah-overlap,cols=Math.max(1,Math.ceil((w-overlap)/dx-1e-10)),rows=Math.max(1,Math.ceil((h-overlap)/dy-1e-10)),tiles=[];
-  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const x=col*dx,y=row*dy,tw=Math.min(aw,w-x),th=Math.min(ah,h-y),cw=col===cols-1?tw:dx,ch=row===rows-1?th:dy;tiles.push({row,col,x,y,tw,th,cw,ch})}
-  return {pw,ph,rows,cols,tiles,margin,overlap,gutter}
+ if(!Number.isFinite(overlap)||overlap<0||overlap>15)throw Error('Überlappung 0–15 mm wählen.');
+ const gutter=3;
+ const axis=(length,capacity)=>{
+  const count=Math.max(1,Math.ceil((length-overlap)/(capacity-overlap)-1e-10));
+  const core=length/count,extra=overlap*(count-1)/count;
+  const parts=Array.from({length:count},(_,i)=>{
+   const before=i*overlap/count,after=(count-1-i)*overlap/count;
+   return {start:i*core-before,size:core+extra,core,before,after};
+  });
+  return {count,core,parts};
  };
- const a=plan(420,297),b=plan(297,420);return a.tiles.length<=b.tiles.length?a:b
+ const plan=(pw,ph)=>{
+  const X=axis(w,pw-2*(margin+gutter)),Y=axis(h,ph-2*(margin+gutter)),cols=X.count,rows=Y.count,tiles=[];
+  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+   const u=X.parts[col],v=Y.parts[row];
+   tiles.push({row,col,x:u.start,y:v.start,tw:u.size,th:v.size,cw:u.core,ch:v.core,left:u.before,right:u.after,top:v.before,bottom:v.after});
+  }
+  return {pw,ph,rows,cols,tiles,margin,overlap,gutter,coreWidth:X.core,coreHeight:Y.core};
+ };
+ const a=plan(420,297),b=plan(297,420);
+ // Fewer sheets first; on a tie prefer the orientation matching the board.
+ return a.tiles.length!==b.tiles.length?(a.tiles.length<b.tiles.length?a:b):(w>=h?a:b);
 }
+const panelMM=v=>String(Math.round(v*100)/100);
 export async function tiledPDF(board,plan){
- const {pw,ph,margin,gutter,tiles,cols,rows}=plan,m=margin+gutter,pages=tiles.map(t=>{
-  const p=page(pw,ph),a=p.items,x=m,y=m,{tw,th,cw,ch}=t;
+ const {pw,ph,margin,tiles,cols,rows}=plan,pages=tiles.map(t=>{
+  const p=page(pw,ph),a=p.items,{tw,th,cw,ch,left,top}=t;
+  // Every printed rectangle is the same size and centred on its A3 sheet.
+  const x=(pw-tw)/2,y=(ph-th)/2,u=x+left,v=y+top;
   a.push({type:'board',src:[t.x,t.y,tw,th],dest:[x,y,tw,th]});
-  // Cut at the inner boundary, not at the end of overlap. Marks lie outside the map.
-  const cross=(u,v)=>{a.push(LINE([[u-1,v],[u+1,v]],INK,.18),LINE([[u,v-1],[u,v+1]],INK,.18))};
-  for(const u of [x,x+cw]){cross(u,y-1.5);cross(u,y+th+1.5)}
-  for(const v of [y,y+ch]){cross(x-1.5,v);cross(x+tw+1.5,v)}
-  a.push(centered(pw/2,margin+2.2,`A3 · Reihe ${t.row+1}/${rows} · Spalte ${t.col+1}/${cols} · 100 % · Rand ${margin} mm`,1.9));
+  // Marks refer to the exact net panel boundaries, never to the padding.
+  // Keep the ink outside the map so separate cardboard panels meet cleanly.
+  const cross=(cx,cy)=>{a.push(LINE([[cx-1,cy],[cx+1,cy]],INK,.18),LINE([[cx,cy-1],[cx,cy+1]],INK,.18))};
+  for(const cx of [u,u+cw]){cross(cx,y-1.5);cross(cx,y+th+1.5)}
+  for(const cy of [v,v+ch]){cross(x-1.5,cy);cross(x+tw+1.5,cy)}
+  a.push(centered(pw/2,Math.max(margin+2.2,y-5),`A3 · Reihe ${t.row+1}/${rows} · Spalte ${t.col+1}/${cols} · Zuschnitt ${panelMM(cw)} × ${panelMM(ch)} mm · 100 %`,2.2,{bold:true}));
   return p
  });return renderDocument(pages,{board})
 }
@@ -226,6 +249,6 @@ export async function gamePackage(project,{tiles=true,margin=5,svg=true,missions
  let plan=null;if(tiles){plan=tilePlan(board.layout.w,board.layout.h,margin,8);onProgress(`A3-Druckbogen (${plan.tiles.length} Seiten) …`);files.push(['01_Spielbrett/Spielfeld-A3-Teilblaetter.pdf',await tiledPDF(board,plan)])}
  if(missions){onProgress(`${targets.length} Missionskarten mit Original-Kartenausschnitten …`);files.push(['02_Spielkarten/Missionskarten-Duplex.pdf',await missionPDF(board,[...targets].sort((a,b)=>zones.findIndex(z=>z.name===a.zone)-zones.findIndex(z=>z.name===b.zone)||a.number-b.number))])}
  files.push(['02_Spielkarten/Fahrtickets-Duplex.pdf',await bytes('Fahrtickets.pdf')],['03_Spielregeln/Spielregeln.pdf',await rulesPDF(p,targets.length,zones,{missions})],['03_Spielregeln/Zugprotokoll.pdf',await protocolPDF({missions})],['03_Spielregeln/Spielfiguren-Papiermarker.pdf',await markersPDF()],['04_Grafik/Spiellogo.png',await bytes('Spiellogo.png')],['04_Grafik/Kartenrueckseite.png',await bytes('Kartenrueckseite.png')],['05_Projekt/Karte.grossfahndung.json',JSON.stringify(project,null,2)],['05_Projekt/Missionsziele.json',JSON.stringify(targets.map(({id,number,name,zone})=>({id,number,name,zone})),null,2)],['06_Kartenwerkstatt/App-Anleitung.pdf',await bytes('App-Anleitung.pdf')],['06_Kartenwerkstatt/Schreibauftrag.pdf',await bytes('Schreibauftrag.pdf')],['06_Kartenwerkstatt/Krimi-Planungshilfe.pdf',await bytes('Krimi-Planungshilfe.pdf')],['06_Kartenwerkstatt/Bewertungsraster-Krimi.pdf',await bytes('Bewertungsraster-Krimi.pdf')]);
- const notes=[`GROSSFAHNDUNG – ${project.title}`,`Druck: ${p.frame.width} × ${p.frame.height} mm · 1:${p.frame.scale}`,(missions?`${targets.length} Missionskarten. Alle Karten wurden aus diesem Projekt erstellt.`:'Klassische Fahndung ohne Missionskarten.')+' Fahrtickets: 105 Karten. Fehlende Verkehrsmittel können vor dem Spiel ersetzt werden; siehe Spielregeln.','A4-Karten doppelseitig, lange Kante, 100 %. Originalkarte und A3-Blätter immer 100 % / tatsächliche Grösse, niemals an Papierformat anpassen.',plan?`A3: ${plan.rows} Reihen × ${plan.cols} Spalten (${plan.tiles.length} Seiten), ${plan.pw} × ${plan.ph} mm. ${margin} mm Druckrand und 8 mm Überlappung. Reihe/Spalte auf jedem Blatt. Linken und oberen weissen Rand entlang der Marken abschneiden. Rechts und unten die 8 mm Kartenüberlappung stehen lassen und unter das nächste Blatt kleben; nur am äusseren Kartenrand ganz abschneiden. Die Marken zeigen die eigentliche Kachelgrenze. Bei grösserem nicht bedruckbarem Rand erneut exportieren.`:'A3-Teilblätter nicht gewählt.',unmatched.length?'Nicht automatisch zugeordnete freie Ortsnamen: '+unmatched.join(', '):'',missions&&targets.length<3?'WARNUNG: Variante B erfordert mindestens drei Missionsziele. Variante A bleibt möglich.':'',board.labelLayout?.hidden?.length?'Hinweis: Einige freie Ortsnamen konnten nicht kollisionsfrei platziert werden.':'',board.labelLayout?.hiddenStations?.length?'Nicht kollisionsfrei platzierbare Stationsnamen: '+board.labelLayout.hiddenStations.map(id=>p.nodes.find(n=>n.id===id)?.name||id).join(', '):'','Kartendaten: © swisstopo · BAV · © OpenStreetMap-Mitwirkende.'];
+ const notes=[`GROSSFAHNDUNG – ${project.title}`,`Druck: ${p.frame.width} × ${p.frame.height} mm · 1:${p.frame.scale}`,(missions?`${targets.length} Missionskarten. Alle Karten wurden aus diesem Projekt erstellt.`:'Klassische Fahndung ohne Missionskarten.')+' Fahrtickets: 105 Karten. Fehlende Verkehrsmittel können vor dem Spiel ersetzt werden; siehe Spielregeln.','A4-Karten doppelseitig, lange Kante, 100 %. Originalkarte und A3-Blätter immer 100 % / tatsächliche Grösse, niemals an Papierformat anpassen.',plan?`A3: ${plan.rows} Reihen × ${plan.cols} Spalten (${plan.tiles.length} Seiten), ${plan.pw} × ${plan.ph} mm. Alle Zuschnitte gleich gross: ${panelMM(plan.coreWidth)} × ${panelMM(plan.coreHeight)} mm. Genau entlang der Schnittmarken schneiden (Zahlen gerundet). ${margin} mm Druckrand; je 8 mm gemeinsame Bildüberlappung zwischen benachbarten Teilen. Reihe/Spalte auf jedem Blatt. MONTAGE AUF KARTON: alle vier Seiten entlang der Marken trimmen, einzeln aufziehen und Kante an Kante in Reihen und Spalten zusammensetzen. KLEBEMONTAGE: links/oben an den Marken trimmen, rechts/unten den variierenden gedruckten Überstand zum Unterkleben stehen lassen; vor dem Kleben die Kachelgrenzen ausrichten. Am äusseren Kartenrand an den Marken schneiden. Bei grösserem nicht bedruckbarem Rand erneut exportieren.`:'A3-Teilblätter nicht gewählt.',unmatched.length?'Nicht automatisch zugeordnete freie Ortsnamen: '+unmatched.join(', '):'',missions&&targets.length<3?'WARNUNG: Variante B erfordert mindestens drei Missionsziele. Variante A bleibt möglich.':'',board.labelLayout?.hidden?.length?'Hinweis: Einige freie Ortsnamen konnten nicht kollisionsfrei platziert werden.':'',board.labelLayout?.hiddenStations?.length?'Nicht kollisionsfrei platzierbare Stationsnamen: '+board.labelLayout.hiddenStations.map(id=>p.nodes.find(n=>n.id===id)?.name||id).join(', '):'','Kartendaten: © swisstopo · BAV · © OpenStreetMap-Mitwirkende.'];
  files.push(['00_Druckanleitung.txt',notes.filter(Boolean).join('\n\n')]);onProgress('ZIP-Gesamtpaket wird erstellt …');return zipFiles(files)
 }

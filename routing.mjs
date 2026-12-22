@@ -1,5 +1,5 @@
-import {dist,projection,pathDistance,geometryBounds,intersect,lv95ToWgs,wgsToLv95,inside,nearestOnPath} from './core.mjs?v=2.4.2';
-import {loadTiles,getJSON} from './data.mjs?v=2.4.2';
+import {dist,projection,pathDistance,geometryBounds,intersect,lv95ToWgs,wgsToLv95,inside,nearestOnPath} from './core.mjs?v=2.4.3';
+import {loadTiles,getJSON} from './data.mjs?v=2.4.3';
 export class Heap{constructor(){this.a=[]}push(v){const a=this.a;let i=a.length;a.push(v);while(i){let p=(i-1)>>1;if(a[p][0]<=v[0])break;a[i]=a[p];i=p}a[i]=v}pop(){const a=this.a,r=a[0],v=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let j=i*2+1;if(j+1<a.length&&a[j+1][0]<a[j][0])j++;if(a[j][0]>=v[0])break;a[i]=a[j];i=j}a[i]=v}return r}get size(){return this.a.length}}
 export function modeRoadAllowed(c,mode){return mode==='bus'?c!==311:c!==311&&![201,202,203,301,302,303].includes(c)}
 export function buildNetwork(features,{mode,bounds}={}){const points=[],adj=[],lookup=new Map,segments=[];const add=p=>{const k=p.join(',');let i=lookup.get(k);if(i===undefined){i=points.length;points.push(p);adj.push([]);lookup.set(k,i)}return i};
