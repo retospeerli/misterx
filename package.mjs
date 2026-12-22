@@ -1,8 +1,8 @@
 // All exports run locally in a static browser. The map is rendered once and
 // reused verbatim as a PDF Form for tiles and individual mission windows.
-import {worldToPaper,capsuleBounds,capsuleDistance,renumber,MODES,dist} from './core.mjs?v=2.3.0';
-import {boardScene,exportSVG} from './render.mjs?v=2.3.0';
-import {renderPDF,renderDocument,textWidth} from './pdf.mjs?v=2.3.0';
+import {worldToPaper,capsuleBounds,capsuleDistance,renumber,MODES,dist} from './core.mjs?v=2.4.0';
+import {boardScene,exportSVG} from './render.mjs?v=2.4.0';
+import {renderPDF,renderDocument,textWidth} from './pdf.mjs?v=2.4.0';
 const INK='#132E39',TEAL='#177D80',CREAM='#FFFDF0',PALE='#E7F1EE';
 const RECT=(x,y,w,h,fill,stroke,sw=.25)=>({type:'rect',x,y,w,h,fill,stroke,sw});
 const TEXT=(x,y,value,size=3.3,opts={})=>({type:'text',x,y,value,size,fill:INK,...opts});
@@ -63,7 +63,7 @@ export async function missionPDF(board,targets){
  const images={Detective:{width:650,height:894,bytes:await bytes('detective.jpg')},Back:{width:1000,height:905,bytes:await bytes('back.jpg')}},pages=[];
  const w=63,h=57,x0=10.5,y0=47,cols=3,rows=4,capacity=12;
  for(let start=0;start<targets.length;start+=capacity){
-  const front=page(),back=page(),chunk=targets.slice(start,start+capacity);heading(front,'SEEFAHNDUNG – MISSIONSKARTEN','Je eine geheime Karte aus jedem Gebiet ziehen.');heading(back,'SEEFAHNDUNG – MISSIONSKARTEN','Rückseite · an der langen Kante wenden');
+  const front=page(),back=page(),chunk=targets.slice(start,start+capacity);heading(front,'GROSSFAHNDUNG – MISSIONSKARTEN','Je eine geheime Karte aus jedem Gebiet ziehen.');heading(back,'GROSSFAHNDUNG – MISSIONSKARTEN','Rückseite · an der langen Kante wenden');
   front.items.push(TEXT(10.5,36,'Kartenausschnitte: © swisstopo · BAV · © OpenStreetMap-Mitwirkende',2.5));
   for(let i=0;i<chunk.length;i++){
    const t=chunk[i],col=i%3,row=Math.floor(i/3),x=x0+col*w,y=y0+row*h,a=front.items;
@@ -87,10 +87,10 @@ export async function missionPDF(board,targets){
   }
   cardGrid(front,x0,y0,w,h,cols,rows);cardGrid(back,x0,y0,w,h,cols,rows);pages.push(front,back)
  }
- if(!pages.length){const p=page();heading(p,'SEEFAHNDUNG – MISSIONSKARTEN','Noch keine benannten Spielfelder');pages.push(p)}
+ if(!pages.length){const p=page();heading(p,'GROSSFAHNDUNG – MISSIONSKARTEN','Noch keine benannten Spielfelder');pages.push(p)}
  return renderDocument(pages,{board,images})
 }
-function section(p,y,title,paragraphs){const a=p.items;a.push(TEXT(11,y,title,4.5,{bold:true,fill:TEAL}));y+=6;for(const t of paragraphs){for(const l of linesFor(t,187,3.45)){a.push(TEXT(11,y,l,3.45));y+=4.6}y+=2}return y+3}
+function section(p,y,title,paragraphs){const a=p.items;a.push(TEXT(11,y,title,4.9,{bold:true,fill:TEAL}));y+=7;for(const t of paragraphs){for(const l of linesFor(t,185,4)){a.push(TEXT(11,y,l,4));y+=5.6}y+=2.8}return y+4}
 // Choose the geographic axis of greatest target spread, then split the
 // ordered destinations in thirds. Every zone contains a mission if possible.
 // Boundaries use a stable coordinate ordering, with field IDs as a tie breaker.
@@ -104,25 +104,73 @@ export function gameZones(p,targets){
  for(const t of targets){const z=zones.find(z=>z.nodes.includes(t.number));if(z){t.zone=z.name;t.zoneColor=z.color}}
  return zones
 }
-export async function rulesPDF(project,count,zones){
- const pages=[],p=page();heading(p,'SEEFAHNDUNG – MISSION DREI','2–4 Spielende · 1 Agent · 3 Fahndungsfiguren · 18 Runden');
- let y=section(p,39,'1 · Vorbereitung',[`Legt das Spielfeld mit ${project.nodes.length} Feldern, die Fahrtickets, ${count} Missionskarten und das Agentenprotokoll bereit. Eine Person ist der Agent, die anderen steuern gemeinsam drei Fahndungsfiguren.`,'Die Crew wählt drei verschiedene Startfelder. Der Agent zieht geheim je eine Missionskarte aus jedem der drei Gebietsstapel und wählt ein freies Startfeld, möglichst kein Missionsziel. Der Start gilt nicht als Besuch. Die genauen Ziele bleiben geheim.']);
- y=section(p,y,'2 · Fahrtickets',['Agent: 8 E-Bike, 5 Bus, 4 Bahn, 3 Schiff, 4 Black Tickets. Pro Fahndungsfigur: 10 E-Bike, 6 Bus, 4 Bahn, 3 Schiff.','Jede Figur hat ihren eigenen Ticketvorrat. Die Crew legt verbrauchte Tickets ab. Agententickets bleiben in zeitlicher Reihenfolge als öffentliche Spur liegen. Reservekarten werden nicht benötigt.']);
- y=section(p,y,'3 · Siegerbedingungen',['Agent: Alle drei Missionsfelder wurden durch eine gültige Fahrt besucht und im Protokoll festgehalten. Nach dem letzten Fahndungszug der 18. Runde ist er weiterhin frei. Dann zeigt er Missionskarten und Protokoll.','Crew: Ein Ermittler erreicht das Feld des Agenten, oder der Agent kann nicht mehr legal fahren bzw. erreicht seine drei Ziele bis zum Spielende nicht.']);
- if(count<3)p.items.push(TEXT(11,y+3,'ACHTUNG: Mindestens drei benannte Spielfelder sind für Mission Drei nötig.',3.5,{bold:true,fill:'#AA2222'}));
- pages.push(p);const q=page();heading(q,'SPIELABLAUF','Der Agent bleibt unsichtbar.');
- y=section(q,39,'4 · Eine Spielrunde',['Der Agent fährt zuerst: Er wählt eine gezeichnete Verbindung, gibt ein Ticket ab und notiert Start, Ziel sowie Verkehrsmittel geheim. Er darf nicht auf einem besetzten Fahndungsfeld ankommen.','Erreicht er ein Missionsfeld, trägt er die Runde im Protokoll ein. Die Reihenfolge ist frei.','Nach dem Agentenzug in Runde 4, 8, 12 und 16 gibt er nur sein aktuelles Kartengebiet ('+zones.map(z=>z.name).join(', ')+') bekannt, auch mit Black Ticket. Die Feldnummer bleibt geheim.','Danach fahren die drei Fahndungsfiguren in beliebiger Reihenfolge je einmal und geben je ein Ticket ab. Stehenbleiben nur, wenn keine gültige Fahrt möglich ist. Zwei Fahndungsfiguren dürfen nie dasselbe Feld besetzen. Treffen sie den Agenten, gewinnen sie sofort.']);
- y=section(q,y,'5 · Verkehrsmittel',['Gelb: E-Bike. Grün: Bus. Rot: Bahn. Blau: Schiff. Nur der Agent darf mit Black Ticket eine normale Verbindung verdeckt oder eine schwarze gestrichelte Spezialverbindung benutzen, auf Land, Bahn oder Wasser.','Eine Fahrt führt genau zu einem mit der gewählten Linie verbundenen Feld. Kreuzungen sind keine Umsteigepunkte; nicht bediente Zwischenfelder sind keine Halte. Keine Abkürzungen ohne gezeichnete Verbindung.']);
- pages.push(q);
- let r=page();heading(r,'GEBIETSHINWEISE','Für die Runden 4, 8, 12 und 16 · automatisch aus diesem Spielfeld');
- y=39;for(const zone of zones){r.items.push(TEXT(11,y,zone.name,4.5,{bold:true,fill:TEAL}));y+=7;const ls=linesFor(zone.nodes.join(', ')||'Keine Felder',185,3.6);for(const line of ls){if(y>280){pages.push(r);r=page();heading(r,'GEBIETSHINWEISE','Fortsetzung · '+zone.name);y=39}r.items.push(TEXT(11,y,line,3.6));y+=5}y+=6}
- pages.push(r);return renderDocument(pages)
+// Rules stay valid for both versions. A map-specific third page lists the
+// actual numbered regions, so no previous municipality is hard-coded.
+export function ticketPlan(project){
+ const modes=['velo','bus','train','ship','black'],agent=[8,5,4,3,4],crew=[10,6,4,3,0],stock=[42,27,18,14,4],pageStock=[21,21,15,14,4],pairs=['1–2','5–6','7–8','9–10','9–10'];
+ const counts=modes.slice(0,4).map(m=>project?project.edges.filter(e=>e.mode===m&&e.status==='ok').length:1);
+ const best=counts.indexOf(Math.max(...counts)),adapted=!!project&&counts[best]>0&&counts.some(c=>c===0);
+ if(adapted)for(let i=0;i<4;i++)if(!counts[i]){agent[best]+=agent[i];crew[best]+=crew[i];agent[i]=crew[i]=0}
+ const extra=agent.map((a,i)=>({pages:pairs[i],copies:Math.max(0,Math.ceil((a+3*crew[i]-stock[i])/pageStock[i]))})).filter(e=>e.copies>0);
+ return {agent,crew,adapted,extra,noPublic:!!project&&!counts.some(Boolean)}
 }
-export async function protocolPDF(){
+export async function rulesPDF(project=null,count=null,zones=null,{missions=true}={}){
+ const pages=[],p=page();heading(p,'GROSSFAHNDUNG – SPIELREGELN','2–4 Spielende · 1 Agent X · 3 Fahndungsfiguren · 18 Runden');
+ let y=section(p,39,'1 · Spielidee',[ 'Eine gesuchte Person (Agent X) bewegt sich heimlich auf dem Spielbrett. Die Fahndungscrew versucht, sie zu finden. Ob Agent X schuldig ist oder die Crew auf der falschen Spur ist, entscheidet eure selbst erfundene Geschichte.']);
+ y=section(p,y,'2 · Zwei Varianten – vor dem Start wählen',[
+ 'A – Klassische Fahndung: Agent X gewinnt, wenn er nach der 18. Runde noch frei ist. Ihr verwendet keine Missionskarten.',
+ 'B – Drei Aufträge: Agent X zieht geheim je eine Karte aus jedem der drei Gebiete. Er muss alle drei benannten Felder durch gültige Fahrten erreichen und nach Runde 18 noch frei sein. Die Reihenfolge der Ziele ist frei. Der Start zählt nicht als Besuch.']);
+ y=section(p,y,'3 · Vorbereitung',[
+ project?`Legt die Karte mit ${project.nodes.length} Spielfeldern, die Fahrtickets, drei Fahndungsfiguren und das Agentenprotokoll bereit.`:'Legt das Spielbrett, die Fahrtickets, drei Fahndungsfiguren und das Agentenprotokoll bereit.',
+ 'Eine Person spielt Agent X; die anderen steuern gemeinsam die drei Fahndungsfiguren. Bei zwei Spielenden führt die zweite Person alle drei Figuren.',
+ 'Die Crew verteilt ihre Figuren auf drei verschiedene Startfelder. Agent X wählt danach heimlich ein freies Feld und notiert es. Wählt möglichst gut verteilte Starts mit mehreren Ausgängen. In Variante B zieht Agent X zuerst die Ziele.']);
+ if(project && missions && count<3)p.items.push(TEXT(11,y+1,'HINWEIS: Für Variante B sind mindestens drei benannte Ziele erforderlich.',3.5,{bold:true,fill:'#AA2222'}));
+ if(project&&!missions)p.items.push(TEXT(11,y+1,'Dieses Paket ist für Variante A exportiert; Missionskarten fehlen bewusst.',3.4,{bold:true,fill:TEAL}));
+ pages.push(p);
+ const q=page();heading(q,'FAHRTEN UND FAHNDUNG','Gilt für beide Varianten');
+ let yy=39;
+ q.items.push(TEXT(11,yy,'4 · Ticketvorrat zu Spielbeginn',4.5,{bold:true,fill:TEAL}));yy+=7;
+ const tp=ticketPlan(project),columns=[48,27,27,27,27,30],rows=[['Rolle','E-Bike','Bus','Bahn','Schiff','Black'],['Agent X',...tp.agent.map(String)],['Je Fahndungsfigur',...tp.crew.map(String)]];
+ for(let r=0;r<rows.length;r++){let x=11;for(let c=0;c<columns.length;c++){const w=columns[c];q.items.push(RECT(x,yy+r*8,w,8,r===0?INK:r%2?PALE:'#FFFFFF','#B9D0CC',.2),TEXT(c?x+w/2:x+2,yy+r*8+5.5,rows[r][c],3.15,{align:c?'center':'left',bold:r===0,fill:r===0?'#FFFFFF':INK}));x+=w}}
+ yy+=30;
+ yy=section(q,yy,'Anpassung an eure Gemeinde',[
+ tp.noPublic?'WARNUNG: Das Netz hat noch keine öffentlichen Verbindungen. Erst fertig zeichnen, dann spielen.':tp.adapted?'Die Tabelle ist bereits an dieses Spielbrett angepasst: Tickets für nicht vorhandene Verkehrsmittel wurden vor Spielbeginn in das häufigste vorhandene öffentliche Verkehrsmittel getauscht. Die Ticketanzahl pro Figur bleibt gleich.':'Fehlt ein Verkehrsmittel auf dem Spielbrett, tauscht dessen Starttickets vor dem Spiel in das häufigste vorhandene öffentliche Verkehrsmittel um. Die Ticketanzahl pro Figur bleibt gleich.',
+ ...(tp.extra.length?['Zusatzdruck aus Fahrtickets-Duplex.pdf: '+tp.extra.map(e=>'Seiten '+e.pages+' zusätzlich '+e.copies+'×').join('; ')+'. Doppelseitig, 100 %, lange Kante.']:['Druckt bei Bedarf zusätzliche Ticketbögen.']),
+ 'Gelb = E-Bike, Grün = Bus, Rot = Bahn, Blau = Schiff. Schwarz gestrichelt = Spezialverbindung. Ein Black Ticket erlaubt Agent X eine verdeckte Fahrt auf einer normalen oder schwarzen Verbindung.']);
+ yy=section(q,yy,'5 · Eine Runde',[
+ 'Agent X zieht zuerst. Er wählt eine gültige Verbindung, gibt ein Ticket ab und notiert Startfeld, Zielfeld und verwendetes Verkehrsmittel geheim. Öffentlich zeigt er nur das abgegebene Ticket. Bei Black nennt er das benutzte Netz nicht.',
+ 'Falls Variante B gewählt wurde: Bei Ankunft an einem Missionsfeld notiert er die Runde. Die Ziele bleiben bis Spielende geheim.',
+ 'Nach Agentenzug 4, 8, 12 und 16 nennt er ausschliesslich das aktuelle Gebiet'+(zones?' ('+zones.map(z=>z.name).join(', ')+')':' (siehe die Gebietsliste im Spielpaket)')+', auch bei Black Tickets.',
+ 'Danach fährt jede Fahndungsfigur einmal in frei gewählter Reihenfolge. Fahrtickets werden verbraucht, nicht übertragen. Die Crew darf miteinander beraten. Eine Figur bleibt nur stehen, wenn keine gültige Fahrt möglich ist.']);
+ pages.push(q);
+ const r=page();heading(r,'WANN IST DIE JAGD VORBEI?','Regeln, Kontrolle und fairer Spielschluss');
+ let z=section(r,39,'6 · Erlaubte Fahrten',[
+ 'Eine Fahrt führt genau zu dem durch die gewählte farbige Linie verbundenen Spielfeld. Eine Linie darf über unbediente Felder oder Kreuzungen führen: Dort kann man nicht umsteigen. Die Richtung einer Verbindung ist frei.',
+ 'Zwei Fahndungsfiguren dürfen nicht dasselbe Feld besetzen. Agent X darf nicht auf ein Feld der Crew fahren. Sobald eine Fahndungsfigur sein aktuelles Feld erreicht, endet das Spiel sofort.']);
+ z=section(r,z,'7 · Sieg und Niederlage',[
+ 'Die Fahndungscrew gewinnt, wenn sie Agent X auf einem Feld trifft oder er keine gültige Fahrt mehr ausführen kann.',
+ 'Variante A: Agent X gewinnt, wenn er nach dem letzten Fahndungszug der 18. Runde noch frei ist.',
+ 'Variante B: Agent X gewinnt nur, wenn er nach dem letzten Fahndungszug der 18. Runde noch frei ist UND alle drei Missionsfelder besucht hat. Fehlt ein Auftrag, gewinnt die Crew.',
+ 'Am Ende zeigt Agent X sein Protokoll und, in Variante B, die drei Missionskarten. Kontrolliert gemeinsam die Fahrten und die Besuche. Bei Unklarheiten einigt ihr euch fair.']);
+ z=section(r,z,'8 · Eure Geschichte',[
+ 'Erfindet vor dem Spiel eine Hintergrundgeschichte eurer Gemeinde. Wer wird gesucht? Warum? Welche Rolle spielen die benannten Orte? Die gesuchte Person ist nicht automatisch der Bösewicht. Nutzt dafür den Schreibauftrag.']);
+ pages.push(r);
+ if(zones){
+  let g=page();heading(g,'GEBIETSHINWEISE','Für Runde 4, 8, 12 und 16 · automatisch aus diesem Spielfeld');
+  let gy=39;for(const zone of zones){
+   if(gy>270){pages.push(g);g=page();heading(g,'GEBIETSHINWEISE','Fortsetzung');gy=39}
+   g.items.push(TEXT(11,gy,zone.name,4.5,{bold:true,fill:TEAL}));gy+=7;
+   const ls=linesFor(zone.nodes.join(', ')||'Keine Felder',185,3.6);for(const line of ls){if(gy>280){pages.push(g);g=page();heading(g,'GEBIETSHINWEISE','Fortsetzung · '+zone.name);gy=39}g.items.push(TEXT(11,gy,line,3.6));gy+=5}gy+=6
+  }pages.push(g)
+ }
+ for(let i=0;i<pages.length;i++){const a=pages[i].items;a.push(LINE([[11,284],[199,284]],'#B9D0CC',.2),TEXT(11,289,'GROSSFAHNDUNG / SPIELREGELN',2.7,{bold:true,fill:'#536B70'}),TEXT(199,289,(i+1)+' / '+pages.length,2.7,{align:'right',fill:'#536B70'}))}
+ return renderDocument(pages)
+}
+export async function protocolPDF({missions=true}={}){
  const p=page();heading(p,'GEHEIMES AGENTENPROTOKOLL','Nicht der Fahndungscrew zeigen.');
  const a=p.items;a.push(TEXT(11,39,'Startfeld: __________',3.8,{bold:true}));
- for(let i=0;i<3;i++)a.push(TEXT(11,49+i*9,`Mission ${i+1}: Feld __________   Ort _____________________________   Runde ______`,3.5));
- const widths=[17,28,28,42,65],headers=['Runde','Start','Ziel','Ticket / Netz','Mission / Hinweis'],x=11,y=83,rh=9;let xx=x;for(let j=0;j<widths.length;j++){a.push(RECT(xx,y,widths[j],8,TEAL),TEXT(xx+2,y+5.5,headers[j],2.9,{fill:'#FFFFFF',bold:true}));xx+=widths[j]}
+ if(missions)for(let i=0;i<3;i++)a.push(TEXT(11,49+i*9,`Mission ${i+1}: Feld __________   Ort _____________________________   Runde ______`,3.5));
+ const widths=[17,28,28,42,65],headers=['Runde','Start','Ziel','Ticket / Netz',missions?'Mission / Hinweis':'Gebiet / Hinweis'],x=11,y=83,rh=9;let xx=x;for(let j=0;j<widths.length;j++){a.push(RECT(xx,y,widths[j],8,TEAL),TEXT(xx+2,y+5.5,headers[j],2.9,{fill:'#FFFFFF',bold:true}));xx+=widths[j]}
  for(let i=0;i<18;i++){let xx=x;for(let j=0;j<widths.length;j++){a.push(RECT(xx,y+8+i*rh,widths[j],rh,[4,8,12,16].includes(i+1)?'#E7F1EE':'#FFFFFF','#78918F',.2));if(j===0)a.push(centered(xx+widths[j]/2,y+14+i*rh,String(i+1),3.6,{bold:true}));xx+=widths[j]}}
  a.push(TEXT(11,265,'Grüne Zeilen: Gebiet nennen, nicht die genaue Feldnummer.',3.4));return renderPDF(p)
 }
@@ -138,7 +186,7 @@ export async function zipFiles(files){const parts=[],central=[],enc=new TextEnco
  }
  const e=write(22);e.u32(0,0x06054b50);e.u16(8,files.length);e.u16(10,files.length);e.u32(12,cl);e.u32(16,offset);return new Blob([...parts,...central,e.a],{type:'application/zip'})
 }
-export async function gamePackage(project,{tiles=true,margin=5,svg=true,onProgress=()=>{}}={}){
+export async function gamePackage(project,{tiles=true,margin=5,svg=true,missions=true,onProgress=()=>{}}={}){
  const p=structuredClone(project),{targets,unmatched}=missionTargets(p),zones=gameZones(p,targets);
  // Named targets become visible on this export irrespective of the old
  // station-name toggle. Manual text associated with a field is not duplicated.
@@ -150,8 +198,8 @@ export async function gamePackage(project,{tiles=true,margin=5,svg=true,onProgre
  onProgress('Einheitliche Vektorkarte wird aufgebaut …');const board=await boardScene(p),files=[['01_Spielbrett/Spielfeld-Original.pdf',await renderPDF(board)]];
  if(svg){onProgress('Vektor-SVG wird erstellt …');files.push(['01_Spielbrett/Spielfeld-Original.svg',await exportSVG(p)])}
  let plan=null;if(tiles){plan=tilePlan(board.layout.w,board.layout.h,margin,8);onProgress(`A3-Druckbogen (${plan.tiles.length} Seiten) …`);files.push(['01_Spielbrett/Spielfeld-A3-Teilblaetter.pdf',await tiledPDF(board,plan)])}
- onProgress(`${targets.length} Missionskarten mit Original-Kartenausschnitten …`);
- files.push(['02_Spielkarten/Missionskarten-Duplex.pdf',await missionPDF(board,[...targets].sort((a,b)=>zones.findIndex(z=>z.name===a.zone)-zones.findIndex(z=>z.name===b.zone)||a.number-b.number))],['02_Spielkarten/Fahrtickets-Duplex.pdf',await bytes('Fahrtickets.pdf')],['03_Spielregeln/Spielregeln.pdf',await rulesPDF(p,targets.length,zones)],['03_Spielregeln/Agentenprotokoll.pdf',await protocolPDF()],['03_Spielregeln/Fahndungsfiguren-Papiermarker.pdf',await markersPDF()],['04_Grafik/Spiellogo.png',await bytes('Spiellogo.png')],['04_Grafik/Kartenrueckseite.png',await bytes('Kartenrueckseite.png')],['05_Projekt/Karte.seefahndung.json',JSON.stringify(project,null,2)],['05_Projekt/Missionsziele.json',JSON.stringify(targets.map(({id,number,name,zone})=>({id,number,name,zone})),null,2)]);
- const notes=[`SEEFAHNDUNG – ${project.title}`,`Druck: ${p.frame.width} × ${p.frame.height} mm · 1:${p.frame.scale}`,`${targets.length} Missionskarten. Alle Karten wurden aus diesem Projekt erstellt. Fahrtickets: unveränderter Satz mit 105 Tickets.`,'A4-Karten doppelseitig, lange Kante, 100 %. Originalkarte und A3-Blätter immer 100 % / tatsächliche Grösse, niemals an Papierformat anpassen.',plan?`A3: ${plan.rows} Reihen × ${plan.cols} Spalten (${plan.tiles.length} Seiten), ${plan.pw} × ${plan.ph} mm. ${margin} mm Druckrand und 8 mm Überlappung. Reihe/Spalte auf jedem Blatt. Linken und oberen weissen Rand entlang der Marken abschneiden. Rechts und unten die 8 mm Kartenüberlappung stehen lassen und unter das nächste Blatt kleben; nur am äusseren Kartenrand ganz abschneiden. Die Marken zeigen die eigentliche Kachelgrenze. Bei grösserem nicht bedruckbarem Rand erneut exportieren.`:'A3-Teilblätter nicht gewählt.',unmatched.length?'Nicht automatisch zugeordnete freie Ortsnamen: '+unmatched.join(', '):'',targets.length<3?'WARNUNG: Mindestens drei Missionsziele erforderlich.':'',board.labelLayout?.hidden?.length?'Hinweis: Einige freie Ortsnamen konnten nicht kollisionsfrei platziert werden.':'',board.labelLayout?.hiddenStations?.length?'Nicht kollisionsfrei platzierbare Stationsnamen: '+board.labelLayout.hiddenStations.map(id=>p.nodes.find(n=>n.id===id)?.name||id).join(', '):'','Kartendaten: © swisstopo · BAV · © OpenStreetMap-Mitwirkende.'];
+ if(missions){onProgress(`${targets.length} Missionskarten mit Original-Kartenausschnitten …`);files.push(['02_Spielkarten/Missionskarten-Duplex.pdf',await missionPDF(board,[...targets].sort((a,b)=>zones.findIndex(z=>z.name===a.zone)-zones.findIndex(z=>z.name===b.zone)||a.number-b.number))])}
+ files.push(['02_Spielkarten/Fahrtickets-Duplex.pdf',await bytes('Fahrtickets.pdf')],['03_Spielregeln/Spielregeln.pdf',await rulesPDF(p,targets.length,zones,{missions})],['03_Spielregeln/Agentenprotokoll.pdf',await protocolPDF({missions})],['03_Spielregeln/Fahndungsfiguren-Papiermarker.pdf',await markersPDF()],['04_Grafik/Spiellogo.png',await bytes('Spiellogo.png')],['04_Grafik/Kartenrueckseite.png',await bytes('Kartenrueckseite.png')],['05_Projekt/Karte.grossfahndung.json',JSON.stringify(project,null,2)],['05_Projekt/Missionsziele.json',JSON.stringify(targets.map(({id,number,name,zone})=>({id,number,name,zone})),null,2)],['06_Kartenwerkstatt/App-Anleitung.pdf',await bytes('App-Anleitung.pdf')],['06_Kartenwerkstatt/Schreibauftrag.pdf',await bytes('Schreibauftrag.pdf')]);
+ const notes=[`GROSSFAHNDUNG – ${project.title}`,`Druck: ${p.frame.width} × ${p.frame.height} mm · 1:${p.frame.scale}`,(missions?`${targets.length} Missionskarten. Alle Karten wurden aus diesem Projekt erstellt.`:'Klassische Fahndung ohne Missionskarten.')+' Fahrtickets: 105 Karten. Fehlende Verkehrsmittel können vor dem Spiel ersetzt werden; siehe Spielregeln.','A4-Karten doppelseitig, lange Kante, 100 %. Originalkarte und A3-Blätter immer 100 % / tatsächliche Grösse, niemals an Papierformat anpassen.',plan?`A3: ${plan.rows} Reihen × ${plan.cols} Spalten (${plan.tiles.length} Seiten), ${plan.pw} × ${plan.ph} mm. ${margin} mm Druckrand und 8 mm Überlappung. Reihe/Spalte auf jedem Blatt. Linken und oberen weissen Rand entlang der Marken abschneiden. Rechts und unten die 8 mm Kartenüberlappung stehen lassen und unter das nächste Blatt kleben; nur am äusseren Kartenrand ganz abschneiden. Die Marken zeigen die eigentliche Kachelgrenze. Bei grösserem nicht bedruckbarem Rand erneut exportieren.`:'A3-Teilblätter nicht gewählt.',unmatched.length?'Nicht automatisch zugeordnete freie Ortsnamen: '+unmatched.join(', '):'',missions&&targets.length<3?'WARNUNG: Variante B erfordert mindestens drei Missionsziele. Variante A bleibt möglich.':'',board.labelLayout?.hidden?.length?'Hinweis: Einige freie Ortsnamen konnten nicht kollisionsfrei platziert werden.':'',board.labelLayout?.hiddenStations?.length?'Nicht kollisionsfrei platzierbare Stationsnamen: '+board.labelLayout.hiddenStations.map(id=>p.nodes.find(n=>n.id===id)?.name||id).join(', '):'','Kartendaten: © swisstopo · BAV · © OpenStreetMap-Mitwirkende.'];
  files.push(['00_Druckanleitung.txt',notes.filter(Boolean).join('\n\n')]);onProgress('ZIP-Gesamtpaket wird erstellt …');return zipFiles(files)
 }

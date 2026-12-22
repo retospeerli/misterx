@@ -6,3 +6,5 @@
 #draft{pointer-events:none}
 
 .brandmark{width:68px;height:44px;object-fit:contain;background:transparent;border:0;border-radius:0;display:block}dialog#exportDialog{max-height:90dvh;overflow-y:auto}#missionPreview{margin-top:6px;line-height:1.55}#missionWarning{margin-top:7px}
+
+.help-links{display:grid;gap:8px;margin:12px 0 18px}.help-links a{display:grid;gap:3px;padding:12px;border:1px solid #c6d8d3;border-radius:8px;background:#edf5f2;color:#12333c;text-decoration:none}.help-links a:hover{background:#dcefe8}.help-links span{font-size:11.5px;color:#536c70}.help-links strong{font-size:13px}#helpDialog{max-height:90dvh;overflow-y:auto}

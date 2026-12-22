@@ -1,6 +1,6 @@
 // Shared paper-mm collision-safe text placement for editor, SVG & PDF.
-import {worldToPaper,inside,intersect,capsuleBounds,OUTER,frameBounds} from './core.mjs?v=2.3.0';
-import {textWidth} from './pdf.mjs?v=2.3.0';
+import {worldToPaper,inside,intersect,capsuleBounds,OUTER,frameBounds} from './core.mjs?v=2.4.0';
+import {textWidth} from './pdf.mjs?v=2.4.0';
 const cellSize=16;
 class Index{
  constructor(){this.cells=new Map}

@@ -1,8 +1,8 @@
-import {MODES,ORDER,INNER,RING,OUTER,frameBounds,worldToPaper,geometryBounds,intersect,inside,dist,round,shapeOf,capsuleRay,capsuleArc,capsuleBounds,renumber} from './core.mjs?v=2.3.0';
-import {mapData} from './data.mjs?v=2.3.0';
-import {layoutLabels} from './labels.mjs?v=2.3.0';
-import {renderPDF} from './pdf.mjs?v=2.3.0';
-import {layoutNetwork} from './lanes.mjs?v=2.3.0';
+import {MODES,ORDER,INNER,RING,OUTER,frameBounds,worldToPaper,geometryBounds,intersect,inside,dist,round,shapeOf,capsuleRay,capsuleArc,capsuleBounds,renumber} from './core.mjs?v=2.4.0';
+import {mapData} from './data.mjs?v=2.4.0';
+import {layoutLabels} from './labels.mjs?v=2.4.0';
+import {renderPDF} from './pdf.mjs?v=2.4.0';
+import {layoutNetwork} from './lanes.mjs?v=2.4.0';
 const TAU=Math.PI*2,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c])),n=x=>round(x,3);
 const pathD=pts=>pts.length?'M'+pts.map(p=>p.map(n).join(' ')).join('L'):'';
 export const ellipsePoint=(p,r,a)=>[p[0]+r*Math.cos(a),p[1]+r*Math.sin(a)];

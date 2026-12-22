@@ -42,7 +42,7 @@ export async function renderDocument(pages,{board=null,images={}}={}){
  const write=x=>{const b=typeof x==='string'?enc.encode(x):x instanceof Uint8Array?x:new Uint8Array(x);splits.push(b);length+=b.length};
  function obj(id,content){offsets[id]=length;write(id+' 0 obj\n');write(content);write('\nendobj\n')}
  function stream(id,dict,bytes){offsets[id]=length;write(id+' 0 obj\n<< '+dict+' /Length '+bytes.length+' >>\nstream\n');write(bytes);write('\nendstream\nendobj\n')}
- write('%PDF-1.4\n%SEEFAHNDUNG-VECTOR\n');
+ write('%PDF-1.4\n%GROSSFAHNDUNG-VECTOR\n');
  const fonts='/Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>';let next=6,xobjects=[];
  if(board){const id=next++,c=await compressed(sceneCommands(board,null));stream(id,`/Type /XObject /Subtype /Form /FormType 1 /BBox [0 0 ${pt(board.layout.w)} ${pt(board.layout.h)}] /Resources << ${fonts} >> ${c.filter}`,c.bytes);xobjects.push('/Board '+id+' 0 R')}
  for(const [key,im] of Object.entries(images)){const id=next++;stream(id,`/Type /XObject /Subtype /Image /Width ${im.width} /Height ${im.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode`,im.bytes);xobjects.push('/'+key+' '+id+' 0 R')}
