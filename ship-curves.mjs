@@ -1,6 +1,6 @@
 // Cartographic, water-aware approach curves. The game graph and raw network
 // geometries stay unchanged. Coordinates here are physical print millimetres.
-import {worldToPaper,dist,pathDistance} from './core.mjs?v=2.4.1';
+import {worldToPaper,dist,pathDistance} from './core.mjs?v=2.4.2';
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],norm=v=>{const d=Math.hypot(...v);return d>1e-8?mul(v,1/d):[0,0]},lerp=(a,b,t)=>add(a,mul(sub(b,a),t));
 function inRing(p,r){let hit=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit}return hit}
 export function prepareWater(features,frame){return (features||[]).map(f=>{const rings=f[1].map(flat=>Array.from({length:flat.length/2},(_,i)=>worldToPaper([flat[i*2],flat[i*2+1]],frame)));let b=[Infinity,Infinity,-Infinity,-Infinity];for(const p of rings[0]||[]){b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1])}return {rings,b}}).filter(f=>f.rings[0]?.length>2)}
